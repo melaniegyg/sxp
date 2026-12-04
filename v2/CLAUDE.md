@@ -6,6 +6,11 @@ constraints. This file only records what is specific to round 2.
 
 ## Status
 
+**Frozen on 4 Dec 2026, tagged `v2-round2`.** Don't edit `v2/` any more.
+New work goes in `v3/`, a copy of this tree, so that `/sxp/v2/` links keep
+showing what they showed. The open threads below are carried forward to
+round 3, not fixed here.
+
 **Built.** Round 2 is no longer a copy of round 1. It is two pages:
 
 | | |
@@ -70,7 +75,7 @@ The activity page has only had its *fonts* matched (13 of 13 against the two
 criteria nodes); its paddings and gaps have not had the same pass. Likely
 nodes: 2423:106465 / 106499 / 106522 for the three gate cards.
 
-**4. Nothing is pushed.** Twelve commits sit on local `main`.
+**4. Everything is pushed** (as of the freeze; earlier this said nothing was).
 `HOW-TO-BUILD-A-PROTOTYPE-LIKE-THIS.md` at the repo root is Melanie's and is
 deliberately untracked — leave it alone.
 

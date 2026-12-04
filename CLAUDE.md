@@ -18,7 +18,11 @@ banners. Some identifiers still say `TopChoice`.
 | Files | repo root (`index.html`, `css/`, `js/`, `data/`, `assets/`) | `v2/` — a full copy of all of those |
 | URL | `https://melaniegyg.github.io/sxp/` | `https://melaniegyg.github.io/sxp/v2/` |
 | Local | `http://localhost:8150/` | `http://localhost:8150/v2/` |
-| Status | **Frozen.** Tagged `v1-round1`. | Where all new work goes. |
+| Status | **Frozen.** Tagged `v1-round1`. | **Frozen** (4 Dec 2026). Tagged `v2-round2`. |
+
+**Round 3 goes in `v3/`** — not created yet. Copy `v2/` to `v3/` as round 2
+copied the root, add `v3/CLAUDE.md`, and add a column to this table. Neither
+`v2/` nor the root changes.
 
 Round 1 is the state seven suppliers were interviewed against (26–30 Oct 2026),
 and the links sent to them point at the root URL. It does not change. `v2/`
