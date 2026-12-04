@@ -24,6 +24,12 @@ banners. Some identifiers still say `TopChoice`.
 copied the root, add `v3/CLAUDE.md`, and add a column to this table. Neither
 `v2/` nor the root changes.
 
+**`prototypes/index.html`** (`/sxp/prototypes/`) is the internal entry page
+for stakeholders: links into every round, scenario descriptions, and the
+preview password. It sits outside both trees so it can change while they
+stay frozen — add a round-3 section there when `v3/` exists. It names real
+suppliers next to their failures, so it is not for suppliers.
+
 Round 1 is the state seven suppliers were interviewed against (26–30 Oct 2026),
 and the links sent to them point at the root URL. It does not change. `v2/`
 duplicates every asset rather than reaching up to `../` on purpose — sharing

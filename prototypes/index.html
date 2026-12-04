@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SXP prototypes</title>
+  <!--
+    Internal entry point to every round of the Excellent Experience badge
+    prototype. Lives outside the round folders on purpose: the root (round 1)
+    and v2/ (round 2) are frozen, and this page links into them without
+    touching either. Add a section here when v3/ exists.
+
+    It prints the preview password. That password is already readable in
+    js/auth-gate.js on this public site, so this page gives nothing away that
+    the source does not — but don't send this link to suppliers.
+  -->
+  <style>
+    @font-face { font-family: "GT Eesti Pro Display"; src: url("../assets/fonts/GT-Eesti-Pro-Display-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "GT Eesti Pro Display"; src: url("../assets/fonts/GT-Eesti-Pro-Display-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "GT Eesti Pro Display"; src: url("../assets/fonts/GT-Eesti-Pro-Display-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+    :root {
+      --navy: #1a2b49;
+      --text-2: #63687a;
+      --text-3: #858995;
+      --blue: #0071eb;
+      --line: #dcdfe4;
+      --surface: #ffffff;
+      --page: #f5f6f8;
+      --ok-bg: #e2f5ea;  --ok: #00763d;
+      --miss-bg: #ffecc1; --miss: #a65200;
+      --info-bg: #e8f1fd;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--page); color: var(--navy);
+      font: 400 16px/24px "GT Eesti Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    header img { height: 28px; }
+    h1 { font-size: 32px; line-height: 40px; font-weight: 700; margin: 24px 0 8px; }
+    .lede { color: var(--text-2); max-width: 680px; margin: 0 0 32px; }
+    h2 { font-size: 24px; line-height: 30px; font-weight: 700; margin: 0; }
+    h3 { font-size: 18px; line-height: 24px; font-weight: 500; margin: 0; }
+
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+
+    /* Password */
+    .pw { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-bottom: 40px; background: var(--info-bg); border-color: #c4dbfa; }
+    .pw__label { font-weight: 500; }
+    .pw__hint { color: var(--text-2); font-size: 14px; line-height: 20px; flex-basis: 100%; margin: -8px 0 0; }
+    .pw code { font: 500 20px/28px ui-monospace, SFMono-Regular, Menlo, monospace; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; letter-spacing: .04em; }
+    button.copy { font: inherit; font-size: 14px; font-weight: 500; color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+    button.copy:hover { border-color: var(--navy); }
+
+    /* Round sections */
+    .round { margin-bottom: 48px; }
+    .round__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
+    .round__meta { color: var(--text-2); font-size: 14px; line-height: 20px; }
+    .open { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; background: var(--navy); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 999px; font-size: 14px; line-height: 20px; }
+    .open:hover { background: #0e1a30; }
+    .round__intro { margin: 0 0 16px; color: var(--text-2); max-width: 760px; }
+    .round__intro strong { color: var(--navy); font-weight: 500; }
+
+    /* Scenario table (round 1) */
+    table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+    th { text-align: left; font-weight: 500; color: var(--text-2); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    td a { font-weight: 500; white-space: nowrap; }
+    .table-card { padding: 8px 12px; overflow-x: auto; }
+    .group td { background: var(--page); color: var(--text-2); font-weight: 500; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 8px 12px; }
+
+    .tag { display: inline-block; font-size: 12px; line-height: 16px; font-weight: 500; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+    .tag--ok { background: var(--ok-bg); color: var(--ok); }
+    .tag--miss { background: var(--miss-bg); color: var(--miss); }
+    .tag--soft { background: var(--page); color: var(--text-2); }
+
+    /* Supplier cards (round 2) */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .supplier { display: flex; flex-direction: column; gap: 12px; }
+    .supplier__top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .supplier p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 20px; }
+    .supplier ul { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 14px; line-height: 20px; }
+    .supplier ul li + li { margin-top: 4px; }
+    .supplier__links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; line-height: 20px; font-weight: 500; }
+
+    .notes { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--text-2); }
+    .notes ul { margin: 8px 0 0; padding-left: 18px; }
+    .notes li + li { margin-top: 4px; }
+
+    footer { color: var(--text-3); font-size: 12px; line-height: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 32px 16px 64px; }
+      h1 { font-size: 26px; line-height: 32px; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/logo-gyg.svg" alt="GetYourGuide">
+  </header>
+
+  <h1>Excellent Experience badge — prototypes</h1>
+  <p class="lede">
+    Supplier Portal prototypes for the Supplier Excellence Program (SXP), used in supplier
+    research. Each round is kept exactly as suppliers saw it. All data is a point-in-time
+    snapshot from <code>sxp_activity_criteria</code>; some fixtures are synthetic and say so below.
+  </p>
+
+  <section class="card pw" aria-labelledby="pw-label">
+    <span class="pw__label" id="pw-label">Password for every round</span>
+    <code id="pw">gyg2026</code>
+    <button class="copy" type="button" data-copy="gyg2026">Copy</button>
+    <p class="pw__hint">You'll be asked once per browser tab. Internal use only — please don't forward this page to suppliers.</p>
+  </section>
+
+  <!-- ============================ ROUND 2 ============================ -->
+  <section class="round" aria-labelledby="r2">
+    <div class="round__head">
+      <div>
+        <h2 id="r2">Round 2</h2>
+        <div class="round__meta">Rally study, November 2026 · frozen 4 Dec 2026</div>
+      </div>
+      <a class="open" href="../v2/">Open round 2 →</a>
+    </div>
+    <p class="round__intro">
+      <strong>Two pages:</strong> an <strong>activity overview</strong> listing all of one supplier's
+      activities with their badge status, and an <strong>activity page</strong> (reached via
+      “View details”) with a <strong>This month</strong> / <strong>Next month</strong> view.
+      Built on the Supplier Portal's real PrimeVue theme. All five suppliers are real; switch
+      between them from the top-right menu.
+    </p>
+
+    <div class="grid">
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Edinburgh Capital Tours</h3>
+          <span class="tag tag--ok">1 of 1 earns</span>
+        </div>
+        <ul>
+          <li>The happy path: a single activity that meets every criterion.</li>
+          <li>On <em>Next month</em> it plays the earned-badge celebration (once per tab — open in a new tab to replay).</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v2/#edinburgh-capital-tours">Overview</a>
+          <a href="../v2/activity.html#edinburgh-capital-tours/1003028">Activity page</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Taller Andaluz de Cocina</h3>
+          <span class="tag tag--ok">2 of 5 earn</span>
+        </div>
+        <ul>
+          <li>A mixed supplier: two cooking classes earn the badge.</li>
+          <li>The other three fall short of the 50-review minimum, so their customer-experience metrics are withheld.</li>
+          <li>The only supplier with an <strong>English / Español</strong> toggle (Spanish is a draft, not approved copy).</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v2/#taller-andaluz-de-cocina-cooking-school">Overview</a>
+          <a href="../v2/?lang=es#taller-andaluz-de-cocina-cooking-school">Overview in Spanish</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Split Local Tours</h3>
+          <span class="tag tag--miss">0 of 5 earn</span>
+        </div>
+        <ul>
+          <li>Near misses: the Diocletian's Palace tour fails only on rating (4.79 against a 4.8 bar).</li>
+          <li>Others miss disrupted-booking rate, pickup problem rate or the review minimum.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v2/#split-local-tours">Overview</a>
+          <a href="../v2/activity.html#split-local-tours/862564">Rating near-miss</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Party Deck</h3>
+          <span class="tag tag--miss">0 of 3 earn</span>
+        </div>
+        <ul>
+          <li>Supplier-level exclusion: operations not met (review manipulation) until Feb 1, 2027. <em>Hand-written for the prototype.</em></li>
+          <li>Each activity also misses the disrupted-booking rate.</li>
+          <li>The pub crawl shows the “Areas for improvement” review summary (hand-written copy).</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v2/#party-deck">Overview</a>
+          <a href="../v2/activity.html#party-deck/694395">Pub crawl</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Liulian Travel</h3>
+          <span class="tag tag--miss">0 of 5 earn</span>
+        </div>
+        <ul>
+          <li>Newer kimono photoshoot activities: mostly under the review minimum.</li>
+          <li>The Kyoto activity misses the disrupted-booking rate; Osaka also misses rating.</li>
+          <li>Two activities are out of scope and appear in the <strong>Ineligible</strong> table.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v2/#liulian-travel">Overview</a>
+          <a href="../v2/activity.html#liulian-travel/1287192">Disrupted-booking miss</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="notes">
+      Things to know when demoing round 2:
+      <ul>
+        <li>“See N related reviews” links are placeholders and go nowhere.</li>
+        <li>Trend charts were dropped in this round.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================ ROUND 1 ============================ -->
+  <section class="round" aria-labelledby="r1">
+    <div class="round__head">
+      <div>
+        <h2 id="r1">Round 1</h2>
+        <div class="round__meta">Seven supplier interviews, 26–30 Oct 2026 · frozen</div>
+      </div>
+      <a class="open" href="../">Open round 1 →</a>
+    </div>
+    <p class="round__intro">
+      <strong>One page:</strong> a single activity's progress toward the badge, with failing
+      criteria sorted to the top. Each link below opens one scenario; the top-right menu
+      switches between all seventeen.
+    </p>
+
+    <div class="card table-card">
+      <table>
+        <thead>
+          <tr><th>Scenario</th><th>What it shows</th><th>Outcome</th><th>Data</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group"><td colspan="4">Designed scenarios</td></tr>
+          <tr><td><a href="../#pass">Meets everything</a></td><td>All criteria met — City Wonders, tour 21293</td><td><span class="tag tag--ok">Earns</span></td><td><span class="tag tag--soft">Real</span></td></tr>
+          <tr><td><a href="../#rating-miss">Rating miss</a></td><td>Rating below the bar</td><td><span class="tag tag--miss">Misses</span></td><td><span class="tag tag--soft">Synthetic</span></td></tr>
+          <tr><td><a href="../#excellence-miss">Several excellence misses</a></td><td>Rating, disrupted-booking rate and pickup all missed; trend charts and top disruptions</td><td><span class="tag tag--miss">Misses</span></td><td><span class="tag tag--soft">Synthetic</span></td></tr>
+          <tr><td><a href="../#ts-miss">T&amp;S case rate</a></td><td>Supplier's investigated-case rate over the bar — no detail shown, by design</td><td><span class="tag tag--miss">Misses</span></td><td><span class="tag tag--soft">Synthetic</span></td></tr>
+          <tr><td><a href="../#severe-case">T&amp;S severe case</a></td><td>Confirmed severe case; table of affected activities and exclusion dates</td><td><span class="tag tag--miss">Misses</span></td><td><span class="tag tag--soft">Synthetic</span></td></tr>
+          <tr><td><a href="../#ts-tag-rate">T&amp;S tag rate</a></td><td>Trust &amp; Safety complaint rate over the bar, with the tags listed</td><td><span class="tag tag--miss">Misses</span></td><td><span class="tag tag--soft">Synthetic</span></td></tr>
+
+          <tr class="group"><td colspan="4">Real activities (Apr–Oct 2026 export)</td></tr>
+          <tr><td><a href="../#etna">ETNA VIBES</a></td><td>Meets everything</td><td><span class="tag tag--ok">Earns</span></td><td><span class="tag tag--soft">Real</span></td></tr>
+          <tr><td><a href="../#porto-pass">Diamante Douro — pass</a></td><td>Meets everything</td><td><span class="tag tag--ok">Earns</span></td><td><span class="tag tag--soft">Real</span></td></tr>
+          <tr><td><a href="../#porto-fail">Diamante Douro — fail</a></td><td>Under 50 reviews, so customer-experience metrics are withheld; also misses disrupted-booking rate</td><td><span class="tag tag--miss">Misses</span></td><td><span class="tag tag--soft">Real</span></td></tr>
+          <tr><td><a href="../#turismo-pass">Leçaodouro Turismo — pass</a></td><td>Meets everything</td><td><span class="tag tag--ok">Earns</span></td><td><span class="tag tag--soft">Real</span></td></tr>
+          <tr><td><a href="../#turismo-fail">Leçaodouro Turismo — fail</a></td><td>Under 50 reviews only</td><td><span class="tag tag--miss">Misses</span></td><td><span class="tag tag--soft">Real</span></td></tr>
+          <tr><td><a href="../#italy-pass">Towns of Italy — pass</a></td><td>Meets everything</td><td><span class="tag tag--ok">Earns</span></td><td><span class="tag tag--soft">Real</span></td></tr>
+          <tr><td><a href="../#italy-rating">Towns of Italy — rating</a></td><td>Clears the global rating minimum but not the stricter city bar</td><td><span class="tag tag--miss">Misses</span></td><td><span class="tag tag--soft">Real</span></td></tr>
+          <tr><td><a href="../#italy-defect">Towns of Italy — disruptions</a></td><td>Disrupted-booking rate blocked by the stricter city bar</td><td><span class="tag tag--miss">Misses</span></td><td><span class="tag tag--soft">Real</span></td></tr>
+          <tr><td><a href="../#kyoto-defect">Matcha experience Kyoto</a></td><td>Disrupted-booking rate blocked by the city bar (0.50% in Kyoto vs 2.00% globally)</td><td><span class="tag tag--miss">Misses</span></td><td><span class="tag tag--soft">Real</span></td></tr>
+          <tr><td><a href="../#bali-ts">Potato Bali Tours</a></td><td>Supplier-level ban after confirmed severe T&amp;S cases</td><td><span class="tag tag--miss">Misses</span></td><td><span class="tag tag--soft">Real</span></td></tr>
+          <tr><td><a href="../#bft-ts">BFT GROUP</a></td><td>Fails both supplier-level T&amp;S rate rules; no tags to list</td><td><span class="tag tag--miss">Misses</span></td><td><span class="tag tag--soft">Real</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      Things to know when demoing round 1:
+      <ul>
+        <li>Trend charts on real activities are empty — the export has no monthly series.</li>
+        <li>All scenarios show the same assessment period (Jul 1, 2026 – Jan 1, 2027) so the banner reads the same throughout.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Internal use only · GetYourGuide Supply · Questions: ask the SXP design team</footer>
+</div>
+
+<script>
+  document.querySelectorAll("button.copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = "Copied";
+      } catch (e) {
+        const r = document.createRange();
+        r.selectNodeContents(document.getElementById("pw"));
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = "Selected — press ⌘C";
+      }
+      setTimeout(() => { btn.textContent = "Copy"; }, 2000);
+    });
+  });
+</script>
+</body>
+</html>
