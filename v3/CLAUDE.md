@@ -23,7 +23,9 @@ return-visit node (2818:127502) hides it.
 **Onboarding** — `js/onboarding.js`, shown on `index.html` before the
 overview:
 
-- **Takeover** (2818:126086): top nav only (`AppShell`'s `hideNav`), the
+- **Takeover** (2818:126086): keeps the portal side menu (Melanie, 14 Dec;
+  the node draws top nav only) with its content centred in the page area
+  beside it (`.page-inner:has(> .sx-ob--intro)`), the
   guiding-red Gold Standard chip, "Announcing the new Gold Standard badge",
   three "how the month works" cards. "See where your activities stand" goes
   on; "Skip" goes to the overview.
@@ -36,11 +38,11 @@ overview:
   so it never appears as closest. The reasons are generalised from the
   node's two examples (`ob.why.*`).
 - **The takeover rises in from below; the readiness screen slides in from
-  the right** and the old one out to the left
+  the right** and the old one out to the left; "Go to all my activities"
+  fades the readiness screen out to the left (`.is-exiting`, 0.3s)
+  before the overview appears
   (Vue `Transition`, `sx-ob-slide-*` in `round2.css`; fade only under
-  reduced motion). The sidebar returns only after the takeover has left
-  (`@left` → `navHidden`), and without its usual margin transition
-  (`is-instant`), which used to slide the page in from the left.
+  reduced motion).
 - Finished or skipped, it stays closed for the browser session
   (`sessionStorage` `sxp-onboarding-done`). The overview's **Learn more**
   (2818:128084, previously inert) reopens it at the takeover.

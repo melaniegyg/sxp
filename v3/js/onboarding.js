@@ -3,8 +3,8 @@
 // ============================================================
 // Two screens in front of the overview, shown when a supplier lands on it:
 //
-//   intro  2818:126086  Takeover. Top nav only, no sidebar (AppShell's
-//                       hideNav). "See where your activities stand" goes on,
+//   intro  2818:126086  Takeover. Keeps the portal's side menu (Melanie,
+//                       2026-12-14; the node draws none). "See where your activities stand" goes on,
 //                       "Skip" goes straight to the overview.
 //   ready  2818:127029  Readiness. How many activities meet each standard, and
 //                       the ones missing exactly one. "Go to all my
@@ -54,8 +54,8 @@ function reason(row, a) {
 }
 
 export const Onboarding = {
-  props: { step: String, sup: Object, hrefFor: Function },
-  emits: ["next", "done", "left"],
+  props: { step: String, sup: Object, hrefFor: Function, exiting: Boolean },
+  emits: ["next", "done"],
   computed: {
     icons: () => ICONS,
     // One built activity per in-scope row, with each standard's pass/fail.
@@ -106,7 +106,7 @@ export const Onboarding = {
   // Each screen slides in from the right (Melanie, 2026-12-14); `out-in` so
   // the old one leaves left before the new one enters.
   template: `
-    <Transition name="sx-ob-slide" mode="out-in" appear @after-leave="$emit('left')">
+    <Transition name="sx-ob-slide" mode="out-in" appear>
     <!-- 2818:126088 Body: hero, three "how the month works" cards, actions. -->
     <section v-if="step === 'intro'" key="intro" class="sx-ob sx-ob--intro" aria-labelledby="sx-ob-title">
       <div class="sx-ob__hero">
@@ -148,7 +148,7 @@ export const Onboarding = {
     </section>
 
     <!-- 2818:127031 Content: header, readiness panel, closest, action. -->
-    <section v-else-if="step === 'ready'" key="ready" class="sx-ob sx-ob--ready" aria-labelledby="sx-ob-ready">
+    <section v-else-if="step === 'ready'" key="ready" class="sx-ob sx-ob--ready" :class="{ 'is-exiting': exiting }" aria-labelledby="sx-ob-ready">
       <div class="sx-ob__head">
         <h1 id="sx-ob-ready" class="sx-ob__title">{{ t('ob.ready.title') }}</h1>
         <p class="sx-ob__body">{{ t('ob.ready.sub', { range }) }}</p>

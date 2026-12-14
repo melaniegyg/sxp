@@ -890,11 +890,12 @@ a.p-button:hover { text-decoration: none; }
 
 /* ---------- Onboarding, 2818:126085 (Melanie, 2026-12-14) ----------
    intro = 2818:126088 (takeover, no sidebar), ready = 2818:127031. */
-.page-main.is-nav-hidden { margin-left: 0; }
-.page-main.is-nav-hidden .page-inner { max-width: 1072px; margin: 0 auto; }
 
 .sx-ob { display: flex; flex-direction: column; }
 .sx-ob p, .sx-ob h1, .sx-ob h2 { margin: 0; }
+/* The takeover sits centred in the page area beside the side menu (Melanie,
+   2026-12-14); every other screen keeps the portal's left-aligned column. */
+.page-inner:has(> .sx-ob--intro) { margin: 0 auto; }
 .sx-ob--intro { align-items: center; gap: 48px; padding: 40px 0 64px; }  /* 64 top, less the page's 24 */
 .sx-ob--ready { gap: 32px; padding-top: 24px; }                         /* 48 top, less the page's 24 */
 
@@ -953,7 +954,6 @@ a.p-button:hover { text-decoration: none; }
 .sx-ob__act .p-button { flex: none; }
 
 /* Onboarding screens slide in from the right and out to the left. */
-.sidenav.is-instant, .page-main.is-instant { transition: none; }
 .sx-ob-slide-enter-active { transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .35s ease; }
 .sx-ob-slide-leave-active { transition: transform .2s ease-in, opacity .2s ease-in; }
 .sx-ob-slide-enter-from { transform: translateX(64px); opacity: 0; }
@@ -963,7 +963,13 @@ a.p-button:hover { text-decoration: none; }
 .sx-ob--intro.sx-ob-slide-enter-from { transform: translateY(48px); }
 .sx-ob--intro.sx-ob-slide-enter-active { transition-duration: .45s; }
 .sx-ob-slide-leave-to { transform: translateX(-64px); opacity: 0; }
+/* Readiness → overview: the screen fades out to the left, continuing the
+   onboarding's right-to-left direction (Melanie, 2026-12-14). */
+.sx-ob.is-exiting { animation: sx-ob-drop .3s ease-in forwards; pointer-events: none; }
+@keyframes sx-ob-drop { to { transform: translateX(-64px); opacity: 0; } }
+@keyframes sx-ob-fade { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
+  .sx-ob.is-exiting { animation: sx-ob-fade .2s ease forwards; }
   .sx-ob-slide-enter-active, .sx-ob-slide-leave-active { transition: opacity .2s ease; }
   .sx-ob-slide-enter-from, .sx-ob-slide-leave-to,
   .sx-ob--intro.sx-ob-slide-enter-from { transform: none; }
