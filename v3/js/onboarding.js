@@ -49,6 +49,7 @@ function reason(row, a) {
     case "rating": return t("ob.why.rating");
     case "quality-rate": return t("ob.why.complaints");
     case "pickup-rate": return t("ob.why.pickup");
+    case "cancel-rate": return t("ob.why.cxl");
     default: return "";
   }
 }
@@ -134,7 +135,9 @@ export const Onboarding = {
           <div><p class="sx-ob__how-t">{{ t('ob.how2.t') }}</p><p class="sx-ob__how-d">{{ t('ob.how2.d') }}</p></div>
         </div>
         <div class="sx-ob__how-card">
-          <img src="assets/icons/badge-check.svg" alt="" width="24" height="24">
+          <!-- Eye, not the node's badge-check (Melanie, 2026-12-14): the card
+               is about travelers seeing the badge. Navy copy of compass-eye. -->
+          <img src="assets/icons/eye-ink.svg" alt="" width="24" height="24">
           <div><p class="sx-ob__how-t">{{ t('ob.how3.t') }}</p><p class="sx-ob__how-d">{{ t('ob.how3.d') }}</p></div>
         </div>
       </div>

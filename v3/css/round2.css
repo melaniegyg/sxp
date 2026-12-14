@@ -423,72 +423,61 @@ a.p-button:hover { text-decoration: none; }
 .sx-banner--critical .sx-banner__b { color: var(--sx-ink); }
 .sx-row__email { color: inherit; text-decoration: underline; }
 
-/* ---------- Section cards ---------- */
-/* 2423:106763 — radius 8, pt 24 / pb 16 / px 16. */
+/* ---------- Section cards ----------
+   Components -- Dec 14 (2827:129658): white, 1px #ebeef1, radius 8, 16 all
+   round, no coloured top bar (the rail of 2423:103908 is gone). Title 3,
+   "Based on …" caption on the right. */
 .sx-card {
-  border: 1px solid var(--sx-line);
+  position: relative;
+  background: var(--gyg-surface-primary, #fff);
+  border: 1px solid #ebeef1;
   border-radius: 8px;
   overflow: hidden;
   box-shadow: none;
 }
-.sx-card > .p-card-body { padding: 0; gap: 0; }
-.sx-card .p-card-content { padding: 0 16px 16px; }
-/* The rail is a bar across the TOP of each card (2423:103908), not round 1's
-   per-row left-rail segments. Per section, so a mixed card takes the amber of
-   its failing row — which is always its first row, since rows sort failing
-   first. */
-/* 15px, per the absolutely-positioned bar in 2423:106771 — not 8. */
-/* Absolutely positioned, as in the node: it overlays the card's 24px top
-   padding rather than adding 15px above it. In flow it pushed every card's
-   heading down to 39px from the top edge against the design's 24. */
-.sx-card { position: relative; }
-.sx-card__bar { position: absolute; top: 0; left: 0; right: 0; height: 15px; background: var(--sx-green-bar); }
-.sx-card.is-failing .sx-card__bar { background: var(--sx-amber-bar); }
-/* Round 3: a failing Operational standards card is red, gyg/surface/
-   critical-weak #ffe8ed — the same as the red banner and chip. */
-.sx-card.is-critical .sx-card__bar { background: var(--sx-red-bar); }
+.sx-card > .p-card-body { padding: 16px; gap: 0; }
+.sx-card .p-card-content { padding: 0; }
 .sx-card__head {
   display: flex;
-  align-items: center;            /* the node's header row is h-24, centred */
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 24px;
-  padding: 24px 16px 0;
-  box-sizing: content-box;
+  min-height: 24px;
 }
-/* Title 3 20/24, not 16/24. */
 .sx-card__head h3 { font: var(--font-title-3); color: var(--sx-ink); margin: 0; }
-/* Caption 14/20, not Label 12/16. */
-.sx-card__period { font: var(--font-caption); color: var(--sx-muted); }
-.sx-card__rows { display: flex; flex-direction: column; gap: 16px; padding: 16px 0 0; }
+/* Locked quality card ("Not enough reviews"): the title goes secondary. */
+.sx-card.is-locked .sx-card__head h3 { color: var(--gyg-label-secondary, #63687a); }
+.sx-card__period { font: var(--font-caption); color: var(--sx-muted); white-space: nowrap; }
+.sx-card__rows { display: flex; flex-direction: column; padding: 16px 0 0; }
+.sx-card.is-locked .sx-card__rows { padding-top: 0; }
 
 /* ---------- Criterion rows ----------
-   The metric column — status glyph, big number, "Criteria:" line — has no
-   PrimeVue equivalent; it is a bespoke composition from 516:50363. */
-/* Rows carry a bottom rule and 16 of padding either side (2423:104750). */
+   16 above and below, a rule between rows. A 120px tile column — status
+   icon and number on one line (gap 8), the bar beneath (gap 10) — then the
+   text column, then any CTA on the right. */
 .sx-row {
   position: relative;
   display: flex;
+  align-items: flex-start;
   padding: 16px 0;
-  border-bottom: 1px solid var(--sx-line);
+  border-bottom: 1px solid #ebeef1;
 }
-.sx-card__rows > .sx-row:last-child { border-bottom: 0; }
-/* The metric column is 80 wide with a 10px stack (2423:103964). */
+.sx-card__rows > .sx-row:last-child { border-bottom: 0; padding-bottom: 0; }
 .sx-row__left {
   flex: none;
-  width: 80px;
+  width: 120px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
+.sx-row__status { display: flex; align-items: center; gap: 8px; min-height: 24px; }
 .sx-row__icon { display: block; color: var(--sx-ink); line-height: 0; }
-/* Title 2 24/30. The old 26/32 was not a token at all, and being the largest
-   thing in the card it is what made these rows read heavy. */
-.sx-row__value { display: block; font: var(--font-title-2); color: var(--sx-ink); margin: 0; }
-.sx-row__criteria { display: block; font: var(--font-label); color: var(--sx-muted); margin: 0; }
-.sx-row__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-/* Body Highlight 16/22 Bold with 0.16 tracking, and Body 16/22 for the
-   description — both a step up from the Caption 14/20 this used to use. */
+.sx-row.is-failing .sx-row__icon { color: var(--gyg-label-critical, #c72a3d); }
+.sx-row__value { display: block; font: var(--font-title-2); color: var(--sx-ink); margin: 0; white-space: nowrap; }
+/* Caption 14/20 secondary: "4.60 minimum", "2.0% maximum". */
+.sx-row__criteria { display: block; font: var(--font-caption); color: var(--sx-muted); margin: 0; }
+.sx-row__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.sx-row__main > .sx-see.p-button { margin-top: 8px; align-self: flex-start; }
 .sx-row__label {
   font: 700 16px/22px var(--font-family);
   letter-spacing: 0.16px;
@@ -496,23 +485,19 @@ a.p-button:hover { text-decoration: none; }
   margin: 0;
 }
 .sx-row__desc { font: var(--font-body); color: var(--sx-muted); margin: 0; }
-/* The per-row CTA sits top-right of its row, not under the description
-   (2423:106343 "Collect more reviews", 2423:106219 "Contact us"). */
-.sx-row__cta { position: absolute; top: 16px; right: 0; margin: 0; }
-.sx-row:has(.sx-row__cta) .sx-row__main { padding-right: 200px; }
-/* The collapsed below-the-gate line, 2535:45722 ("no-reviews"): the 24px
-   x-square sits in the same 80px column as every row's metric, so the
-   sentence lines up with the criteria labels above and below it, top-aligned.
-   Body Highlight 16/22 Bold with 0.16 tracking — the row label's style. */
-.sx-row--blocked { align-items: flex-start; }
-.sx-row--blocked .sx-row__icon { flex: none; width: 80px; }
-.sx-row--blocked .sx-row__icon svg { width: 24px; height: 24px; }
-.sx-row__blocked {
-  font: 700 16px/22px var(--font-family);
-  letter-spacing: 0.16px;
-  color: var(--sx-ink);
-  margin: 0;
-}
+.sx-row__cta.p-button { flex: none; margin: 0 0 0 24px; }
+/* The locked line: Body, tertiary, no icon. */
+.sx-row--blocked { padding: 16px 0 0; border-bottom: 0; }
+.sx-row__blocked { font: var(--font-body); color: var(--gyg-label-tertiary, #858995); margin: 0; }
+
+/* Cancelled bookings (2827:129852): a 16 Bold heading, then a white table
+   with a hairline border, radius 8, 48px header and 52px rows. */
+.sx-cxl { display: flex; flex-direction: column; gap: 16px; margin-top: 4px; }
+.sx-cxl__title { font: 700 16px/22px var(--font-family); letter-spacing: 0.16px; color: var(--sx-ink); margin: 0; }
+.sx-cxl__table { border: 1px solid #ebeef1; border-radius: 8px; overflow: hidden; }
+.sx-cxl__table .p-datatable-thead > tr > th { height: 48px; padding: 12px 16px; font: var(--font-body-strong); color: var(--sx-ink); background: #fff; border-color: #dcdfe4; }
+.sx-cxl__table .p-datatable-tbody > tr > td { height: 52px; padding: 12px 16px; font: var(--font-body); color: var(--sx-ink); border-color: #dcdfe4; }
+.sx-cxl__table .p-datatable-tbody > tr:last-child > td { border-bottom: 0; }
 
 /* Areas for improvement — the AI review summary, 2588:100101. A white box
    with a 2px #ebeef1 border, radius 8, 14/16 padding, 10 between its three

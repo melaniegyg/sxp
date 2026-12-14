@@ -1576,7 +1576,25 @@
           "comment": "Sin the tour guy (Hindu I think) Was fenomenal, funny and really approachable, really acknowledging And he was on time"
         }
       ],
-      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14.",
+      "cancellations": [
+        {
+          "travel_date": "2026-11-16",
+          "participants": 2,
+          "cancelled_on": "2026-11-15"
+        },
+        {
+          "travel_date": "2026-11-27",
+          "participants": 1,
+          "cancelled_on": "2026-11-26"
+        },
+        {
+          "travel_date": "2026-12-04",
+          "participants": 2,
+          "cancelled_on": "2026-12-02"
+        }
+      ],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 403886,
@@ -2666,7 +2684,20 @@
           "comment": "This was not a guided tour. The guide had no microphone, headset, or any other audio equipment, so only the few people standing right next to him could hear what he was saying. At the beginning of the tour, it was still possible to hear a little because there weren’t many people around. However, once we reached the Eiffel Tower, only about four people standing close to the guide could hear him. Everyone else heard absolutely nothing. For this reason, it cannot honestly be described as a guided tour. What we actually received were tickets with a shorter queue to access the Eiffel Tower—and nothing more."
         }
       ],
-      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14.",
+      "cancellations": [
+        {
+          "travel_date": "2026-07-07",
+          "participants": 2,
+          "cancelled_on": "2026-07-06"
+        },
+        {
+          "travel_date": "2026-12-09",
+          "participants": 4,
+          "cancelled_on": "2026-12-09"
+        }
+      ],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 398194,
@@ -3000,7 +3031,9 @@
           "comment": "Our visit to the Palace of Versailles, including the gardens, was an amazing experience. The palace is breathtaking, with incredible architecture, beautifully decorated rooms, and the famous Hall of Mirrors. The gardens are just as impressive—vast, perfectly maintained, and filled with beautiful fountains, sculptures, and scenic walking paths. They are definitely worth including in your visit. A special thank you to our guide, who was outstanding. They were knowledgeable, engaging, and passionate about the history of Versailles. Their stories made the visit much more interesting, and they answered all our questions with enthusiasm. The tour was well organized and enjoyable from start to finish. I highly recommend this guided tour with the gardens included for anyone visiting Versailles."
         }
       ],
-      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 415425,
@@ -3749,7 +3782,15 @@
           "comment": "Trop peu de temps sur le site... 40 minutes de retard au départ."
         }
       ],
-      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14.",
+      "cancellations": [
+        {
+          "travel_date": "2026-09-29",
+          "participants": 2,
+          "cancelled_on": "2026-09-27"
+        }
+      ],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 398191,
@@ -3941,7 +3982,9 @@
           "comment": "Die Führung durch das Schloss war sehr gut. Der Hameau konnte leider nicht besichtigt werden, da er wegen Hitze ab 15.45 h geschlossen war. Von dem Gesamtpreis (170 €) wurden uns nur 4 € erstattet, obwohl der Hameau sicher auch noch ein Highlight gewesen wäre. Daher habe ich das Preis-Leistungs-Verhältnis nur mit drei Sternen bewertet."
         }
       ],
-      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 407616,
@@ -4166,7 +4209,9 @@
           "comment": "The bus never arrived to start the tour and they changed the tour to the afternoon. It disrupted my travel plans. Tour of Versailles was too long and not enough time permitted for the gardens."
         }
       ],
-      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 1006311,
@@ -4347,7 +4392,9 @@
           "comment": "Gut,leider keine Turm Besteigung im Angebot"
         }
       ],
-      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 430766,
@@ -4447,7 +4494,9 @@
       "period_end": "2026-12-13",
       "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
       "reviews": [],
-      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 49834,
@@ -4544,7 +4593,9 @@
       "period_end": "2026-12-13",
       "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
       "reviews": [],
-      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 1334588,
@@ -4631,7 +4682,9 @@
       "period_end": "2026-12-13",
       "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
       "reviews": [],
-      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 1263934,
@@ -4718,7 +4771,20 @@
       "period_end": "2026-12-13",
       "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
       "reviews": [],
-      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14.",
+      "cancellations": [
+        {
+          "travel_date": "2026-09-29",
+          "participants": 1,
+          "cancelled_on": "2026-09-28"
+        },
+        {
+          "travel_date": "2026-10-29",
+          "participants": 4,
+          "cancelled_on": "2026-10-30"
+        }
+      ],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     }
   ],
   "period": {

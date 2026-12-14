@@ -221,7 +221,9 @@
           "comment": "guide was very knowledgeable. she spoke loudly."
         }
       ],
-      "_note_reviews": "Reviews left on this activity's tagged bookings, Jul 1 - Dec 3 2026, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment: two rejected 1-star reviews (never public) and two rating-only reviews are left out. `tags` are every defect tag on that booking. Pulled 2026-12-04."
+      "_note_reviews": "Reviews left on this activity's tagged bookings, Jul 1 - Dec 3 2026, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment: two rejected 1-star reviews (never public) and two rating-only reviews are left out. `tags` are every defect tag on that booking. Pulled 2026-12-04.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 893244,
@@ -484,7 +486,9 @@
           "comment": "This was a wonderful tour. Our tour guide ivan was excellent. He was knowledgabe, informative and very kind. The castle was amazing and ivan made it come aluve. I highly recommend this tour"
         }
       ],
-      "_note_reviews": "Reviews left on this activity's tagged bookings, Jul 1 - Dec 3 2026, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment: two rejected 1-star reviews (never public) and two rating-only reviews are left out. `tags` are every defect tag on that booking. Pulled 2026-12-04."
+      "_note_reviews": "Reviews left on this activity's tagged bookings, Jul 1 - Dec 3 2026, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment: two rejected 1-star reviews (never public) and two rating-only reviews are left out. `tags` are every defect tag on that booking. Pulled 2026-12-04.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 894164,
@@ -584,7 +588,9 @@
       "period_end": "2026-12-03",
       "_note_period": "Round 3: every number here is recomputed for travel dates 2026-07-01..2026-12-03 (July 1 to the latest data), not taken from sxp_activity_criteria's rolling 180-day window. Method reproduces the table exactly over its own window; see v3/CLAUDE.md. platform_dbr and supplier_bookings_ts_months were not recomputed and are null.",
       "reviews": [],
-      "_note_reviews": "Reviews left on this activity's tagged bookings, Jul 1 - Dec 3 2026, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment: two rejected 1-star reviews (never public) and two rating-only reviews are left out. `tags` are every defect tag on that booking. Pulled 2026-12-04."
+      "_note_reviews": "Reviews left on this activity's tagged bookings, Jul 1 - Dec 3 2026, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment: two rejected 1-star reviews (never public) and two rating-only reviews are left out. `tags` are every defect tag on that booking. Pulled 2026-12-04.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 899804,
@@ -674,7 +680,9 @@
       "period_end": "2026-12-03",
       "_note_period": "Round 3: every number here is recomputed for travel dates 2026-07-01..2026-12-03 (July 1 to the latest data), not taken from sxp_activity_criteria's rolling 180-day window. Method reproduces the table exactly over its own window; see v3/CLAUDE.md. platform_dbr and supplier_bookings_ts_months were not recomputed and are null.",
       "reviews": [],
-      "_note_reviews": "Reviews left on this activity's tagged bookings, Jul 1 - Dec 3 2026, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment: two rejected 1-star reviews (never public) and two rating-only reviews are left out. `tags` are every defect tag on that booking. Pulled 2026-12-04."
+      "_note_reviews": "Reviews left on this activity's tagged bookings, Jul 1 - Dec 3 2026, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment: two rejected 1-star reviews (never public) and two rating-only reviews are left out. `tags` are every defect tag on that booking. Pulled 2026-12-04.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     },
     {
       "tour_id": 1189628,
@@ -764,7 +772,9 @@
       "period_end": "2026-12-03",
       "_note_period": "Round 3: every number here is recomputed for travel dates 2026-07-01..2026-12-03 (July 1 to the latest data), not taken from sxp_activity_criteria's rolling 180-day window. Method reproduces the table exactly over its own window; see v3/CLAUDE.md. platform_dbr and supplier_bookings_ts_months were not recomputed and are null.",
       "reviews": [],
-      "_note_reviews": "Reviews left on this activity's tagged bookings, Jul 1 - Dec 3 2026, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment: two rejected 1-star reviews (never public) and two rating-only reviews are left out. `tags` are every defect tag on that booking. Pulled 2026-12-04."
+      "_note_reviews": "Reviews left on this activity's tagged bookings, Jul 1 - Dec 3 2026, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment: two rejected 1-star reviews (never public) and two rating-only reviews are left out. `tags` are every defect tag on that booking. Pulled 2026-12-04.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
     }
   ],
   "period": {

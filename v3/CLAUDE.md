@@ -47,14 +47,51 @@ overview:
   (`sessionStorage` `sxp-onboarding-done`). The overview's **Learn more**
   (2818:128084, previously inert) reopens it at the takeover.
 - Icons from the node in `assets/icons/`: `gold-badge-a/b/c.svg` (the chip's
-  "badge 5", third piece mirrored), `calendar-24`, `clock-rotate`,
-  `badge-check`. Arrows reuse `ICONS.arrowRight`.
+  "badge 5", third piece mirrored), `calendar-24`, `clock-rotate`;
+  the third card uses `eye-ink.svg` (navy copy of `compass-eye`) instead of
+  the node's badge-check (Melanie, 14 Dec). Arrows reuse `ICONS.arrowRight`.
 - **The overview table sorts** by Product and by Badge status (2818:127499
   draws indicators on both). Status sorts by outcome, not label —
   `STATUS_RANK` in `app-overview.js`: Gold Standard, quality, operations,
   reviews. Not sortable on This month, where every row is a dash.
 - Not built: the node's fourth frame (2818:127148), a "This month" timeline
   still titled "Excellence program".
+
+## Activity page components, Dec 14 (2827:129658)
+
+Melanie, 14 Dec 2026: "Components -- Dec 14" replaces the earlier card and
+row designs.
+
+- **Cards** are plain white (1px #ebeef1, radius 8, padding 16). The coloured
+  top bar is gone. Titles: "Volume standards" (was Review count; key
+  `sec.volume` — `sec.review-count` still names the overview/onboarding
+  criterion), and "Operational standards – 2 of 2 passing" / "Quality
+  standards – 2 of 4 passing" (`sec.passing`). The locked quality card
+  (below 50 reviews) has a secondary-grey title, no count, and one tertiary
+  line "Quality metrics are unlocked after 50 new reviews".
+- **Rows**: a 120px tile — status icon and number on one line, the bar
+  beneath ("4.60 minimum", "2.0% maximum", "50 minimum"; `row.min` /
+  `row.max`) — then label and description, then any CTA on the right
+  ("Collect more reviews", "Contact us"). Failing icons are the red
+  x-square. Passing review/operational rows show the icon alone. "See
+  details" no longer turns into "Hide details"; the chevron flips.
+- **Copy** per the nodes: "Review count", "24-hour free cancellation",
+  "Trust and safety", rating "…from the last 6 months", pickup "Bookings with
+  at least one pickup issue flagged in a review or customer contact must be
+  {bar} or lower", severe T&S "…confirmed in this period". Spanish drafted.
+- **New row: Cancellation rate** (2827:129801), last in Quality standards.
+  `non_fm_cxl_rate` (under 1% shown without the leading zero, ".05%")
+  against a **1.0% maximum** the node draws — no field or
+  flag in `sxp_activity_criteria` carries it, so `CANCEL_RATE_BAR` in
+  `criteria-model.js` is hardcoded and will rot like the other deck numbers.
+  It **counts toward the badge** (section status, chip and `earnedBadge`);
+  no fixture changes outcome today. "See details" opens "Cancelled bookings"
+  (activity date, participants, cancelled on) from each activity's
+  `cancellations`, pulled from `dim_booking_defect.has_supplier_cancellation`
+  + `fact_booking_v2` (tickets, date_of_cancelation); counts reconcile with
+  `non_fm_cancellations`. **The node's Booking reference column is left
+  out**: the fixtures are public.
+- Not built: the node's "Booking card" (4737:1598), which no row uses yet.
 
 ## Suppliers: Split Local Tours and GetYourGuide France
 

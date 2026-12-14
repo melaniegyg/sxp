@@ -75,6 +75,17 @@
     n == null ? "—" : I18N.num(Math.floor(n * 100 + 1e-9) / 100, 1, 2);
   const status = (ok) => (ok ? "met" : "not-met");
 
+  // Components -- Dec 14 (2827:129658): every metric tile names its bar under
+  // the number — "4.60 minimum", "2.0% maximum", "50 minimum".
+  const minText = (n) => t("row.min", { v: I18N.num(n, 2, 2) });
+  const maxText = (n) => t("row.max", { v: I18N.num((n || 0) * 100, 1, 1) + I18N.pctSuffix() });
+
+  // Non-force-majeure supplier cancellations, a quality criterion of its own
+  // from 2827:129801 (Melanie, 2026-12-14). The node draws a 1.0% maximum;
+  // nothing in sxp_activity_criteria carries this bar or a flag for it.
+  const CANCEL_RATE_BAR = 0.01;
+  const cancelRateOk = (a) => (a.non_fm_cxl_rate || 0) <= CANCEL_RATE_BAR;
+
   const fmtDate = (iso, opts) =>
     new Date(iso + "T00:00:00Z").toLocaleDateString(I18N.locale(), {
       day: "numeric",
@@ -141,7 +152,8 @@
     const pickup = min ? a.crit_pickup_rate_min : a.crit_pickup_rate;
     const pickupOk = a.has_pickup ? pickup : true;
     return Boolean(
-      a.crit_in_scope && a.meets_entry && a.meets_ts && rating && defect && pickupOk
+      a.crit_in_scope && a.meets_entry && a.meets_ts && rating && defect && pickupOk &&
+        cancelRateOk(a)
     );
   };
 
@@ -157,7 +169,8 @@
         a.crit_flexible_cancellation
     ),
     quality: Boolean(
-      a.crit_rating && a.crit_defect_rate && (a.has_pickup ? a.crit_pickup_rate : true)
+      a.crit_rating && a.crit_defect_rate && (a.has_pickup ? a.crit_pickup_rate : true) &&
+        cancelRateOk(a)
     ),
   });
 
@@ -303,19 +316,21 @@
     const baseSections = [
       {
         id: "review-count",
-        title: t("sec.review-count"),
+        title: t("sec.volume"),   // "Volume standards", 2827:130114
         rows: [
           {
             id: "min-reviews",
             bannerReason: t("row.reviews.reason"),
             // 2423:106466 / 2423:106417: "50 reviews from this period". The
             // count shows only when failing; passing is the glyph alone.
+            // 2827:130098: "Review count"; failing shows the count with
+            // "50 minimum" beneath and "Collect more reviews" on the right.
             label: t("row.reviews.label", { n: MIN_REVIEWS }),
             description: t("row.reviews.desc"),
             status: status(a.crit_min_reviews),
             ...(belowReviewGate
               ? {
-                  metric: { value: String(a.reviews_in_window) },
+                  metric: { value: String(a.reviews_in_window || 0), sub: t("row.min", { v: MIN_REVIEWS }) },
                   cta: { label: t("row.reviews.cta") },
                 }
               : {}),
@@ -388,7 +403,7 @@
             label: t("row.rating.label"),
             description: ratingSentence(a),
             status: status(a.crit_rating),
-            metric: { value: ratingText(a.rating_in_window) },
+            metric: { value: ratingText(a.rating_in_window), sub: minText(a.rating_bar) },
             bannerReason: t("row.rating.reason"),
             // TODO(data): "Areas for improvement", the AI review summary
             // (2588:100101). Nothing in the export backs it, so it renders
@@ -408,7 +423,7 @@
             label: t("row.complaints.label"),
             description: rateSentence("row.complaints.desc", a.defect_rate_bar),
             status: status(a.crit_defect_rate),
-            metric: { value: pct(a.quality_defect_rate) },
+            metric: { value: pct(a.quality_defect_rate), sub: maxText(a.defect_rate_bar) },
             bannerReason: t("row.complaints.reason"),
             // `0%` is its own component variant, and `Passing` (drawn at 1.2%,
             // under the bar) still expands. So expandability tracks "are there
@@ -428,13 +443,31 @@
                   label: t("row.pickup.label"),   // was "Pickup problem rate"; 2519:10642
                   description: rateSentence("row.pickup.desc", pickupBar(a)),
                   status: status(a.crit_pickup_rate),
-                  metric: { value: pct(a.pickup_defect_rate) },
+                  metric: { value: pct(a.pickup_defect_rate), sub: maxText(pickupBar(a)) },
                   bannerReason: t("row.pickup.reason"),
                   disruptions: pickupTags,
                   disruptionsTitle: t("row.pickup.top"),
                 },
               ]
             : []),
+          // 2827:129801 "criteria_cancellation". "See details" opens the
+          // cancelled bookings; the node's Booking reference column is left
+          // out because the fixtures are public.
+          {
+            id: "cancel-rate",
+            label: t("row.cxl.label"),
+            description: t("row.cxl.desc"),
+            status: status(cancelRateOk(a)),
+            // Under 1% it drops the leading zero: ".05%", not "0.05%"
+            // (Melanie, 2026-12-14). This row only.
+            metric: { value: pct(a.non_fm_cxl_rate).replace(/^0(?=[.,]\d)/, ""), sub: maxText(CANCEL_RATE_BAR) },
+            bannerReason: t("row.cxl.reason"),
+            cancellations: (a.cancellations || []).map((c) => ({
+              ...c,
+              travel: fmtDate(c.travel_date, { weekday: "long", month: "short", day: "numeric", year: "numeric" }),
+              cancelled: fmtDate(c.cancelled_on, { month: "short", day: "numeric", year: "numeric" }),
+            })),
+          },
         ],
       },
     ];

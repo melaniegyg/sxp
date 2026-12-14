@@ -42,7 +42,9 @@ export const ICONS = {
     // .sx-chk / .sx-tick are hooks for the earned-badge celebration (round2.css).
     '<svg class="sx-chk" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path class="sx-tick" d="M6.5 12.2l3.6 3.6 7.2-7.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   notMet:
-    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="0" y="0" width="24" height="24" rx="4" fill="currentColor"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    // x-square (Figma 2405:10): a 20px rounded square inside the 24 box,
+    // knocked-out x. Red via currentColor on failing rows (2827:129658).
+    '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="1.9" y="1.7" width="20.4" height="20.4" rx="2.9" fill="currentColor"/><path d="M9.4 9.2l5.4 5.4M14.8 9.2l-5.4 5.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>',
   external:
     '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 2h8v8M14 2L6.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11 10.5V14H2V5h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   // everyday-objects / sparks, from Figma 2588:100101; currentColor so it
@@ -618,6 +620,10 @@ export const CriterionRow = {
   data: () => ({ showDetails: false }),
   computed: {
     failing() { return this.row.status === "not-met"; },
+    // What "See details" opens: the complaint breakdown, or (cancellation
+    // rate, 2827:129852) the cancelled bookings.
+    cancellations() { return this.row.cancellations || []; },
+    hasDetails() { return this.tags.length > 0 || this.cancellations.length > 0; },
     // The failing variant REPLACES the description rather than appending to it
     // — the cancellation row's fail copy tells you what to do instead of
     // restating the rule.
@@ -644,22 +650,21 @@ export const CriterionRow = {
     icons: () => ICONS,
   },
   template: `
-    <!-- The collapsed below-the-gate line: no metric, no detail, just a
-         statement that the metrics are withheld. -->
+    <!-- The collapsed below-the-gate line (2827:130147 "Not enough
+         reviews"): tertiary text, no icon, no metric. -->
     <div v-if="row.id === 'quality-blocked'" class="sx-row sx-row--blocked">
-      <StatusIcon :status="row.status" />
       <p class="sx-row__blocked">{{ row.label }}</p>
     </div>
 
     <div v-else class="sx-row" :class="{ 'is-failing': failing }">
+      <!-- 120px tile (2827:129658): icon and number on one line, the bar
+           ("4.60 minimum") beneath. -->
       <div class="sx-row__left">
-        <StatusIcon :status="row.status" />
-        <template v-if="row.metric">
-          <span class="sx-row__value">{{ row.metric.value }}</span>
-          <span v-if="row.metric.criteria" class="sx-row__criteria">
-            {{ t('row.criteria') }}<br>{{ row.metric.criteria }}
-          </span>
-        </template>
+        <div class="sx-row__status">
+          <StatusIcon :status="row.status" />
+          <span v-if="row.metric" class="sx-row__value">{{ row.metric.value }}</span>
+        </div>
+        <span v-if="row.metric && row.metric.sub" class="sx-row__criteria">{{ row.metric.sub }}</span>
       </div>
 
       <div class="sx-row__main">
@@ -683,8 +688,8 @@ export const CriterionRow = {
           <p class="sx-summary__meta">{{ row.reviewSummary.meta }}</p>
         </div>
 
-        <template v-if="tags.length">
-          <Button class="sx-see" variant="text" :label="showDetails ? t('row.hideDetails') : t('row.seeDetails')"
+        <template v-if="hasDetails">
+          <Button class="sx-see" variant="text" :label="t('row.seeDetails')"
                   :icon="'pi'" :aria-expanded="String(showDetails)"
                   @click="showDetails = !showDetails">
             <template #icon>
@@ -693,17 +698,28 @@ export const CriterionRow = {
               </svg>
             </template>
           </Button>
-          <DisruptionList v-if="showDetails"
+          <DisruptionList v-if="showDetails && tags.length"
                           :title="row.disruptionsTitle || t('row.complaints.top')"
                           :items="tags" :catalogue="catalogue" />
+          <!-- 2827:129852: "Cancelled bookings". The node's Booking
+               reference column is left out — the fixtures are public. -->
+          <div v-if="showDetails && cancellations.length" class="sx-cxl">
+            <p class="sx-cxl__title">{{ t('row.cxl.title') }}</p>
+            <DataTable :value="cancellations" class="sx-cxl__table">
+              <Column field="travel" :header="t('row.cxl.date')" />
+              <Column :header="t('row.cxl.pax')">
+                <template #body="{ data }">{{ t(data.participants === 1 ? 'row.cxl.pax.one' : 'row.cxl.pax.many', { n: data.participants }) }}</template>
+              </Column>
+              <Column field="cancelled" :header="t('row.cxl.on')" />
+            </DataTable>
+          </div>
         </template>
-
-        <!-- Primary outlined — #0071eb border and label, as 2423:106466 draws
-             "Collect more reviews" and 2423:106505 "Contact us". Was
-             severity="contrast" (navy) until Melanie, 2026-11-20. -->
-        <Button v-if="row.cta && failing" class="sx-row__cta" outlined rounded
-                :label="row.cta.label" />
       </div>
+
+      <!-- Primary outlined, right of the text (2827:130122 "Collect more
+           reviews", 2827:130138 "Contact us"). -->
+      <Button v-if="row.cta && failing" class="sx-row__cta" outlined rounded
+              :label="row.cta.label" />
     </div>
   `,
 };
@@ -724,6 +740,18 @@ export const SectionCard = {
     // red, not amber — it makes the activity ineligible outright, and matches
     // the red chip (2120:32157) and the red banner (2162:10512) above it.
     critical() { return this.failed && this.section.id === "operational"; },
+    blocked() { return this.section.rows.some((r) => r.id === "quality-blocked"); },
+    // "Operational standards – 0 of 2 passing" (2827:130138). Not on Volume
+    // standards, nor on the locked quality card.
+    title() {
+      const rows = this.section.rows;
+      if (this.section.id === "review-count" || this.blocked) return this.section.title;
+      return t("sec.passing", {
+        title: this.section.title,
+        n: rows.filter((r) => r.status === "met").length,
+        total: rows.length,
+      });
+    },
     bookingsText() {
       const n = this.section.bookings;
       // The string brackets the part set bold ("[301 bookings]"), so it can
@@ -734,11 +762,11 @@ export const SectionCard = {
     },
   },
   template: `
-    <Card class="sx-card" :class="{ 'is-failing': failed, 'is-critical': critical }">
-      <template #header><div class="sx-card__bar"></div></template>
+    <!-- 2827:129658: plain white cards — no coloured top bar any more. -->
+    <Card class="sx-card" :class="{ 'is-failing': failed, 'is-critical': critical, 'is-locked': blocked }">
       <template #title>
         <div class="sx-card__head">
-          <h3>{{ section.title }}</h3>
+          <h3>{{ title }}</h3>
           <!-- A card with a booking base names it in place of the period
                (Melanie, 2026-12-08): "Based on 308 bookings from …". -->
           <span v-if="section.bookings != null" class="sx-card__period">{{ bookingsText.before }}<strong>{{ bookingsText.n }}</strong>{{ bookingsText.after }}</span>
