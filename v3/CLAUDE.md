@@ -263,7 +263,9 @@ button. It shows **only when a review exists** on one of that tag's bookings.
     flagged by a customer care ticket (`care_api` / `care_chat`) that isn't
     already shown as a review — `careHidden()` in `criteria-model.js`. Not
     for relay emails or rating-only reviews: the note would misdescribe
-    them. Those bookings count but stay unexplained.
+    them. Those bookings count but stay unexplained. It carries no stars
+    (Melanie, 14 Dec; the node draws five grey ones), just the grey "G"
+    and "Anonymous GetYourGuide traveler".
   - **Diverges from the node:** no country after "GetYourGuide traveler" (the
     node has "- Germany"; we didn't pull it). Reply, Translate and Show
     details are inert. The thumbs toggle locally and aren't stored — they

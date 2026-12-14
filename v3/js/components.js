@@ -562,10 +562,9 @@ export const DisruptionList = {
             <!-- The pinned care note: shown when some of this complaint's
                  bookings were flagged outside a readable review. -->
             <li v-if="reviewsFor.careHidden > 0" class="sx-rv__card">
+              <!-- No stars on the care note (Melanie, 2026-12-14): it has no
+                   rating, and five grey stars read as a zero-star review. -->
               <div class="sx-rv__meta">
-                <Rating :model-value="0" readonly class="sx-rv__stars" aria-hidden="true">
-                  <template #officon><svg class="sx-rv__off" viewBox="0 0 14 14" width="24" height="24" aria-hidden="true"><path d="M7 .9l1.9 3.85 4.25.62-3.08 3 .73 4.23L7 10.6l-3.8 2 .73-4.23-3.08-3 4.25-.62L7 .9z" fill="currentColor"/></svg></template>
-                </Rating>
                 <span class="sx-rv__who"><span class="sx-rv__avatar is-anon">G</span>{{ t('dc.reviews.anon') }}</span>
               </div>
               <p class="sx-rv__text">{{ t('dc.reviews.careNote') }}</p>
