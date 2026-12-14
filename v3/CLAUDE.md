@@ -35,6 +35,12 @@ overview:
   the review gate misses two (review count and the withheld quality line),
   so it never appears as closest. The reasons are generalised from the
   node's two examples (`ob.why.*`).
+- **The takeover rises in from below; the readiness screen slides in from
+  the right** and the old one out to the left
+  (Vue `Transition`, `sx-ob-slide-*` in `round2.css`; fade only under
+  reduced motion). The sidebar returns only after the takeover has left
+  (`@left` → `navHidden`), and without its usual margin transition
+  (`is-instant`), which used to slide the page in from the left.
 - Finished or skipped, it stays closed for the browser session
   (`sessionStorage` `sxp-onboarding-done`). The overview's **Learn more**
   (2818:128084, previously inert) reopens it at the takeover.

@@ -951,3 +951,20 @@ a.p-button:hover { text-decoration: none; }
 }
 .sx-ob__act-text { flex: 1 1 0; }
 .sx-ob__act .p-button { flex: none; }
+
+/* Onboarding screens slide in from the right and out to the left. */
+.sidenav.is-instant, .page-main.is-instant { transition: none; }
+.sx-ob-slide-enter-active { transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .35s ease; }
+.sx-ob-slide-leave-active { transition: transform .2s ease-in, opacity .2s ease-in; }
+.sx-ob-slide-enter-from { transform: translateX(64px); opacity: 0; }
+/* The takeover is the first thing seen, so it rises from below instead
+   (Melanie, 2026-12-14); it still leaves to the left for the readiness
+   screen, which keeps the right-to-left slide. */
+.sx-ob--intro.sx-ob-slide-enter-from { transform: translateY(48px); }
+.sx-ob--intro.sx-ob-slide-enter-active { transition-duration: .45s; }
+.sx-ob-slide-leave-to { transform: translateX(-64px); opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .sx-ob-slide-enter-active, .sx-ob-slide-leave-active { transition: opacity .2s ease; }
+  .sx-ob-slide-enter-from, .sx-ob-slide-leave-to,
+  .sx-ob--intro.sx-ob-slide-enter-from { transform: none; }
+}

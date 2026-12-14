@@ -55,7 +55,7 @@ function reason(row, a) {
 
 export const Onboarding = {
   props: { step: String, sup: Object, hrefFor: Function },
-  emits: ["next", "done"],
+  emits: ["next", "done", "left"],
   computed: {
     icons: () => ICONS,
     // One built activity per in-scope row, with each standard's pass/fail.
@@ -103,9 +103,12 @@ export const Onboarding = {
       return f(this.sup.period.start) + " – " + f(this.sup.period.end);
     },
   },
+  // Each screen slides in from the right (Melanie, 2026-12-14); `out-in` so
+  // the old one leaves left before the new one enters.
   template: `
+    <Transition name="sx-ob-slide" mode="out-in" appear @after-leave="$emit('left')">
     <!-- 2818:126088 Body: hero, three "how the month works" cards, actions. -->
-    <section v-if="step === 'intro'" class="sx-ob sx-ob--intro" aria-labelledby="sx-ob-title">
+    <section v-if="step === 'intro'" key="intro" class="sx-ob sx-ob--intro" aria-labelledby="sx-ob-title">
       <div class="sx-ob__hero">
         <!-- Badge 2835:132334: the guiding-red brand chip with "badge 5"
              (three exported pieces, the third mirrored, as in the node). -->
@@ -145,7 +148,7 @@ export const Onboarding = {
     </section>
 
     <!-- 2818:127031 Content: header, readiness panel, closest, action. -->
-    <section v-else-if="step === 'ready'" class="sx-ob sx-ob--ready" aria-labelledby="sx-ob-ready">
+    <section v-else-if="step === 'ready'" key="ready" class="sx-ob sx-ob--ready" aria-labelledby="sx-ob-ready">
       <div class="sx-ob__head">
         <h1 id="sx-ob-ready" class="sx-ob__title">{{ t('ob.ready.title') }}</h1>
         <p class="sx-ob__body">{{ t('ob.ready.sub', { range }) }}</p>
@@ -184,5 +187,6 @@ export const Onboarding = {
         </Button>
       </div>
     </section>
+    </Transition>
   `,
 };

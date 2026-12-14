@@ -203,11 +203,22 @@ export const AppShell = {
     // documents, so without this the rail would spring back open on every
     // "View details". localStorage can throw (private windows, blocked site
     // data), so every touch of it is guarded and false is the fallback.
+    instant: false,
     collapsed: (() => {
       try { return localStorage.getItem("sxp-nav-collapsed") === "1"; }
       catch (e) { return false; }
     })(),
   }),
+  watch: {
+    // Leaving the onboarding takeover brings the sidebar back. Without this
+    // the page's margin-left transition would slide the content in from the
+    // left, against the onboarding's right-to-left slide (Melanie,
+    // 2026-12-14). Skip the transition for that one change.
+    hideNav() {
+      this.instant = true;
+      requestAnimationFrame(() => requestAnimationFrame(() => { this.instant = false; }));
+    },
+  },
   computed: {
     // The language toggle shows only for suppliers offered Spanish.
     bilingual() { return supportsSpanish(this.entry); },
@@ -255,7 +266,7 @@ export const AppShell = {
       </div>
     </header>
 
-    <aside v-if="!hideNav" class="sidenav" :class="{ 'is-collapsed': collapsed }">
+    <aside v-if="!hideNav" class="sidenav" :class="{ 'is-collapsed': collapsed, 'is-instant': instant }">
       <div class="sidenav__container">
         <div class="sidenav__top">
           <!-- Collapsed, the label is gone, so it becomes the tooltip and the
@@ -300,7 +311,7 @@ export const AppShell = {
       </div>
     </aside>
 
-    <main class="page-main" :class="{ 'is-nav-collapsed': collapsed, 'is-nav-hidden': hideNav }">
+    <main class="page-main" :class="{ 'is-nav-collapsed': collapsed, 'is-nav-hidden': hideNav, 'is-instant': instant }">
       <div class="page-inner">
         <slot></slot>
         <div style="height:60px;"></div>

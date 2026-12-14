@@ -54,6 +54,9 @@ const App = {
     // Onboarding (2818:126085): "intro" → "ready" → null (the overview).
     // Shown on landing until finished or skipped once this session.
     onboarding: onboardingDone() ? null : "intro",
+    // The takeover hides the sidebar. It comes back only once the takeover
+    // has slid out, so the leaving screen doesn't jump sideways.
+    navHidden: !onboardingDone(),
   }),
   computed: {
     icons: () => ICONS,
@@ -105,24 +108,25 @@ const App = {
     preLaunch(v) { if (v) this.filterStatus = null; },
   },
   methods: {
-    startOnboarding() { this.onboarding = "intro"; window.scrollTo(0, 0); },
+    startOnboarding() { this.navHidden = true; this.onboarding = "intro"; window.scrollTo(0, 0); },
+    onboardingLeft() { this.navHidden = this.onboarding === "intro"; },
     nextOnboarding() { this.onboarding = "ready"; window.scrollTo(0, 0); },
     // `leaving` is true when "View details" navigates away: mark it done but
     // don't flash the overview first.
     endOnboarding(leaving) {
       markOnboardingDone();
-      if (!leaving) { this.onboarding = null; window.scrollTo(0, 0); }
+      if (!leaving) { this.onboarding = null; this.navHidden = false; window.scrollTo(0, 0); }
     },
     href(row) {
       return pageHref("activity.html", (this.state.entry ? this.state.entry.id : "") + "/" + row.tourId, this.month);
     },
   },
   template: `
-    <AppShell :suppliers="state.suppliers" :entry="state.entry" :hide-nav="onboarding === 'intro'"
+    <AppShell :suppliers="state.suppliers" :entry="state.entry" :hide-nav="navHidden"
               :supplier-name="state.supplierName" @select="select" @lang="setLanguage">
 
       <Onboarding v-if="onboarding" :step="onboarding" :sup="sup" :href-for="href"
-                  @next="nextOnboarding" @done="endOnboarding" />
+                  @next="nextOnboarding" @done="endOnboarding" @left="onboardingLeft" />
 
       <template v-else>
       <!-- Return visit, 2818:127502: the title alone. The brand chip that sat
