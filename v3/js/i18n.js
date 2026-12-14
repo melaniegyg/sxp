@@ -8,7 +8,8 @@
 //
 // Conventions in the Spanish:
 //   - Peninsular Spanish (the supplier is in Seville), informal "tú".
-//   - "Excellent Experience" stays in English: it is the badge's brand name.
+//   - "Gold Standard" stays in English: it is the badge's brand name
+//     (renamed from "Excellent Experience", Melanie 2026-12-14, 2818:126085).
 //   - Activity titles are NOT translated (Melanie, 2026-11-20). They come
 //     from the data, not from here.
 //
@@ -30,7 +31,7 @@
       "nav.bookings": "Bookings",
       "nav.performance": "Performance",
       "nav.overview": "Overview",
-      "nav.excellence": "Excellence program",
+      "nav.excellence": "Gold Standard program",
       "nav.reviews": "Reviews",
       "nav.finance": "Finance",
       "nav.collapse": "Collapse",
@@ -49,13 +50,13 @@
       "months.next": "Next month",
       "period.checked": "Period checked: {range}",
       "list.and": " and ",
-      "doc.title": "{name} — Excellence program",
+      "doc.title": "{name} — Gold Standard program",
 
       // --- Overview ----------------------------------------------
-      "ov.badge": "Excellence",
-      "ov.title": "Excellence program",
+      "ov.badge": "Gold Standard",
+      "ov.title": "Gold Standard program",
       "ov.lede":
-        "The Excellent Experience badge celebrates the best activities on our marketplace where the activity provider has consistently delivered a professional, high-standard experience for our customers.",
+        "The Gold Standard badge celebrates the best activities on our marketplace where the activity provider has consistently delivered a professional, high-standard experience for our customers.",
       "ov.crit.title": "Program criteria",
       "ov.crit.sub": "Calculated every month based on the last 6 months",
       "ov.learnMore": "Learn more",
@@ -74,6 +75,35 @@
       "ov.empty": "No activities match these filters.",
       "ov.notInProgram": "Not in the program",
       "ov.reasonAria": "Why is this activity not in the program?",
+      // Onboarding, 2818:126085 (Melanie, 2026-12-14). Copy verbatim from
+      // the takeover and readiness frames; the "Missing:" reasons and the
+      // count line are generalised from the node's two examples.
+      "ob.eyebrow": "Launching January 2027",
+      "ob.title": "Announcing the new Gold Standard badge",
+      "ob.intro": "On the 1st of each month, activities that meet our standards get the Gold Standard badge for that month. Next month, we check again.",
+      "ob.how1.t": "On the 1st of every month",
+      "ob.how1.d": "We check each activity against 3 standards.",
+      "ob.how2.t": "Based on your last 6 months",
+      "ob.how2.d": "So one bad week won’t cost you the badge.",
+      "ob.how3.t": "Shown for the whole month",
+      "ob.how3.d": "Travelers see it on your activity until the next check.",
+      "ob.cta": "See where your activities stand",
+      "ob.skip": "Skip",
+      "ob.ready.title": "Here’s where your activities stand",
+      "ob.ready.sub": "Based on the last 6 months of bookings: {range}",
+      "ob.ready.reviews.d": "At least 50 new reviews in the last 6 months",
+      "ob.ready.count": "{n} of {total} activities",
+      "ob.closest.title": "Closest to the badge",
+      "ob.closest.sub.one": "This activity is missing just 1 standard. Start here.",
+      "ob.closest.sub.many": "These activities are missing just 1 standard. Start here.",
+      "ob.missing": "Missing: {section}. {reason}",
+      "ob.why.reviews": "{n} of 50 reviews so far.",
+      "ob.why.cancellation": "Cancellation policy is stricter than 24 hours.",
+      "ob.why.ts": "A trust and safety issue was found.",
+      "ob.why.rating": "Rating is below the bar.",
+      "ob.why.complaints": "Complaint rate is above the bar.",
+      "ob.why.pickup": "Pickup issue rate is above the bar.",
+      "ob.go": "Go to all my activities",
       "ineligible.reason": "Only guided tours and experiences are eligible for the program at this time",
       "ineligible.tip": "Think this activity should qualify? Contact Customer Care and we’ll check it for you",
       "exclusion.headline":
@@ -82,7 +112,7 @@
         "Your supplier account has been flagged due to evidence you have engaged in behavior that goes against our review policy. Reviews must reflect the experience of genuine customers and must not be influenced or manipulated in any way. As a result, your activities are excluded from the program for now.",
 
       // --- Chips -------------------------------------------------
-      "chip.excellence": "Excellence",
+      "chip.excellence": "Gold Standard",
       "chip.reviews": "Reviews not met",
       "chip.operations": "Operational standards not met",
       "chip.quality": "Quality standards not met",
@@ -90,9 +120,9 @@
       // --- Activity page -----------------------------------------
       "act.back": "Back",
       "act.tab.overview": "Performance overview",
-      "act.tab.excellence": "Excellence program",
+      "act.tab.excellence": "Gold Standard program",
       "act.tab.competitor": "Competitor report",
-      "act.status": "Excellence program status",
+      "act.status": "Gold Standard program status",
 
       // --- Promo (This month) ------------------------------------
       "promo.title": "Get rewarded for your excellence!",
@@ -191,7 +221,7 @@
       "dc.recent": "recent",
 
       // --- Banners -----------------------------------------------
-      "banner.earned.headline": "Nice work! This activity will receive an Excellent Experience badge in {month}",
+      "banner.earned.headline": "Nice work! This activity will receive a Gold Standard badge in {month}",
       "banner.earned.body": "As long as you continue to meet all the criteria below, the badge will be awarded on",
       "banner.excluded.headline": "This activity does not meet the operational standards to be eligible for the program",
       "banner.excluded.body":
@@ -230,7 +260,7 @@
       "nav.bookings": "Reservas",
       "nav.performance": "Rendimiento",
       "nav.overview": "Resumen",
-      "nav.excellence": "Programa de excelencia",
+      "nav.excellence": "Programa Gold Standard",
       "nav.reviews": "Reseñas",
       "nav.finance": "Finanzas",
       "nav.collapse": "Contraer",
@@ -248,12 +278,12 @@
       "months.next": "Próximo mes",
       "period.checked": "Periodo revisado: {range}",
       "list.and": " y ",
-      "doc.title": "{name} — Programa de excelencia",
+      "doc.title": "{name} — Programa Gold Standard",
 
-      "ov.badge": "Excelencia",
-      "ov.title": "Programa de excelencia",
+      "ov.badge": "Gold Standard",
+      "ov.title": "Programa Gold Standard",
       "ov.lede":
-        "La insignia Excellent Experience reconoce las mejores actividades de nuestro marketplace: aquellas en las que el proveedor ha ofrecido de forma constante una experiencia profesional y de gran calidad a nuestros clientes.",
+        "La insignia Gold Standard reconoce las mejores actividades de nuestro marketplace: aquellas en las que el proveedor ha ofrecido de forma constante una experiencia profesional y de gran calidad a nuestros clientes.",
       "ov.crit.title": "Criterios del programa",
       "ov.crit.sub": "Se calculan cada mes a partir de los últimos 6 meses",
       "ov.learnMore": "Más información",
@@ -272,6 +302,32 @@
       "ov.empty": "Ninguna actividad coincide con estos filtros.",
       "ov.notInProgram": "Fuera del programa",
       "ov.reasonAria": "¿Por qué esta actividad no está en el programa?",
+      "ob.eyebrow": "Lanzamiento en enero de 2027",
+      "ob.title": "Presentamos la nueva insignia Gold Standard",
+      "ob.intro": "El día 1 de cada mes, las actividades que cumplen nuestros estándares reciben la insignia Gold Standard para ese mes. Al mes siguiente, volvemos a comprobarlo.",
+      "ob.how1.t": "El día 1 de cada mes",
+      "ob.how1.d": "Revisamos cada actividad según 3 estándares.",
+      "ob.how2.t": "Según tus últimos 6 meses",
+      "ob.how2.d": "Así, una mala semana no te hará perder la insignia.",
+      "ob.how3.t": "Visible todo el mes",
+      "ob.how3.d": "Los viajeros la ven en tu actividad hasta la siguiente revisión.",
+      "ob.cta": "Mira cómo están tus actividades",
+      "ob.skip": "Omitir",
+      "ob.ready.title": "Así están tus actividades",
+      "ob.ready.sub": "Según las reservas de los últimos 6 meses: {range}",
+      "ob.ready.reviews.d": "Al menos 50 reseñas nuevas en los últimos 6 meses",
+      "ob.ready.count": "{n} de {total} actividades",
+      "ob.closest.title": "Las más cerca de la insignia",
+      "ob.closest.sub.one": "A esta actividad solo le falta 1 estándar. Empieza por aquí.",
+      "ob.closest.sub.many": "A estas actividades solo les falta 1 estándar. Empieza por aquí.",
+      "ob.missing": "Falta: {section}. {reason}",
+      "ob.why.reviews": "{n} de 50 reseñas por ahora.",
+      "ob.why.cancellation": "La política de cancelación es más estricta que 24 horas.",
+      "ob.why.ts": "Se ha detectado un problema de confianza y seguridad.",
+      "ob.why.rating": "La valoración está por debajo del mínimo.",
+      "ob.why.complaints": "La tasa de quejas supera el máximo.",
+      "ob.why.pickup": "La tasa de problemas de recogida supera el máximo.",
+      "ob.go": "Ir a todas mis actividades",
       "ineligible.reason": "Por ahora, solo los tours guiados y las experiencias pueden participar en el programa",
       "ineligible.tip": "¿Crees que esta actividad debería participar? Contacta con atención al cliente y lo revisaremos",
       "exclusion.headline":
@@ -279,16 +335,16 @@
       "exclusion.body":
         "Tu cuenta de proveedor ha sido marcada porque hay indicios de que has incurrido en conductas contrarias a nuestra política de reseñas. Las reseñas deben reflejar la experiencia de clientes reales y no pueden estar influidas ni manipuladas de ninguna manera. Por este motivo, tus actividades quedan excluidas del programa por ahora.",
 
-      "chip.excellence": "Excelencia",
+      "chip.excellence": "Gold Standard",
       "chip.reviews": "Reseñas: no cumple",
       "chip.operations": "Estándares operativos: no cumple",
       "chip.quality": "Estándares de calidad: no cumple",
 
       "act.back": "Volver",
       "act.tab.overview": "Resumen de rendimiento",
-      "act.tab.excellence": "Programa de excelencia",
+      "act.tab.excellence": "Programa Gold Standard",
       "act.tab.competitor": "Informe de la competencia",
-      "act.status": "Estado en el programa de excelencia",
+      "act.status": "Estado en el programa Gold Standard",
 
       "promo.title": "¡Tu excelencia tiene recompensa!",
       "promo.desc":
@@ -382,7 +438,7 @@
       "dc.takeAction": "Tomar medidas",
       "dc.recent": "recientes",
 
-      "banner.earned.headline": "¡Buen trabajo! Esta actividad recibirá la insignia Excellent Experience en {month}",
+      "banner.earned.headline": "¡Buen trabajo! Esta actividad recibirá la insignia Gold Standard en {month}",
       "banner.earned.body": "Siempre que sigas cumpliendo todos los criterios que aparecen a continuación, la insignia se otorgará el",
       "banner.excluded.headline": "Esta actividad no cumple los estándares operativos para participar en el programa",
       "banner.excluded.body":

@@ -11,6 +11,39 @@ Live: `https://melaniegyg.github.io/sxp/v3/` · Local: `http://localhost:8150/v3
 **Active.** Round 3 is for experiments. Unlike `v2/`, this tree is meant to
 change.
 
+## Gold Standard, and the onboarding in front of the overview
+
+**Renamed to Gold Standard** (Melanie, 14 Dec 2026, Figma 2818:126085). Every
+supplier-facing string is in `js/i18n.js` ("Gold Standard program", the navy
+"Gold Standard" chip, "receive a Gold Standard badge"); Spanish keeps the
+brand name in English ("Programa Gold Standard"). i18n keys and CSS classes
+still say `excellence`. The brand chip above the overview title is gone: the
+return-visit node (2818:127502) hides it.
+
+**Onboarding** — `js/onboarding.js`, shown on `index.html` before the
+overview:
+
+- **Takeover** (2818:126086): top nav only (`AppShell`'s `hideNav`), the
+  guiding-red Gold Standard chip, "Announcing the new Gold Standard badge",
+  three "how the month works" cards. "See where your activities stand" goes
+  on; "Skip" goes to the overview.
+- **Readiness** (2818:127029): per standard, how many in-scope activities
+  meet it, with a bar; then "Closest to the badge", the activities missing
+  exactly one standard, each with a "Missing: {standard}. {reason}" line and
+  View details. The node's numbers are a mock; these come from `SXP.build`
+  on each activity, so they agree with the activity pages. An activity below
+  the review gate misses two (review count and the withheld quality line),
+  so it never appears as closest. The reasons are generalised from the
+  node's two examples (`ob.why.*`).
+- Finished or skipped, it stays closed for the browser session
+  (`sessionStorage` `sxp-onboarding-done`). The overview's **Learn more**
+  (2818:128084, previously inert) reopens it at the takeover.
+- Icons from the node in `assets/icons/`: `gold-badge-a/b/c.svg` (the chip's
+  "badge 5", third piece mirrored), `calendar-24`, `clock-rotate`,
+  `badge-check`. Arrows reuse `ICONS.arrowRight`.
+- Not built: the node's fourth frame (2818:127148), a "This month" timeline
+  still titled "Excellence program".
+
 ## Suppliers: Split Local Tours and GetYourGuide France
 
 `data/` holds two suppliers. The other four round-2 suppliers were removed

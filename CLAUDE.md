@@ -5,9 +5,10 @@ progress toward the **Excellent Experience** badge (internally the Supplier
 Excellence Program, SXP). No build step — plain HTML/CSS/JS.
 
 The badge has been called "Top Choice" and "GetYourGuide's choice" at points,
-then ‘Excellent experience’ — quoted, lowercase second word. Current is
-**Excellent Experience**: unquoted, title case, per 566:53353 and the revised
-banners. Some identifiers still say `TopChoice`.
+then ‘Excellent experience’, then **Excellent Experience** (566:53353). Current
+is **Gold Standard** (Melanie, 14 Dec 2026, 2818:126085), round 3 only — the
+frozen rounds keep their old names. Some identifiers still say `TopChoice`
+or `excellence`.
 
 ## Three trees: round 1 at the root, round 2 in `v2/`, round 3 in `v3/`
 

@@ -587,6 +587,9 @@
             body: t("exclusion.body"),
           }
         : null,
+      // The file's own exclusion record, for re-running build() per activity
+      // (the onboarding readiness screen).
+      exclusionRaw: file.supplier_exclusion || null,
       eligible: rows.filter((r) => r.inScope),
       ineligible: rows.filter((r) => !r.inScope),
     };

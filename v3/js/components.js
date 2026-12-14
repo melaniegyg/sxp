@@ -174,7 +174,9 @@ export const SupplierSwitcher = {
 // `trailing` marks the four parents that carry a chevron.
 export const AppShell = {
   components: { SupplierSwitcher },
-  props: { suppliers: Array, entry: Object, supplierName: String },
+  props: { suppliers: Array, entry: Object, supplierName: String,
+    // The onboarding takeover (2818:126086) draws the top nav only.
+    hideNav: Boolean },
   emits: ["select", "lang"],
   data: () => ({
     // `key` is the i18n key; the label is resolved at render time.
@@ -253,7 +255,7 @@ export const AppShell = {
       </div>
     </header>
 
-    <aside class="sidenav" :class="{ 'is-collapsed': collapsed }">
+    <aside v-if="!hideNav" class="sidenav" :class="{ 'is-collapsed': collapsed }">
       <div class="sidenav__container">
         <div class="sidenav__top">
           <!-- Collapsed, the label is gone, so it becomes the tooltip and the
@@ -298,7 +300,7 @@ export const AppShell = {
       </div>
     </aside>
 
-    <main class="page-main" :class="{ 'is-nav-collapsed': collapsed }">
+    <main class="page-main" :class="{ 'is-nav-collapsed': collapsed, 'is-nav-hidden': hideNav }">
       <div class="page-inner">
         <slot></slot>
         <div style="height:60px;"></div>

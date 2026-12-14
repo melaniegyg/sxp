@@ -4,6 +4,7 @@
 import { createSxpApp } from "./primevue-setup.js";
 import { AppShell, StatusTag, ExclusionBanner, ICONS } from "./components.js";
 import { createSupplierState, pageHref, initialMonth } from "./supplier-data.js";
+import { Onboarding, onboardingDone, markOnboardingDone } from "./onboarding.js";
 
 const { reactive } = window.Vue;
 
@@ -30,7 +31,7 @@ const CRITERIA = [
 ];
 
 const App = {
-  components: { AppShell, StatusTag, ExclusionBanner },
+  components: { AppShell, StatusTag, ExclusionBanner, Onboarding },
   setup() {
     const model = reactive({ sup: null });
     const { state, init, select, setLanguage } = createSupplierState(reactive, (file) => {
@@ -50,6 +51,9 @@ const App = {
     criteria: CRITERIA,
     filterStatus: null,
     filterProduct: null,
+    // Onboarding (2818:126085): "intro" → "ready" → null (the overview).
+    // Shown on landing until finished or skipped once this session.
+    onboarding: onboardingDone() ? null : "intro",
   }),
   computed: {
     icons: () => ICONS,
@@ -101,19 +105,29 @@ const App = {
     preLaunch(v) { if (v) this.filterStatus = null; },
   },
   methods: {
+    startOnboarding() { this.onboarding = "intro"; window.scrollTo(0, 0); },
+    nextOnboarding() { this.onboarding = "ready"; window.scrollTo(0, 0); },
+    // `leaving` is true when "View details" navigates away: mark it done but
+    // don't flash the overview first.
+    endOnboarding(leaving) {
+      markOnboardingDone();
+      if (!leaving) { this.onboarding = null; window.scrollTo(0, 0); }
+    },
     href(row) {
       return pageHref("activity.html", (this.state.entry ? this.state.entry.id : "") + "/" + row.tourId, this.month);
     },
   },
   template: `
-    <AppShell :suppliers="state.suppliers" :entry="state.entry"
+    <AppShell :suppliers="state.suppliers" :entry="state.entry" :hide-nav="onboarding === 'intro'"
               :supplier-name="state.supplierName" @select="select" @lang="setLanguage">
 
-      <!-- 2423:103415: the Excellence badge sits 8 above the title. -->
+      <Onboarding v-if="onboarding" :step="onboarding" :sup="sup" :href-for="href"
+                  @next="nextOnboarding" @done="endOnboarding" />
+
+      <template v-else>
+      <!-- Return visit, 2818:127502: the title alone. The brand chip that sat
+           above it (2423:103415) is hidden in that node's Slot. -->
       <div class="sx-pagehead">
-        <span class="sx-brandbadge">
-          <span class="sx-brandbadge__icon" v-html="icons.compactBadge"></span>{{ t('ov.badge') }}
-        </span>
         <h1 class="page-title">{{ t('ov.title') }}</h1>
       </div>
       <p class="sx-lede">{{ t('ov.lede') }}</p>
@@ -133,7 +147,8 @@ const App = {
             <!-- Primary outlined: 2423:103426 gives border AND label as
                  #0071eb. Not the contrast severity, which is the navy pair.
                  (No backticks in here: the template is a backtick string.) -->
-            <Button outlined rounded>
+            <!-- Reopens the onboarding at the takeover (2818:128084). -->
+            <Button outlined rounded @click="startOnboarding">
               <span class="p-button-label">{{ t('ov.learnMore') }}</span>
               <span class="sx-btn-icon" v-html="icons.arrowRight"></span>
             </Button>
@@ -221,6 +236,7 @@ const App = {
             </Column>
           </DataTable>
         </template>
+      </template>
       </template>
     </AppShell>
   `,
