@@ -1,0 +1,245 @@
+# SXP round 3 — what differs from round 2
+
+Read `../CLAUDE.md`, then `../v2/CLAUDE.md`. Everything there still applies;
+`v3/` started as a byte-for-byte copy of `v2/` on 4 Dec 2026. This file only
+records what round 3 changes.
+
+Live: `https://melaniegyg.github.io/sxp/v3/` · Local: `http://localhost:8150/v3/`
+
+## Status
+
+**Active.** Round 3 is for experiments. Unlike `v2/`, this tree is meant to
+change.
+
+## Split Local Tours only
+
+`data/` holds one supplier, Split Local Tours (499177). The other four round-2
+suppliers were removed from `v3/data/` and from `suppliers.json`; they remain
+in `../v2/data/`. The switcher still works, it just has one entry.
+
+### The period: July 1 to the latest data
+
+**Rule (Melanie, 4 Dec 2026):** on Next month, the period checked runs from
+**July 1 to the latest data date**. It grows toward Dec 31 and is never longer
+than the award period. Today that is **July 1 – Dec 3, 2026** (156 days).
+
+`sxp_activity_criteria` does **not** follow this rule. It looks back 180 days
+from yesterday (Jun 7 – Dec 3 at the 12:51 refresh), and each row's
+`window_start`/`window_end` are that activity's first and last travel date
+inside the lookback. So Split's fixture is **recomputed, not exported**:
+
+| Number | Source, travel date Jul 1 – Dec 3 |
+|---|---|
+| Bookings (`defect_denominator`) | `dwh.fact_booking_v2`, `status_id IN (1,2)` |
+| Complaints, pickup issues, T&S tag bookings | `on_trip.dim_booking_defect` on those bookings, by tag name; complaints also count `has_supplier_cancellation` |
+| Reviews, rating | `dwh.fact_review`, `status = 'active'`, joined on `booking_id` |
+
+**Verified before use:** run over the table's *own* windows, this method
+reproduces its bookings, complaint and pickup counts, review counts and
+ratings exactly for all five Split activities. One gap: the table's
+`non_fm_cancellations` (1 on 893244) isn't reproduced by
+`has_supplier_cancellation` (0), though the complaint total still matched.
+
+Pass/fail is then recomputed in the fixture with the table's own rules, which
+hold on every row: reviews >= 50; rating >= `rating_bar` (global 4.6);
+complaints and pickup <= `defect_rate_bar` (global 2.0%); T&S tag rate fails
+at > 0.5% on >= 2 bookings; badge = every criterion. Bars, in-scope, the
+cancellation policy and T&S rules A and B are taken as-is from the table
+(12:51 refresh) — they don't depend on the period. `platform_dbr` and
+`supplier_bookings_ts_months` were not recomputed and are null.
+
+Because the totals and the tag lists now come from the same bookings, **every
+complaint list adds up exactly** to the number behind its rate — the round-2
+reconciliation gap doesn't occur here.
+
+The period lives in the data (`period_start`/`period_end` on each row,
+`period` on the file); `periodOf()` in `criteria-model.js` reads it and falls
+back to the fixed Jul 1 – Dec 31. `window_start`/`window_end` are set to the
+same dates, so the chart's months run Jul–Dec (December holds 3 days).
+
+**The period is not 180 days.** Jul 1 – Dec 31 is 184 days. "Never more than
+180" and "ends Dec 31" can't both hold; the page follows the dates.
+
+**To refresh:** re-run the queries for Jul 1 to the new latest date, and
+re-read bars and flags from the table. `scratchpad` scripts aren't kept;
+the method above is the spec.
+
+### Outcome, July 1 – Dec 3
+
+| Tour | Result |
+|---|---|
+| 862564 Diocletian's Palace | **Earns** — 962 bookings, rating 4.79 (bar 4.7), complaints 0.31%, pickup 0.52% |
+| 893244 Split and Trogir | Misses complaints (7/301 = 2.3%) and pickup (6/301 = 2.0%), bar 1.0%. **Passes T&S**: only 1 T&S booking since Jul 1 (the June 13 one falls outside) |
+| 894164 Trogir | Under 50 reviews (1) |
+| 899804, 1189628 | Under 50 reviews (1, 2) |
+
+## Open problems this data creates
+
+**No Split activity fails the T&S tag rate any more** (since the switch to
+July 1). The tag-rate banner, red Operational card and red chip below are
+still built and correct, just unreachable with this data; they were checked
+against the earlier pull, when 893244 failed it.
+
+**893244 fails `crit_ts_tag_rate`, and the T&S row says the wrong thing.**
+Two separate issues:
+
+1. **The rule looks activity-level now.** `../CLAUDE.md` says rule C is
+   supplier-only (`supplier_ts_tag_rate > 0.005 AND supplier_ts_tag_bookings >= 2`).
+   Split's supplier rate is 0.14% on 2 bookings — that formula would *pass*.
+   The activity's own `ts_tag_rate` is 0.65% on 2 bookings, which fails, and
+   only 893244 is flagged. **Verified 4 Dec 2026 across the whole table:**
+   `crit_ts_tag_rate = NOT (ts_tag_rate > 0.005 AND ts_tag_bookings >= 2)`
+   holds on 201,310 / 201,310 rows; the supplier formula on only 170,017. Rule
+   C is now per activity. Rules A and B were not re-checked.
+2. **Rule C's failure state is built, from 2162:10512** (4 Dec 2026). Until
+   then the page fell back to the severe-case sentence and told this supplier
+   it had *"a severe trust and safety case confirmed"* — false.
+
+   - **Banner:** the red `critical` variant Party Deck's exclusion already
+     used (no icon, Title 3 + Body), copy verbatim from the node:
+     "This activity does not meet the operational standards to be eligible
+     for the program" / "…because it has a pattern of trust and safety
+     investigations from the last 6 months." It replaces the amber
+     "see those sections below to find out how to improve" banner, and wins
+     over the below-review-gate banner — a tag-rate failure makes the
+     activity ineligible outright. Its other failures (here complaints and
+     pickup) still show in their own sections.
+   - **Row:** the T&S row's fail line (`row.ts.failTagRate`) is the same
+     sentence as the banner body. The node draws only the banner, but Melanie
+     confirmed this as the row copy on 4 Dec 2026 — the repeat is intended.
+   - **Precedence:** `tsTagRateOnly()` in `criteria-model.js`. A severe case
+     (rule A) keeps its own sentence; a supplier exclusion beats both.
+   - **Spanish** for both strings is a draft, like the rest of `i18n.js`.
+
+   **Open:** the node's layer name is "Banner - severe T&S case in this
+   activity", and "a pattern of trust and safety *investigations*" reads
+   closer to rule B (investigated case rate) than rule C (complaint tags).
+   Used for rule C because Melanie pointed it there; worth confirming the
+   wording with design. Rule B and supplier-level severe still have no state.
+
+## The Operations not met chip is red
+
+Per 2120:32157 (Melanie, 4 Dec 2026): `operations` maps to the Tag's `danger`
+severity, `{GYG.surface.criticalWeak}` #ffe8ed on `{GYG.label.critical}`
+#c72a3d, in `SEVERITY` in `js/components.js`. Reviews and Quality stay amber
+`warn`. Nothing hand-coded: `danger` is the ported preset's own pairing.
+
+The chip labels follow that node too: "Operational standards not met" /
+"Quality standards not met" (`chip.*` in `js/i18n.js`; Spanish drafted to
+match). "Reviews not met" is unchanged — the node draws no review chip.
+
+**The activity page's Operational standards card is red when it fails**
+(Melanie, 4 Dec 2026): its top bar is critical-weak #ffe8ed (`--sx-red-bar`,
+`.sx-card.is-critical` in `css/round2.css`, set by `SectionCard.critical()`
+in `components.js`). The other sections still fail in amber. So round 3 now
+fails in two colours: red for operations (ineligible outright), amber for
+everything you can improve. Rows' ✕ icons are unchanged.
+
+## Complaint lists show booking counts
+
+Melanie, 4 Dec 2026: each complaint and pickup issue under "See details" shows
+the number of bookings it was flagged on ("3 bookings", "1 booking"),
+replacing round 2's "38% of complaints". `bookingsText()` in
+`DisruptionList`, keys `dc.bookings.one` / `dc.bookings.many` (Spanish
+drafted). The `dc.share*` keys and the `shareKey` prop are gone.
+
+This **reverses** the rule in `../CLAUDE.md` and `../v2/CLAUDE.md` that tag
+counts are never shown — for round 3 only. The usual risk is that the
+counts don't sum to the booking count behind the rate above them. Since the
+July 1 recompute they do for Split (same bookings feed both), but a booking
+carrying two tags would still be counted under each. The tile rates and their
+bars stay percentages.
+
+## Affected bookings chart, per complaint
+
+**Hidden on every activity** (Melanie, 4 Dec 2026). Still built;
+`SHOW_BOOKING_CHART` at the top of `DisruptionList` in `components.js`
+brings it back. The data (`monthly`) is still computed. What follows
+describes it when shown.
+
+From 2692:75766 (Melanie, 4 Dec 2026). Each open complaint/pickup card ends,
+after Resources, with "Affected bookings", the tag's booking count, and a
+monthly bar chart with a hover tooltip ("Sep 2026 / 2 bookings").
+
+- **Data is real.** `monthly()` in `criteria-model.js` counts distinct
+  `booking_id` per month by **travel date**, from `dbr_tags` (quality) and
+  `pickup_problem_rate.applicable_records` filtered to the tag (pickup).
+  Months sum to the tag's count. The complaint table was current to
+  3 Dec 2026 at the pull, so an empty late month is real, not a data gap.
+- **Months follow `window_start`–`window_end`**, which the July 1 recompute
+  sets to the period itself, so the chart runs Jul–Dec and agrees with the
+  "Period checked" label. December holds only the days up to the latest
+  data.
+- **Diverges from the node:** a linear y-axis with small steps (0/1/2 for
+  Split), not the node's uneven 0/5/10/20/30/40, which would distort bar
+  heights. The node's header badge ("60 bookings", a black pill) was not
+  adopted — the header keeps the plain "3 bookings" text.
+- `BookingChart` in `components.js`, `.sx-bc*` in `round2.css`. Hand-built
+  from divs: PrimeVue's Chart needs Chart.js, which isn't vendored. A
+  visually hidden table carries the same numbers for screen readers.
+- Split's counts are tiny (mostly 0–1 per month), so the charts are sparse.
+  Hover only; the bars aren't keyboard-focusable yet.
+
+## Related reviews, per complaint
+
+From 2700:76750 (Melanie, 4 Dec 2026). An open complaint/pickup card ends
+with a blue strip (`interactive/primary` #0071eb — Melanie, 4 Dec 2026; the node draws `interactive/secondary` navy): "Take a look at what travelers
+have said to help you improve" and an outlined "See related reviews →"
+button. It shows **only when a review exists** on one of that tag's bookings.
+
+- **Data is real.** Each Split activity carries `reviews`: `dwh.fact_review`
+  joined on `booking_id` to the tagged bookings, Jul 1 – Dec 3. Only
+  `status = 'active'` reviews with a comment — the two rejected 1-star
+  reviews were never public and these files are served publicly; the two
+  rating-only ones have nothing to read. 7 reviews over 862564 and 893244.
+  **Only a review that raised the tag is shown** (Melanie, 8 Dec 2026):
+  `related()` in `criteria-model.js` needs a record for that booking and
+  tag with `defect_source: "review"`. Matching on the booking alone put two
+  glowing 5-star reviews under "Unclear pickup" whose tag came from email
+  relay. With the filter, only 2 of the 7 show: 433324398 (862564) and
+  416077117 (893244, under both Not As Advertised and Pickup late).
+- **The button opens the reviews dialog, 2700:77893.** Title is the
+  complaint's name; copy is the node's, verbatim (`dc.reviews.*`). Each
+  review is a bordered card: stars (PrimeVue `Rating`, readonly, on the
+  portal's rating preset; unset stars drawn filled grey through the
+  `officon` slot to match the node), the number, a "G" avatar with
+  "GetYourGuide traveler", date, comment, Reply / Translate, the activity
+  with Show details, and "Does this review match the above category?" with
+  thumbs.
+  - **A pinned care note comes first** only when the tag has a booking
+    flagged by a customer care ticket (`care_api` / `care_chat`) that isn't
+    already shown as a review — `careHidden()` in `criteria-model.js`. Not
+    for relay emails or rating-only reviews: the note would misdescribe
+    them. Those bookings count but stay unexplained.
+  - **Diverges from the node:** no country after "GetYourGuide traveler" (the
+    node has "- Germany"; we didn't pull it). Reply, Translate and Show
+    details are inert. The thumbs toggle locally and aren't stored — they
+    would be the place to catch the tag mismatches below.
+  - Icons downloaded from the node into `assets/icons/` (baked-in colours).
+- **Reviews often contradict their tag** when the tag came from somewhere
+  else — pickup and accessibility tags raised in relay emails or care
+  tickets on bookings whose review is 5 stars. That is why the source filter
+  above exists.
+- The strip sits below the Affected bookings chart; 2700:76750 has no chart,
+  2692:75766 has no strip, so the order is ours.
+
+## Booking base in every card header
+
+Melanie, 4 Dec 2026, revised 8 Dec; no design node. Every card's header
+reads "Based on **301 bookings** from July 1, 2026 – Dec 3, 2026" in place of
+"Period checked" — the bracketed part of `sec.bookings.*` is set bold. The
+number is `defect_denominator`, the quality rates' own denominator (falls
+back to `total_bookings`), one figure for all three cards and shown below
+the review gate too; `bookings` is stamped on each section in
+`criteria-model.js`. The range ends at the data end (Dec 3), same as
+"Period checked", which remains only as a fallback. Spanish drafted.
+
+**Party Deck's "Areas for improvement" is gone with Party Deck.** The block
+was hand-written for that fixture only; Split has no review summary.
+
+## No recommended action on "Activity not as described"
+
+Hidden (Melanie, 4 Dec 2026): `recActionKey` is `null` for
+`Activity Not As Advertised` in `data/defect-catalogue.json`, with a
+`_note_recAction` saying what the sheet maps it to. Other tags keep their
+cards. Restore the key to bring it back.

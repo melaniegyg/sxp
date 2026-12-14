@@ -1,0 +1,811 @@
+// ============================================================
+// SXP ROUND 2 — components
+//
+// Replaces js/criteria-render.js, which built pages by concatenating HTML
+// strings and then hand-wired the toggles afterwards. Everything a PrimeVue
+// component covers is now that component; what is left in css/round2.css is
+// page layout and the handful of pieces the library has no equivalent for
+// (the pre-launch timeline, the criterion row's metric column).
+//
+// Templates are JS strings, never in-DOM. The HTML parser case-folds tag
+// names, so a <Button> written into the document arrives as the native
+// <button> and the component never resolves — the same trap for <Select>,
+// <Column> and <Tag>. In a string template Vue does its own parsing and the
+// casing survives.
+// ============================================================
+import { LOCKED, activityCount, supportsSpanish } from "./supplier-data.js";
+
+// Copy comes from js/i18n.js. Templates call the global `t` (registered in
+// primevue-setup.js); plain JS here uses this.
+const t = (key, vars) => window.SXP_I18N.t(key, vars);
+
+// ---------------------------------------------------------------
+// Icons
+// ---------------------------------------------------------------
+// Figma exports, not PrimeIcons. README-UI.md in supply-frontend is explicit:
+// PrimeIcons ship with PrimeVue and are NOT to be used for app icons — the
+// Supplier Portal uses Compass. These four are drawn inline because they are
+// status marks inside our own components rather than icon-font glyphs.
+//
+// Pass is a checkbox, fail an X in the same dark square. Neither is red or
+// green: colour lives in the section card's top bar. (2423:103908)
+export const ICONS = {
+  // Circled "i", 24px, currentColor — the ineligible table's tooltip trigger.
+  info:
+    '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 10.5v6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor"/></svg>',
+  // features / certifications / compact-badge (Figma 12:12314), inlined with
+  // currentColor: the export is white, and it sits on the navy Excellence
+  // chip both in the page header (2423:103415) and in the table.
+  compactBadge:
+    '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10.8474 6.90216L7.4822 10.492L5.21267 8.55548L6.1863 7.41388L7.36696 8.42169L9.75271 5.87677L10.8474 6.90216Z" fill="currentColor"/><path d="M6.33474 1.65313C7.24797 0.717939 8.75258 0.717902 9.66579 1.65313L10.072 2.07012C10.2301 2.2318 10.4475 2.32177 10.6736 2.31915L11.2556 2.31231C12.5626 2.29674 13.6265 3.35988 13.6111 4.6668L13.6043 5.24884C13.6016 5.47513 13.6914 5.69326 13.8533 5.85138L14.2693 6.25763C15.2046 7.17086 15.2046 8.67545 14.2693 9.58868L13.8533 9.99493C13.6915 10.153 13.6017 10.3703 13.6043 10.5965L13.6111 11.1785C13.6267 12.4856 12.5627 13.5496 11.2556 13.534L10.6736 13.5272C10.4475 13.5245 10.2301 13.6144 10.072 13.7762L9.66579 14.1932C8.75263 15.1283 7.24799 15.1282 6.33474 14.1932L5.92849 13.7762C5.77038 13.6143 5.55225 13.5245 5.32595 13.5272L4.74392 13.534C3.43696 13.5494 2.37386 12.4855 2.38942 11.1785L2.39626 10.5965C2.39886 10.3703 2.3081 10.153 2.14626 9.99493L1.73024 9.58868C0.794995 8.67545 0.794995 7.17086 1.73024 6.25763L2.14626 5.85138C2.30818 5.69326 2.39896 5.47513 2.39626 5.24884L2.38942 4.6668C2.37404 3.35996 3.43706 2.29688 4.74392 2.31231L5.32595 2.31915C5.55223 2.32184 5.77038 2.23202 5.92849 2.07012L6.33474 1.65313ZM8.59255 2.70098C8.2679 2.36851 7.73268 2.36859 7.40798 2.70098L7.00173 3.11798C6.55704 3.57338 5.94483 3.82671 5.30837 3.81915L4.72634 3.81231C4.26163 3.80678 3.88391 4.18453 3.88942 4.64923L3.89626 5.23126C3.90384 5.86772 3.65047 6.47992 3.19509 6.92462L2.7781 7.33087C2.44561 7.65556 2.44559 8.19076 2.7781 8.51544L3.19509 8.92169C3.65037 9.36637 3.90384 9.97866 3.89626 10.615L3.88942 11.1971C3.88409 11.6616 4.26175 12.0395 4.72634 12.034L5.30837 12.0272C5.94483 12.0196 6.55704 12.2729 7.00173 12.7283L7.40798 13.1443C7.73267 13.4769 8.26786 13.4769 8.59255 13.1443L8.9988 12.7283C9.4435 12.2729 10.0557 12.0196 10.6922 12.0272L11.2742 12.034C11.7386 12.0393 12.1164 11.6615 12.1111 11.1971L12.1043 10.615C12.0967 9.97856 12.35 9.36639 12.8054 8.92169L13.2215 8.51544C13.554 8.19075 13.554 7.65556 13.2215 7.33087L12.8054 6.92462C12.35 6.47991 12.0967 5.86775 12.1043 5.23126L12.1111 4.64923C12.1166 4.18468 11.7387 3.80703 11.2742 3.81231L10.6922 3.81915C10.0558 3.82673 9.44349 3.57326 8.9988 3.11798L8.59255 2.70098Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>',
+  met:
+    // .sx-chk / .sx-tick are hooks for the earned-badge celebration (round2.css).
+    '<svg class="sx-chk" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path class="sx-tick" d="M6.5 12.2l3.6 3.6 7.2-7.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  notMet:
+    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="0" y="0" width="24" height="24" rx="4" fill="currentColor"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  external:
+    '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 2h8v8M14 2L6.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11 10.5V14H2V5h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  // everyday-objects / sparks, from Figma 2588:100101; currentColor so it
+  // takes the ink of the text beside it.
+  sparkle:
+    '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9.44824 7.93359C9.53919 8.20643 9.63188 8.5628 9.72363 8.91602L9.74121 8.98242C9.84305 9.37412 9.95232 9.79131 10.0801 10.2041C10.352 11.0826 10.6497 11.7357 10.957 12.043C11.2643 12.3503 11.9174 12.648 12.7959 12.9199C13.2087 13.0477 13.6259 13.1569 14.0176 13.2588L14.084 13.2764C14.4372 13.3681 14.7936 13.4608 15.0664 13.5518V15.4482C14.7936 15.5392 14.4372 15.6319 14.084 15.7236L14.0176 15.7412C13.6259 15.8431 13.2087 15.9523 12.7959 16.0801C11.9174 16.352 11.2643 16.6497 10.957 16.957C10.6497 17.2643 10.352 17.9174 10.0801 18.7959C9.95232 19.2087 9.84305 19.6259 9.74121 20.0176L9.72363 20.084C9.63187 20.4372 9.53919 20.7936 9.44824 21.0664H7.55176C7.46081 20.7936 7.36812 20.4372 7.27637 20.084L7.25879 20.0176C7.15695 19.6259 7.04768 19.2087 6.91992 18.7959C6.64801 17.9174 6.35028 17.2643 6.04297 16.957C5.73566 16.6497 5.08259 16.352 4.2041 16.0801C3.79131 15.9523 3.37412 15.8431 2.98242 15.7412L2.91602 15.7236C2.5628 15.6319 2.20643 15.5392 1.93359 15.4482V13.5518C2.20641 13.4608 2.56283 13.3681 2.91602 13.2764L2.98242 13.2588C3.37412 13.1569 3.79131 13.0477 4.2041 12.9199C5.08259 12.648 5.73566 12.3503 6.04297 12.043C6.35028 11.7357 6.64801 11.0826 6.91992 10.2041C7.04768 9.79131 7.15695 9.37412 7.25879 8.98242L7.27637 8.91602C7.36812 8.5628 7.46081 8.20643 7.55176 7.93359H9.44824ZM8.5 11.7402C8.24803 12.368 7.91371 13.0004 7.45703 13.457C7.00035 13.9137 6.36797 14.248 5.74023 14.5C6.36797 14.752 7.00035 15.0863 7.45703 15.543C7.91371 15.9996 8.24803 16.632 8.5 17.2598C8.75197 16.632 9.08629 15.9996 9.54297 15.543C9.99965 15.0863 10.632 14.752 11.2598 14.5C10.632 14.248 9.99965 13.9137 9.54297 13.457C9.08629 13.0004 8.75197 12.368 8.5 11.7402Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/><path d="M18.5 2C18.5 3.01708 18.9162 4.00217 19.457 4.54297C19.9978 5.08376 20.9829 5.5 22 5.5V7.5C20.9829 7.5 19.9978 7.91624 19.457 8.45703C18.9162 8.99783 18.5 9.98292 18.5 11H16.5C16.5 9.98292 16.0838 8.99783 15.543 8.45703C15.0022 7.91624 14.0171 7.5 13 7.5V5.5C14.0171 5.5 15.0022 5.08376 15.543 4.54297C16.0838 4.00217 16.5 3.01708 16.5 2H18.5ZM17.5 5.29883C17.3362 5.53831 17.1545 5.75954 16.957 5.95703C16.7595 6.15452 16.5383 6.33616 16.2988 6.5C16.5383 6.66384 16.7595 6.84548 16.957 7.04297C17.1545 7.24046 17.3362 7.4617 17.5 7.70117C17.6638 7.4617 17.8455 7.24046 18.043 7.04297C18.2405 6.84548 18.4617 6.66384 18.7012 6.5C18.4617 6.33616 18.2405 6.15452 18.043 5.95703C17.8455 5.75954 17.6638 5.5383 17.5 5.29883Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>',
+  // The same path as assets/icons/arrow-right-24.svg, but `currentColor`
+  // instead of that file's baked-in #0071EB. It has to be inline: this arrow
+  // rides on two different buttons — white on the filled primary "Check your
+  // status", navy on the outlined "Learn more" — and CSS cannot recolour an
+  // <img>, so the exported file was drawing blue on blue and vanishing.
+  // Any icon that appears on more than one background needs this treatment.
+  arrowRight:
+    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.3682 12L12.7314 20.1826L11.2686 18.8184L16.6992 13H3V11H16.6992L11.2686 5.18262L12.7314 3.81738L20.3682 12Z" fill="currentColor"/></svg>',
+  recAction:
+    '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M16 13H8v-2h8zm-8 4h8v-2H8z" fill="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M4 2v16a4 4 0 004 4h8a4 4 0 004-4V6.586L15.414 2zm2 16V4h8v4h4v10a2 2 0 01-2 2H8a2 2 0 01-2-2" clip-rule="evenodd"/></svg>',
+};
+
+export const StatusIcon = {
+  props: { status: String },
+  computed: { svg() { return this.status === "met" ? ICONS.met : ICONS.notMet; } },
+  template: '<span class="sx-row__icon" v-html="svg"></span>',
+};
+
+// ---------------------------------------------------------------
+// Badge status chip
+// ---------------------------------------------------------------
+// A PrimeVue Tag on the portal's own preset, not a reimplementation of one.
+// The severities land on the colours round 2 had hand-coded anyway:
+//   contrast -> {GYG.label.primary} #1a2b49 on white — the earned chip
+//   warn     -> {GYG.surface.warning} #ffecc1 on {GYG.label.warning} #a65200
+// The amber text is #a65200 where the hand-rolled chip used #8a5a00. The
+// preset's value is the canonical one; the old one was eyeballed.
+//   danger   -> {GYG.surface.criticalWeak} #ffe8ed on {GYG.label.critical}
+//               #c72a3d — round 3, Operational standards not met only (2120:32157).
+//               Operations failures make the activity ineligible outright,
+//               and the banner on its page is the same red.
+const SEVERITY = {
+  excellence: "contrast",
+  reviews: "warn",
+  operations: "danger",
+  quality: "warn",
+};
+
+export const StatusTag = {
+  props: { chip: Object, preLaunch: Boolean },
+  computed: {
+    severity() { return SEVERITY[this.chip && this.chip.id] || "secondary"; },
+    icons: () => ICONS,
+  },
+  // Pre-launch nothing has been assessed, so every row shows an em dash.
+  // Confirmed 2026-11-19: the dash means "not yet assessed", never "no badge".
+  template: `
+    <span v-if="preLaunch" class="sx-dash">&mdash;</span>
+    <!-- The earned chip carries the compact-badge icon (Melanie, 2026-11-20),
+         matching the header badge; the "not met" chips stay text-only. -->
+    <Tag v-else-if="chip && chip.id === 'excellence'" :value="chip.label" :severity="severity"
+         class="sx-tag--earned">
+      <template #icon><span class="sx-tag__icon" v-html="icons.compactBadge"></span></template>
+    </Tag>
+    <Tag v-else-if="chip" :value="chip.label" :severity="severity" />
+  `,
+};
+
+// ---------------------------------------------------------------
+// Supplier switcher (top-right chip)
+// ---------------------------------------------------------------
+export const SupplierSwitcher = {
+  props: { suppliers: Array, entry: Object, supplierName: String },
+  emits: ["select"],
+  data: () => ({ locked: LOCKED }),
+  computed: {
+    sub() {
+      return this.entry ? activityCount(this.entry.activities) : "";
+    },
+    // Labels name the supplier and how many activities it has — nothing
+    // evaluative. These are real companies and the view is supplier-facing.
+    items() {
+      return this.suppliers.map((s) => ({
+        label: s.supplierName,
+        meta: activityCount(s.activities),
+        id: s.id,
+        selected: this.entry && s.id === this.entry.id,
+        command: () => this.$emit("select", s),
+      }));
+    },
+  },
+  methods: {
+    toggle(e) { this.$refs.menu.toggle(e); },
+  },
+  template: `
+    <div class="topnav__user" :class="{ 'is-locked': locked }"
+         :role="locked ? null : 'button'" :tabindex="locked ? null : 0"
+         :aria-haspopup="locked ? null : 'true'"
+         :aria-label="locked ? null : t('switcher.aria')"
+         @click="locked || toggle($event)" @keydown.enter="locked || toggle($event)">
+      <div class="topnav__avatar"></div>
+      <div class="topnav__user-info">
+        <span class="topnav__name">{{ supplierName || '\\u00a0' }}</span>
+        <span class="topnav__company">{{ locked ? '' : sub }}</span>
+      </div>
+      <svg v-if="!locked" class="topnav__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M4 6l4 4 4-4" stroke="#858995" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <Menu v-if="!locked" ref="menu" :model="items" :popup="true" class="sx-switcher-menu">
+        <template #item="{ item, props }">
+          <a v-bind="props.action" :class="{ 'is-selected': item.selected }">
+            <span>{{ item.label }}</span>
+            <span class="sx-switcher-menu__meta">{{ item.meta }}</span>
+          </a>
+        </template>
+      </Menu>
+    </div>
+  `,
+};
+
+// ---------------------------------------------------------------
+// App shell — top nav, sidebar, help
+// ---------------------------------------------------------------
+// Both pages carried an identical copy of this markup. One component now, with
+// the page's own content in the default slot.
+// The sidebar is the EXPANDED nav 2423:103459 draws, not round 1's 56px icon
+// rail — settled by Melanie 2026-11-20 so the page column lands where the
+// design puts it (content at x=288, 1104 wide). Round 1 keeps its rail.
+//
+// Items are 52px with a 16px icon and a 14/20 Medium label. Performance is
+// open, and its two children are 44px rows indented behind a 2px left rule:
+// grey for Overview, blue for Excellence program, which is the active page.
+// `trailing` marks the four parents that carry a chevron.
+export const AppShell = {
+  components: { SupplierSwitcher },
+  props: { suppliers: Array, entry: Object, supplierName: String },
+  emits: ["select", "lang"],
+  data: () => ({
+    // `key` is the i18n key; the label is resolved at render time.
+    navTop: [
+      { key: "nav.home", icon: "monument" },
+      { key: "nav.create", icon: "file-plus", chevron: true },
+      { key: "nav.manage", icon: "grid", chevron: true },
+      { key: "nav.bookings", icon: "calendar", chevron: true },
+      // The navy export, not the blue one the criteria cards use: in this
+      // node Performance is the open parent, not the active item.
+      { key: "nav.performance", icon: "magnifier-bar-chart-nav", chevron: true },
+    ],
+    navSub: [
+      { key: "nav.overview", active: false },
+      { key: "nav.excellence", active: true },
+    ],
+    navRest: [
+      { key: "nav.reviews", icon: "star" },
+      { key: "nav.finance", icon: "currency" },
+    ],
+    // Collapsing drops the nav to round 1's 56px icon rail and slides the
+    // page left with it. Remembered per viewer, because the prototype is a
+    // click-through: the overview and the activity page are separate
+    // documents, so without this the rail would spring back open on every
+    // "View details". localStorage can throw (private windows, blocked site
+    // data), so every touch of it is guarded and false is the fallback.
+    collapsed: (() => {
+      try { return localStorage.getItem("sxp-nav-collapsed") === "1"; }
+      catch (e) { return false; }
+    })(),
+  }),
+  computed: {
+    // The language toggle shows only for suppliers offered Spanish.
+    bilingual() { return supportsSpanish(this.entry); },
+    langOptions() {
+      return [
+        { label: t("lang.en"), value: "en" },
+        { label: t("lang.es"), value: "es" },
+      ];
+    },
+    lang: {
+      get() { return window.SXP_I18N.state.lang; },
+      set(v) { this.$emit("lang", v); },
+    },
+  },
+  methods: {
+    // Collapsed, Performance is the active row, so it takes the blue export
+    // of the magnifier — the same file the criteria cards use. Expanded it is
+    // only the open parent and stays navy. One icon, two colours, two files:
+    // the fill is baked in and CSS cannot recolour an <img>.
+    navIcon(item) {
+      return this.collapsed && item.key === "nav.performance"
+        ? "magnifier-bar-chart"
+        : item.icon;
+    },
+    toggleNav() {
+      this.collapsed = !this.collapsed;
+      try { localStorage.setItem("sxp-nav-collapsed", this.collapsed ? "1" : "0"); }
+      catch (e) { /* not worth failing the click over */ }
+    },
+  },
+  template: `
+    <header class="topnav">
+      <div style="display:flex;align-items:center;gap:24px;">
+        <img src="assets/logo-gyg.svg" alt="GetYourGuide" class="topnav__logo">
+      </div>
+      <div class="topnav__right">
+        <!-- English / Español, for suppliers listed with Spanish in
+             data/suppliers.json. A SelectButton, the same control as the
+             month toggle. -->
+        <SelectButton v-if="bilingual" v-model="lang" :options="langOptions" optionLabel="label"
+                      optionValue="value" :allowEmpty="false" class="sx-lang"
+                      :aria-label="t('lang.aria')" />
+        <SupplierSwitcher :suppliers="suppliers" :entry="entry"
+                          :supplier-name="supplierName" @select="$emit('select', $event)" />
+      </div>
+    </header>
+
+    <aside class="sidenav" :class="{ 'is-collapsed': collapsed }">
+      <div class="sidenav__container">
+        <div class="sidenav__top">
+          <!-- Collapsed, the label is gone, so it becomes the tooltip and the
+               accessible name. Performance takes the active treatment in that
+               state because the page we are on is one of its children, which
+               are themselves hidden. -->
+          <button v-for="i in navTop" :key="i.key" class="sidenav__item" type="button"
+                  :class="{ 'is-active': collapsed && i.key === 'nav.performance' }"
+                  :title="collapsed ? t(i.key) : null"
+                  :aria-label="collapsed ? t(i.key) : null">
+            <img :src="'assets/icons/' + navIcon(i) + '.svg'" alt="" width="16" height="16">
+            <span class="sidenav__label">{{ t(i.key) }}</span>
+            <img v-if="i.chevron" class="sidenav__chev" src="assets/icons/chevron-down.svg"
+                 alt="" width="16" height="16">
+          </button>
+
+          <div v-for="s in navSub" :key="s.key" class="sidenav__subwrap">
+            <button class="sidenav__sub" :class="{ 'is-active': s.active }" type="button"
+                    :aria-current="s.active ? 'page' : null">
+              <span class="sidenav__label">{{ t(s.key) }}</span>
+            </button>
+          </div>
+
+          <button v-for="i in navRest" :key="i.key" class="sidenav__item" type="button"
+                  :title="collapsed ? t(i.key) : null"
+                  :aria-label="collapsed ? t(i.key) : null">
+            <img :src="'assets/icons/' + i.icon + '.svg'" alt="" width="16" height="16">
+            <span class="sidenav__label">{{ t(i.key) }}</span>
+          </button>
+        </div>
+
+        <div class="sidenav__bottom">
+          <button class="sidenav__item" type="button" @click="toggleNav"
+                  :aria-expanded="String(!collapsed)"
+                  :title="collapsed ? t('nav.expandMenu') : null"
+                  :aria-label="collapsed ? t('nav.expandMenu') : t('nav.collapseMenu')">
+            <img :src="'assets/icons/arrow-' + (collapsed ? 'right' : 'left') + '.svg'"
+                 alt="" width="16" height="16">
+            <span class="sidenav__label">{{ t('nav.collapse') }}</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="page-main" :class="{ 'is-nav-collapsed': collapsed }">
+      <div class="page-inner">
+        <slot></slot>
+        <div style="height:60px;"></div>
+      </div>
+    </main>
+
+    <button class="help-btn" :aria-label="t('help')">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="9" r="7.5" stroke="white" stroke-width="1.5"/>
+        <path d="M7 7c0-1.1.9-2 2-2s2 .9 2 2c0 1.1-.9 1.7-1.5 2.2S9 10.2 9 11" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="9" cy="13.5" r=".75" fill="white"/>
+      </svg>
+      {{ t('help') }}
+    </button>
+  `,
+};
+
+// ---------------------------------------------------------------
+// Recommended action card — ported from the Supplier Portal
+// ---------------------------------------------------------------
+// supply-frontend: apps/supplier-portal-nuxt/components/pages/performance/
+// recommended-actions/recommended-action-card.vue (+ the action button,
+// recommended-action-action-button.vue). Replaces round 2's hand-rolled
+// .sx-ra box (Melanie, 2026-11-20: "it's already built in the portal").
+//
+// Same structure: a PrimeVue Card; icon, then a text column, then the CTA in
+// a wrapper that is flex: none so long copy can never squeeze it. Spacing
+// follows Figma 2423:104676 rather than the portal's looser desktop margins
+// (Melanie, 2026-11-20) — see .sx-rac in round2.css. Left out, for want of a backend: the dismiss button and form,
+// eyebrow, footer/uplift tag, analytics, and the dialog actions.
+export const RecommendedActionCard = {
+  props: { title: String, body: Array, actionLabel: String },
+  emits: ["button-click"],
+  computed: { icons: () => ICONS },
+  template: `
+    <Card class="sx-rac" data-testid="recommended-action-card">
+      <template #content>
+        <div class="sx-rac__row">
+          <div class="sx-rac__main">
+            <span class="sx-rac__icon" v-html="icons.recAction"></span>
+            <div class="sx-rac__text">
+              <h3 class="sx-rac__title">{{ title }}</h3>
+              <div>
+                <p v-for="line in body" :key="line" class="sx-rac__body">{{ line }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="sx-rac__action">
+            <Button class="sx-rac__btn" :label="actionLabel"
+                    @click="$emit('button-click')" />
+          </div>
+        </div>
+      </template>
+    </Card>
+  `,
+};
+
+// ---------------------------------------------------------------
+// Affected bookings by month — round 3, 2692:75766
+// ---------------------------------------------------------------
+// One series of navy bars, one per month of the activity's window, with a
+// per-bar tooltip ("Sep 2026 / 10 bookings") on hover or keyboard focus.
+// Hand-built from divs: round 2 dropped its chart module, and PrimeVue's
+// Chart needs Chart.js, which is not vendored. The y-axis is linear — the
+// node's 0/5/10/20/30/40 gridlines are unevenly spaced, which would distort
+// bar heights. A visually hidden table carries the same numbers.
+export const BookingChart = {
+  props: { months: Array, total: Number },
+  data: () => ({ hover: null }),
+  computed: {
+    max() { return Math.max(0, ...(this.months || []).map((m) => m.n)); },
+    step() { const m = this.max; return m <= 5 ? 1 : m <= 10 ? 2 : m <= 25 ? 5 : 10; },
+    top() { return Math.max(this.step * 2, Math.ceil(this.max / this.step) * this.step); },
+    ticks() {
+      const out = [];
+      for (let v = this.top; v >= 0; v -= this.step) out.push(v);
+      return out;
+    },
+  },
+  methods: {
+    pct(n) { return (n / this.top) * 100 + "%"; },
+    bookings(n) { return t(n === 1 ? "dc.bookings.one" : "dc.bookings.many", { n }); },
+  },
+  template: `
+    <div class="sx-bc">
+      <h5 class="sx-dc__h sx-bc__h">{{ t('dc.affected') }}</h5>
+      <p class="sx-bc__total">{{ total }}</p>
+      <div class="sx-bc__chart" aria-hidden="true">
+        <div class="sx-bc__grid">
+          <div v-for="v in ticks" :key="v" class="sx-bc__tick" :style="{ bottom: pct(v) }">
+            <span class="sx-bc__ylab">{{ v }}</span>
+          </div>
+        </div>
+        <div class="sx-bc__bars">
+          <div v-for="(m, i) in months" :key="m.key" class="sx-bc__col"
+               @mouseenter="hover = i" @mouseleave="hover = null">
+            <div v-if="m.n" class="sx-bc__bar" :style="{ height: pct(m.n) }"></div>
+            <div v-if="hover === i" class="sx-bc__tip" :style="{ bottom: 'calc(' + pct(m.n) + ' + 8px)' }">
+              <span class="sx-bc__tip-m">{{ m.full }}</span>
+              <span class="sx-bc__tip-n">{{ bookings(m.n) }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="sx-bc__months">
+          <span v-for="m in months" :key="m.key">{{ m.label }}</span>
+        </div>
+      </div>
+      <table class="sx-visually-hidden">
+        <caption>{{ t('dc.affected') }}</caption>
+        <tr v-for="m in months" :key="m.key"><th scope="row">{{ m.full }}</th><td>{{ bookings(m.n) }}</td></tr>
+      </table>
+    </div>
+  `,
+};
+
+// ---------------------------------------------------------------
+// Disruption breakdown
+// ---------------------------------------------------------------
+// A PrimeVue Accordion. Was .sx-dc — a <button> with aria-expanded, a hidden
+// sibling panel and a click handler that toggled a class. The component brings
+// the roles, the keyboard handling and the chevron with it.
+//
+// Booking counts ARE shown in round 3 ("3 bookings", Melanie 2026-12-04),
+// replacing round 2's share of complaints. Round 2 had hidden them on
+// 2026-11-20 because a count invites argument and may not sum to the rate
+// above it; that risk is now accepted. The list stays ranked by count, and
+// the top card still carries the "Most common complaint" Tag.
+//
+// The Tag goes on the first card only when it really is the most common: not
+// when the top two are tied, and not when there is only one complaint, where
+// "most common" would be vacuous.
+// The "Affected bookings" chart (2692:75766) is built but hidden on every
+// activity (Melanie, 2026-12-04). Flip to true to bring it back.
+const SHOW_BOOKING_CHART = false;
+
+export const DisruptionList = {
+  components: { RecommendedActionCard, BookingChart },
+  props: { title: String, items: Array, catalogue: Object },
+  // Single-open, not `multiple`: opening one closes the rest (Melanie,
+  // 2026-11-20). A tag card carries what you can do about it, so several open
+  // at once is several competing instructions and a lot of scrolling past
+  // them. The first opens by default so the list never reads as inert.
+  // `reviewsFor` is the entry whose related reviews the dialog shows.
+  data: () => ({ open: "0", reviewsFor: null, vote: {} }),
+  methods: {
+    // Thumbs on a review: click again to clear. Local only.
+    setVote(r, v) { this.vote = { ...this.vote, [r.booking_id]: this.vote[r.booking_id] === v ? null : v }; },
+    meta(entry) { return (this.catalogue.tags && this.catalogue.tags[entry.tag]) || null; },
+    // Falls back to the internal tag name only if the catalogue has no row —
+    // better a visible internal string than a blank card.
+    name(entry) { const m = this.meta(entry); return (m && m.name) || entry.tag; },
+    desc(entry) { const m = this.meta(entry); return (m && m.description) || ""; },
+    doList(entry) { const m = this.meta(entry); return (m && m.whatYouCanDo) || []; },
+    resources(entry) { const m = this.meta(entry); return (m && m.resources) || []; },
+    rec(entry) {
+      const m = this.meta(entry);
+      return m && m.recActionKey ? (this.catalogue.recActions || {})[m.recActionKey] : null;
+    },
+    // fillCount: the drawn "Address X reviews…" is this {count} placeholder.
+    recTitle(entry) {
+      const ra = this.rec(entry);
+      // No count on the page, so none here either: round 1's fillCount()
+      // fallback, "Address recent reviews…". One title already says
+      // "{count} recent reviews", so collapse that first or it reads
+      // "recent recent".
+      return ra
+        ? String(ra.title).replace(/\{count\}\s+recent\b/g, t("dc.recent")).replace(/\{count\}/g, t("dc.recent"))
+        : "";
+    },
+    // Round 3 (Melanie, 2026-12-04): each complaint shows the number of
+    // bookings it was flagged on, replacing round 2's share of the complaints
+    // listed. Distinct bookings per tag. The counts need NOT sum to the
+    // booking count behind the rate above: a booking can carry two tags, and
+    // the tag table does not fully reconcile with the criteria table
+    // (Split and Trogir's pickup list sums to 7 against 5).
+    bookingsText(entry) {
+      if (entry.count == null) return "";
+      const I = window.SXP_I18N;
+      return t(entry.count === 1 ? "dc.bookings.one" : "dc.bookings.many", { n: I.num(entry.count, 0, 0) });
+    },
+    isMostCommon(i) {
+      const it = this.items || [];
+      return i === 0 && it.length > 1 && it[0].count > it[1].count;
+    },
+  },
+  template: `
+    <div class="sx-details">
+      <h4 class="sx-details__h">{{ title }}</h4>
+      <Accordion v-model:value="open" class="sx-acc">
+        <AccordionPanel v-for="(entry, i) in items" :key="entry.tag" :value="String(i)">
+          <AccordionHeader>
+            <span class="sx-dc__text">
+              <span class="sx-dc__name">{{ name(entry) }}</span>
+              <span v-if="desc(entry)" class="sx-dc__desc">{{ desc(entry) }}</span>
+            </span>
+            <!-- severity="secondary", the preset's grey (Melanie, 2026-11-20) —
+                 was contrast navy, which read as heavy as the earned badge. -->
+            <Tag v-if="isMostCommon(i)" :value="t('dc.mostCommon')" severity="secondary" rounded class="sx-dc__count" />
+            <span v-if="entry.count != null" class="sx-dc__share">{{ bookingsText(entry) }}</span>
+          </AccordionHeader>
+          <AccordionContent>
+            <template v-if="doList(entry).length">
+              <h5 class="sx-dc__h">{{ t('dc.whatYouCanDo') }}</h5>
+              <ul class="sx-dc__list"><li v-for="r in doList(entry)" :key="r">{{ r }}</li></ul>
+            </template>
+
+            <RecommendedActionCard v-if="rec(entry)" :title="recTitle(entry)"
+                                   :body="[rec(entry).description]"
+                                   :action-label="rec(entry).buttonLabel || t('dc.takeAction')" />
+
+            <template v-if="resources(entry).length">
+              <h5 class="sx-dc__h">{{ t('dc.resources') }}</h5>
+              <ul class="sx-dc__links">
+                <li v-for="r in resources(entry)" :key="r.title">
+                  <a v-if="r.url" :href="r.url" target="_blank" rel="noopener">
+                    {{ r.title }}<span v-html="icons.external"></span>
+                  </a>
+                  <span v-else class="sx-dc__link--flat">
+                    {{ r.title }}<span v-html="icons.external"></span>
+                  </span>
+                </li>
+              </ul>
+            </template>
+
+            <!-- Hidden for now (Melanie, 2026-12-04): SHOW_BOOKING_CHART. -->
+            <BookingChart v-if="SHOW_BOOKING_CHART && entry.monthly && entry.monthly.length"
+                          :months="entry.monthly" :total="entry.count" />
+
+            <!-- 2700:76750: a navy strip closing the card, only when a
+                 review exists on one of this tag's bookings. The node says
+                 nothing about where the button goes; it opens a dialog. -->
+            <div v-if="entry.reviews && entry.reviews.length" class="sx-dc__reviews">
+              <p class="sx-dc__reviews-text">{{ t('dc.reviews.prompt') }}</p>
+              <Button outlined rounded class="sx-dc__reviews-btn" @click="reviewsFor = entry">
+                <span class="p-button-label">{{ t('dc.reviews.button') }}</span>
+                <span class="sx-btn-icon" v-html="icons.arrowRight"></span>
+              </Button>
+            </div>
+          </AccordionContent>
+        </AccordionPanel>
+      </Accordion>
+
+      <!-- 2700:77893. Own header (title = the complaint, close = the node's
+           xmark), so PrimeVue's built-in header is off. Reply, Translate and
+           Show details are drawn but inert, like Take action; the thumbs
+           toggle locally and are not stored anywhere. -->
+      <Dialog :visible="!!reviewsFor" @update:visible="(v) => { if (!v) reviewsFor = null; }"
+              modal dismissable-mask :draggable="false" :show-header="false"
+              class="sx-rv" :style="{ width: '875px', maxWidth: 'calc(100vw - 32px)' }">
+        <template v-if="reviewsFor">
+          <div class="sx-rv__head">
+            <div class="sx-rv__headtext">
+              <h2 class="sx-rv__title">{{ name(reviewsFor) }}</h2>
+              <p class="sx-rv__sub">{{ t('dc.reviews.sub') }}</p>
+            </div>
+            <button type="button" class="sx-rv__close" :aria-label="t('dc.reviews.close')" @click="reviewsFor = null">
+              <img src="assets/icons/xmark-compact.svg" alt="" width="24" height="24">
+            </button>
+          </div>
+          <ul class="sx-rv__list">
+            <!-- The pinned care note: shown when some of this complaint's
+                 bookings were flagged outside a readable review. -->
+            <li v-if="reviewsFor.careHidden > 0" class="sx-rv__card">
+              <div class="sx-rv__meta">
+                <Rating :model-value="0" readonly class="sx-rv__stars" aria-hidden="true">
+                  <template #officon><svg class="sx-rv__off" viewBox="0 0 14 14" width="24" height="24" aria-hidden="true"><path d="M7 .9l1.9 3.85 4.25.62-3.08 3 .73 4.23L7 10.6l-3.8 2 .73-4.23-3.08-3 4.25-.62L7 .9z" fill="currentColor"/></svg></template>
+                </Rating>
+                <span class="sx-rv__who"><span class="sx-rv__avatar is-anon">G</span>{{ t('dc.reviews.anon') }}</span>
+              </div>
+              <p class="sx-rv__text">{{ t('dc.reviews.careNote') }}</p>
+            </li>
+            <li v-for="r in reviewsFor.reviews" :key="r.booking_id" class="sx-rv__card">
+              <div class="sx-rv__meta">
+                <span class="sx-rv__rating" role="img" :aria-label="t('dc.reviews.stars', { n: r.rating })">
+                  <Rating :model-value="r.rating" readonly class="sx-rv__stars" aria-hidden="true">
+                  <template #officon><svg class="sx-rv__off" viewBox="0 0 14 14" width="24" height="24" aria-hidden="true"><path d="M7 .9l1.9 3.85 4.25.62-3.08 3 .73 4.23L7 10.6l-3.8 2 .73-4.23-3.08-3 4.25-.62L7 .9z" fill="currentColor"/></svg></template>
+                </Rating>
+                  <span aria-hidden="true">{{ r.rating }}</span>
+                </span>
+                <span class="sx-rv__who"><span class="sx-rv__avatar">G</span>{{ t('dc.reviews.traveler') }}</span>
+                <span class="sx-rv__date">{{ r.date }}</span>
+              </div>
+              <div>
+                <p class="sx-rv__text" :lang="r.language">{{ r.comment }}</p>
+                <div class="sx-rv__acts">
+                  <button type="button" class="sx-rv__act"><img src="assets/icons/chat-bubble-dots.svg" alt="" width="19" height="19">{{ t('dc.reviews.reply') }}</button>
+                  <button type="button" class="sx-rv__act"><img src="assets/icons/globe.svg" alt="" width="19" height="19">{{ t('dc.reviews.translate') }}</button>
+                </div>
+                <div class="sx-rv__activity">
+                  <span class="sx-rv__tour"><img src="assets/icons/tickets.svg" alt="" width="24" height="24">{{ r.activity }}</span>
+                  <button type="button" class="sx-rv__more">{{ t('dc.reviews.showDetails') }}<img src="assets/icons/chevron-down-blue.svg" alt="" width="24" height="24"></button>
+                </div>
+              </div>
+              <div class="sx-rv__match">
+                <span>{{ t('dc.reviews.match') }}</span>
+                <button type="button" class="sx-rv__thumb" :aria-pressed="String(vote[r.booking_id] === 'up')"
+                        :aria-label="t('dc.reviews.yes')" @click="setVote(r, 'up')">
+                  <img src="assets/icons/thumbs-up.svg" alt="" width="24" height="24"></button>
+                <button type="button" class="sx-rv__thumb" :aria-pressed="String(vote[r.booking_id] === 'down')"
+                        :aria-label="t('dc.reviews.no')" @click="setVote(r, 'down')">
+                  <img src="assets/icons/thumbs-down.svg" alt="" width="24" height="24"></button>
+              </div>
+            </li>
+          </ul>
+        </template>
+      </Dialog>
+    </div>
+  `,
+  computed: { icons: () => ICONS, SHOW_BOOKING_CHART: () => SHOW_BOOKING_CHART },
+};
+
+// ---------------------------------------------------------------
+// One criterion row
+// ---------------------------------------------------------------
+export const CriterionRow = {
+  components: { StatusIcon, DisruptionList },
+  props: { row: Object, catalogue: Object },
+  data: () => ({ showDetails: false }),
+  computed: {
+    failing() { return this.row.status === "not-met"; },
+    // The failing variant REPLACES the description rather than appending to it
+    // — the cancellation row's fail copy tells you what to do instead of
+    // restating the rule.
+    desc() {
+      return this.failing && this.row.failDescription
+        ? this.row.failDescription
+        : this.row.description;
+    },
+    // `0%` is its own variant with no toggle, and a passing non-zero rate still
+    // expands. So the gate is "is there a breakdown", never "is the rate
+    // failing" — the only gate the data supports, since 94.3% of activities
+    // with a non-zero rate have no tagged bookings at all.
+    tags() { return this.row.disruptions || []; },
+    // A description may carry one {email} placeholder (the review-manipulation
+    // T&S row), rendered as a mailto link. Split here so the template stays
+    // plain text either side of it.
+    descParts() {
+      const d = this.desc || "";
+      const email = this.failing && this.row.failEmail;
+      if (!email || !d.includes("{email}")) return null;
+      const [before, after] = d.split("{email}");
+      return { before, email, after };
+    },
+    icons: () => ICONS,
+  },
+  template: `
+    <!-- The collapsed below-the-gate line: no metric, no detail, just a
+         statement that the metrics are withheld. -->
+    <div v-if="row.id === 'quality-blocked'" class="sx-row sx-row--blocked">
+      <StatusIcon :status="row.status" />
+      <p class="sx-row__blocked">{{ row.label }}</p>
+    </div>
+
+    <div v-else class="sx-row" :class="{ 'is-failing': failing }">
+      <div class="sx-row__left">
+        <StatusIcon :status="row.status" />
+        <template v-if="row.metric">
+          <span class="sx-row__value">{{ row.metric.value }}</span>
+          <span v-if="row.metric.criteria" class="sx-row__criteria">
+            {{ t('row.criteria') }}<br>{{ row.metric.criteria }}
+          </span>
+        </template>
+      </div>
+
+      <div class="sx-row__main">
+        <p class="sx-row__label">{{ row.label }}</p>
+        <p v-if="descParts" class="sx-row__desc">{{ descParts.before }}<a class="sx-row__email" :href="'mailto:' + descParts.email">{{ descParts.email }}</a>{{ descParts.after }}</p>
+        <p v-else-if="desc" class="sx-row__desc">{{ desc }}</p>
+
+        <!-- Areas for improvement, 2588:100101. Hand-written: nothing in the
+             export backs it, so it renders only when a fixture supplies
+             review_summary (today only Party Deck's pub crawl). Shown whether
+             or not the rating passes. The related-reviews links have no
+             destination yet. -->
+        <div v-if="row.reviewSummary" class="sx-summary">
+          <p class="sx-summary__h"><span class="sx-summary__icon" v-html="icons.sparkle"></span>{{ t('row.reviewSummary') }}</p>
+          <div class="sx-summary__body">
+            <p v-for="it in row.reviewSummary.items" :key="it.title">
+              <strong>{{ it.title }}</strong> {{ it.text }}
+              <a v-if="it.relatedReviews" class="sx-summary__link" href="#" @click.prevent>{{ t('row.reviewSummary.related', { n: it.relatedReviews }) }}</a>
+            </p>
+          </div>
+          <p class="sx-summary__meta">{{ row.reviewSummary.meta }}</p>
+        </div>
+
+        <template v-if="tags.length">
+          <Button class="sx-see" variant="text" :label="showDetails ? t('row.hideDetails') : t('row.seeDetails')"
+                  :icon="'pi'" :aria-expanded="String(showDetails)"
+                  @click="showDetails = !showDetails">
+            <template #icon>
+              <svg class="sx-see__chev" :class="{ 'is-open': showDetails }" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </template>
+          </Button>
+          <DisruptionList v-if="showDetails"
+                          :title="row.disruptionsTitle || t('row.complaints.top')"
+                          :items="tags" :catalogue="catalogue" />
+        </template>
+
+        <!-- Primary outlined — #0071eb border and label, as 2423:106466 draws
+             "Collect more reviews" and 2423:106505 "Contact us". Was
+             severity="contrast" (navy) until Melanie, 2026-11-20. -->
+        <Button v-if="row.cta && failing" class="sx-row__cta" outlined rounded
+                :label="row.cta.label" />
+      </div>
+    </div>
+  `,
+};
+
+// ---------------------------------------------------------------
+// One criteria section
+// ---------------------------------------------------------------
+// The rail is a bar across the TOP of each card (2423:103908), not round 1's
+// per-row left-rail segments. Per section, so a mixed card takes the amber of
+// its failing row — which is always its first row, since rows sort failing
+// first.
+export const SectionCard = {
+  components: { CriterionRow },
+  props: { section: Object, period: String, awardRange: String, catalogue: Object },
+  computed: {
+    failed() { return this.section.rows.some((r) => r.status === "not-met"); },
+    // Round 3 (Melanie, 2026-12-04): a failing Operational standards card is
+    // red, not amber — it makes the activity ineligible outright, and matches
+    // the red chip (2120:32157) and the red banner (2162:10512) above it.
+    critical() { return this.failed && this.section.id === "operational"; },
+    bookingsText() {
+      const n = this.section.bookings;
+      // The string brackets the part set bold ("[301 bookings]"), so it can
+      // be split rather than rendered with v-html.
+      const m = t(n === 1 ? "sec.bookings.one" : "sec.bookings.many",
+        { n: window.SXP_I18N.num(n, 0, 0), range: this.awardRange }).match(/^(.*?)\[(.*?)\](.*)$/);
+      return m ? { before: m[1], n: m[2], after: m[3] } : { before: "", n: "", after: "" };
+    },
+  },
+  template: `
+    <Card class="sx-card" :class="{ 'is-failing': failed, 'is-critical': critical }">
+      <template #header><div class="sx-card__bar"></div></template>
+      <template #title>
+        <div class="sx-card__head">
+          <h3>{{ section.title }}</h3>
+          <!-- A card with a booking base names it in place of the period
+               (Melanie, 2026-12-08): "Based on 308 bookings from …". -->
+          <span v-if="section.bookings != null" class="sx-card__period">{{ bookingsText.before }}<strong>{{ bookingsText.n }}</strong>{{ bookingsText.after }}</span>
+          <span v-else class="sx-card__period">{{ period }}</span>
+        </div>
+      </template>
+      <template #content>
+        <div class="sx-card__rows">
+          <!-- --row-i staggers the celebration's ticks within the card. -->
+          <CriterionRow v-for="(row, j) in section.rows" :key="row.id" :row="row" :catalogue="catalogue"
+                        :style="{ '--row-i': j }" />
+        </div>
+      </template>
+    </Card>
+  `,
+};
+
+// ---------------------------------------------------------------
+// Supplier-level exclusion banner (overview), 2241:42264
+// ---------------------------------------------------------------
+// Red, no icon, Title 3 headline with the until-date, Body underneath.
+export const ExclusionBanner = {
+  props: { exclusion: Object },
+  template: `
+    <Message severity="error" :closable="false" class="sx-banner sx-banner--fail sx-banner--critical">
+      <p class="sx-banner__h">{{ exclusion.headline }}</p>
+      <p class="sx-banner__b">{{ exclusion.body }}</p>
+    </Message>
+  `,
+};
+
+// ---------------------------------------------------------------
+// The outcome banner
+// ---------------------------------------------------------------
+export const BadgeBanner = {
+  props: { badge: Object, tsExclusion: Boolean },
+  template: `
+    <Message v-if="badge.earned" severity="success" :closable="false" class="sx-banner">
+      <p class="sx-banner__h">{{ t('banner.earned.headline', { month: badge.awardMonth }) }}</p>
+      <p class="sx-banner__b">
+        {{ t('banner.earned.body') }} <strong>{{ badge.awardDate }}</strong>
+      </p>
+    </Message>
+    <!-- 2519:10642: warning icon beside a Title 3 headline, Body below it.
+         The copy is built in criteria-model.js (badge.failBanner) — the node
+         draws one case, the model generalises it. The award date it used to
+         carry is gone, as in the design. -->
+    <!-- A supplier-level exclusion is red and has no icon (2553:99723);
+         everything else is the amber banner with the warning triangle. -->
+    <Message v-else-if="badge.failBanner && badge.failBanner.critical" severity="error"
+             :closable="false" class="sx-banner sx-banner--fail sx-banner--critical">
+      <p class="sx-banner__h">{{ badge.failBanner.headline }}</p>
+      <p class="sx-banner__b">{{ badge.failBanner.body }}</p>
+    </Message>
+    <Message v-else severity="warn" :closable="false" class="sx-banner sx-banner--fail">
+      <div class="sx-banner__row">
+        <img src="assets/icons/triangle-exclamation-24.svg" alt="" width="24" height="24">
+        <p class="sx-banner__h">{{ badge.failBanner.headline }}</p>
+      </div>
+      <!-- Only say "keep working on it" where work on THIS activity can change
+           the outcome. A supplier-level Trust & Safety ban cannot — round 1's
+           documented copy bug. No round-2 activity fails T&S, so the second
+           sentence is currently unreachable. -->
+      <p class="sx-banner__b">
+        {{ badge.failBanner.body }}<template v-if="tsExclusion">{{ t('banner.tsExclusion') }}</template>
+      </p>
+    </Message>
+  `,
+};

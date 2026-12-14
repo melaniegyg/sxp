@@ -9,20 +9,20 @@ then ‘Excellent experience’ — quoted, lowercase second word. Current is
 **Excellent Experience**: unquoted, title case, per 566:53353 and the revised
 banners. Some identifiers still say `TopChoice`.
 
-## Two trees: round 1 at the root, round 2 in `v2/`
+## Three trees: round 1 at the root, round 2 in `v2/`, round 3 in `v3/`
 
 **Check which one you are editing before you change anything.**
 
-| | Round 1 | Round 2 |
-|---|---|---|
-| Files | repo root (`index.html`, `css/`, `js/`, `data/`, `assets/`) | `v2/` — a full copy of all of those |
-| URL | `https://melaniegyg.github.io/sxp/` | `https://melaniegyg.github.io/sxp/v2/` |
-| Local | `http://localhost:8150/` | `http://localhost:8150/v2/` |
-| Status | **Frozen.** Tagged `v1-round1`. | **Frozen** (4 Dec 2026). Tagged `v2-round2`. |
+| | Round 1 | Round 2 | Round 3 |
+|---|---|---|---|
+| Files | repo root (`index.html`, `css/`, `js/`, `data/`, `assets/`) | `v2/` — a full copy of all of those | `v3/` — a copy of `v2/` |
+| URL | `https://melaniegyg.github.io/sxp/` | `https://melaniegyg.github.io/sxp/v2/` | `https://melaniegyg.github.io/sxp/v3/` |
+| Local | `http://localhost:8150/` | `http://localhost:8150/v2/` | `http://localhost:8150/v3/` |
+| Status | **Frozen.** Tagged `v1-round1`. | **Frozen** (4 Dec 2026). Tagged `v2-round2`. | **Active.** Experiments, from 4 Dec 2026. |
 
-**Round 3 goes in `v3/`** — not created yet. Copy `v2/` to `v3/` as round 2
-copied the root, add `v3/CLAUDE.md`, and add a column to this table. Neither
-`v2/` nor the root changes.
+**Round 3 is `v3/`**, copied from `v2/` on 4 Dec 2026. All new work goes
+there; neither `v2/` nor the root changes. `v3/CLAUDE.md` covers what round 3
+changes.
 
 **`prototypes/index.html`** (`/sxp/prototypes/`) is the internal entry page
 for stakeholders: links into every round, scenario descriptions, and the
@@ -146,6 +146,11 @@ and `activity_weighted_case_rate` exist right next to the supplier columns, but
 | A · severe case | `crit_ts_no_severe_case` | activity **and** supplier | 1 valid sev 1–2 on the activity, **or 2 on the supplier** |
 | B · investigated case rate | `crit_ts_case_rate` | **supplier only** | `supplier_weighted_case_rate > 0.0003 AND supplier_weighted_cases >= 2` |
 | C · T&S tag rate | `crit_ts_tag_rate` | **supplier only** | `supplier_ts_tag_rate > 0.005 AND supplier_ts_tag_bookings >= 2` |
+
+**Superseded for rule C (4 Dec 2026).** The table has since been recomputed
+and rule C is now **activity-level**: `crit_ts_tag_rate = NOT (ts_tag_rate >
+0.005 AND ts_tag_bookings >= 2)` on 201,310 / 201,310 rows. The table above
+describes the state rounds 1 and 2 were built against. See `v3/CLAUDE.md`.
 
 Only rule A can fail a single activity on its own. B and C are all-or-nothing
 per supplier — a supplier over either bar loses every activity, including ones

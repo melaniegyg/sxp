@@ -1,0 +1,13 @@
+{
+  "_note": "Round-3 index. Split Local Tours only, re-pulled from the warehouse on 2026-12-04. Other round-2 suppliers live in ../v2/data.",
+  "suppliers": [
+    {
+      "id": "split-local-tours",
+      "file": "supplier-499177-split-local-tours.json",
+      "supplierId": 499177,
+      "supplierName": "Split Local Tours",
+      "activities": 5,
+      "badges": 1
+    }
+  ]
+}
