@@ -1,5 +1,5 @@
 {
-  "_note": "Round-3 index. Split Local Tours only, re-pulled from the warehouse on 2026-12-04. Other round-2 suppliers live in ../v2/data.",
+  "_note": "Round-3 index. Split Local Tours (re-pulled 2026-12-04, Jul 1 - Dec 3) and GetYourGuide France (pulled 2026-12-14, Jul 1 - Dec 13). Other round-2 suppliers live in ../v2/data.",
   "suppliers": [
     {
       "id": "split-local-tours",
@@ -8,6 +8,14 @@
       "supplierName": "Split Local Tours",
       "activities": 5,
       "badges": 1
+    },
+    {
+      "id": "gyg-france",
+      "file": "supplier-1263-getyourguide-france.json",
+      "supplierId": 1263,
+      "supplierName": "GetYourGuide France",
+      "activities": 11,
+      "badges": 6
     }
   ]
 }

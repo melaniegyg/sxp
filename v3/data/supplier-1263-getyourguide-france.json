@@ -1,0 +1,4729 @@
+{
+  "supplier_id": 1263,
+  "supplier_name": "GetYourGuide France",
+  "study": "Supplier Excellence Program - 3rd round",
+  "exported_at": "2026-12-14",
+  "source": "Recomputed for travel dates 2026-07-01..2026-12-13 from production.dwh.fact_booking_v2 (status_id 1,2), production.on_trip.dim_booking_defect and production.dwh.fact_review (status 'active', joined on booking). Bars, in-scope, cancellation policy and T&S rules A/B from production.supply_analytics.sxp_activity_criteria as of 2026-12-14.",
+  "dbr_tag_scope": {
+    "displayed_quality_tags": [
+      "Activity Not As Advertised",
+      "Guide Language Wrong or Low Proficiency",
+      "Supplier Not Responsive",
+      "Unexpected Cancellation",
+      "Unclear Meeting Point Location",
+      "Extra Charge",
+      "Attraction Closed",
+      "Activity Oversubscribed",
+      "Unsuitable For Disabled Customers"
+    ],
+    "counted_not_displayed": "Non-force-majeure supplier cancellation (dim_booking_defect.has_supplier_cancellation; no FM flag available in this table)"
+  },
+  "note": "Point-in-time snapshot; criteria recompute on a rolling window.",
+  "summary": {
+    "activities": 11,
+    "has_badge": 6,
+    "has_badge_min": 6,
+    "activity_ids": [
+      457745,
+      403886,
+      398194,
+      415425,
+      398191,
+      407616,
+      1006311,
+      430766,
+      49834,
+      1334588,
+      1263934
+    ]
+  },
+  "activities": [
+    {
+      "tour_id": 457745,
+      "activity_title": "Paris: Louvre Museum Tour: Mona Lisa & Iconic Masterpieces",
+      "supplier_id": 1263,
+      "on_simulator_pages": true,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Attraction Tours",
+      "has_pickup": false,
+      "home_city_id": 16,
+      "home_city": "Paris",
+      "home_country": "France",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-13",
+      "total_bookings": 5759,
+      "total_travel_days": 5759,
+      "defect_denominator": 5759,
+      "reviews_in_window": 1516,
+      "rating_in_window": 4.779683377308707,
+      "rating_sd": 0.6681901312493959,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 77,
+      "quality_defect_rate": 0.013370376801528043,
+      "pickup_defect_bookings": 77,
+      "pickup_defect_rate": 0.013370376801528043,
+      "non_fm_cancellations": 3,
+      "non_fm_cxl_rate": 0.0005209237714881056,
+      "non_fm_cancellations_dbr": 3,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 0,
+      "defect_rate_bar": 0.02,
+      "rating_bar": 4.6,
+      "ts_tag_bookings": 6,
+      "ts_tag_rate": 0.0010418475429762111,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 4.40839358138e-05,
+      "supplier_ts_tag_bookings": 22,
+      "supplier_ts_tag_rate": 0.0011306403535820742,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": true,
+      "has_badge": true,
+      "has_badge_min": true,
+      "dbr_tags": [
+        {
+          "booking_id": 415421501,
+          "travel_date": "2026-07-03",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 415421501,
+          "travel_date": "2026-07-03",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 417811350,
+          "travel_date": "2026-07-06",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 417811350,
+          "travel_date": "2026-07-06",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 417811350,
+          "travel_date": "2026-07-06",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 417834994,
+          "travel_date": "2026-07-08",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 418929940,
+          "travel_date": "2026-07-11",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 418947342,
+          "travel_date": "2026-07-11",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 413839890,
+          "travel_date": "2026-07-13",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 418493462,
+          "travel_date": "2026-07-13",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 417616166,
+          "travel_date": "2026-07-15",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 417616166,
+          "travel_date": "2026-07-15",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 417616166,
+          "travel_date": "2026-07-15",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 417641666,
+          "travel_date": "2026-07-16",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 420637865,
+          "travel_date": "2026-07-17",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 420637865,
+          "travel_date": "2026-07-17",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 419868103,
+          "travel_date": "2026-07-20",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 421369964,
+          "travel_date": "2026-07-20",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 421912323,
+          "travel_date": "2026-07-22",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 422142494,
+          "travel_date": "2026-07-22",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 408156735,
+          "travel_date": "2026-07-23",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 423249819,
+          "travel_date": "2026-07-24",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 423802921,
+          "travel_date": "2026-07-26",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 423802921,
+          "travel_date": "2026-07-26",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 420024516,
+          "travel_date": "2026-07-29",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 424640914,
+          "travel_date": "2026-08-02",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 426700162,
+          "travel_date": "2026-08-05",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 426791971,
+          "travel_date": "2026-08-06",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 412309778,
+          "travel_date": "2026-08-10",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 429972526,
+          "travel_date": "2026-08-12",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 429977113,
+          "travel_date": "2026-08-12",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 397619645,
+          "travel_date": "2026-08-13",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 428441397,
+          "travel_date": "2026-08-13",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 431513943,
+          "travel_date": "2026-08-21",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 433613817,
+          "travel_date": "2026-08-23",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 433613817,
+          "travel_date": "2026-08-23",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 434826637,
+          "travel_date": "2026-08-26",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 435876393,
+          "travel_date": "2026-08-30",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 435876393,
+          "travel_date": "2026-08-30",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 430199145,
+          "travel_date": "2026-08-31",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 433686666,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 436701160,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 438452296,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 436478076,
+          "travel_date": "2026-09-09",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 439573736,
+          "travel_date": "2026-09-11",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 439813174,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 418147618,
+          "travel_date": "2026-09-21",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 432635396,
+          "travel_date": "2026-09-23",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 440345646,
+          "travel_date": "2026-09-24",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 421498408,
+          "travel_date": "2026-09-28",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 435664526,
+          "travel_date": "2026-09-30",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 445830253,
+          "travel_date": "2026-10-05",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 445931495,
+          "travel_date": "2026-10-05",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 446598121,
+          "travel_date": "2026-10-08",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 445572181,
+          "travel_date": "2026-10-11",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 412810666,
+          "travel_date": "2026-10-12",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 412810666,
+          "travel_date": "2026-10-12",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 417275561,
+          "travel_date": "2026-10-12",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 425060092,
+          "travel_date": "2026-10-12",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 429032034,
+          "travel_date": "2026-10-12",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 429844842,
+          "travel_date": "2026-10-12",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 440380022,
+          "travel_date": "2026-10-12",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 448511608,
+          "travel_date": "2026-10-17",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 448824236,
+          "travel_date": "2026-10-17",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 448852130,
+          "travel_date": "2026-10-17",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 448633097,
+          "travel_date": "2026-10-18",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 421466889,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 435745684,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 436600715,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 447211139,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 447995018,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 448704682,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 448724464,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 449061626,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 449138328,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 449193589,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 449193589,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 449214280,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 439239928,
+          "travel_date": "2026-10-24",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 439239928,
+          "travel_date": "2026-10-24",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 449744951,
+          "travel_date": "2026-10-24",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 450385582,
+          "travel_date": "2026-10-24",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 452382748,
+          "travel_date": "2026-11-02",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 448972214,
+          "travel_date": "2026-11-04",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 456563591,
+          "travel_date": "2026-11-23",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 458784243,
+          "travel_date": "2026-12-05",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.013370376801528043,
+        "pickup_defect_bookings": 77,
+        "applicable_records": [
+          {
+            "booking_id": 411889931,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 417556955,
+            "travel_date": "2026-07-05",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 417498480,
+            "travel_date": "2026-07-06",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 405107458,
+            "travel_date": "2026-07-09",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 409760850,
+            "travel_date": "2026-07-09",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 418805385,
+            "travel_date": "2026-07-09",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 396628969,
+            "travel_date": "2026-07-10",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 400353618,
+            "travel_date": "2026-07-10",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 418977673,
+            "travel_date": "2026-07-12",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 416526259,
+            "travel_date": "2026-07-20",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 415576197,
+            "travel_date": "2026-07-22",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 421921840,
+            "travel_date": "2026-07-22",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 421563870,
+            "travel_date": "2026-07-23",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 422738033,
+            "travel_date": "2026-07-23",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 422594946,
+            "travel_date": "2026-07-27",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 403794748,
+            "travel_date": "2026-07-29",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 424729226,
+            "travel_date": "2026-08-03",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 426323526,
+            "travel_date": "2026-08-03",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 426673295,
+            "travel_date": "2026-08-05",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 428400145,
+            "travel_date": "2026-08-09",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 412309778,
+            "travel_date": "2026-08-10",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 425289018,
+            "travel_date": "2026-08-12",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 429928824,
+            "travel_date": "2026-08-12",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 428441397,
+            "travel_date": "2026-08-13",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 430442349,
+            "travel_date": "2026-08-14",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 430787490,
+            "travel_date": "2026-08-15",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 431028477,
+            "travel_date": "2026-08-16",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 431363481,
+            "travel_date": "2026-08-16",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 420331140,
+            "travel_date": "2026-08-20",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 430755154,
+            "travel_date": "2026-08-20",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 419612949,
+            "travel_date": "2026-08-21",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 433263666,
+            "travel_date": "2026-08-23",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 433613817,
+            "travel_date": "2026-08-23",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 432310132,
+            "travel_date": "2026-08-26",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 432310132,
+            "travel_date": "2026-08-26",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 435033525,
+            "travel_date": "2026-08-27",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 435441650,
+            "travel_date": "2026-08-29",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 436980832,
+            "travel_date": "2026-09-03",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 433686666,
+            "travel_date": "2026-09-07",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 414765384,
+            "travel_date": "2026-09-09",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 422645403,
+            "travel_date": "2026-09-11",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 424720041,
+            "travel_date": "2026-09-17",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 438183408,
+            "travel_date": "2026-09-20",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 435345617,
+            "travel_date": "2026-09-21",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 430566832,
+            "travel_date": "2026-09-23",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 434724490,
+            "travel_date": "2026-09-24",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 443182315,
+            "travel_date": "2026-09-25",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 443202415,
+            "travel_date": "2026-09-25",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 443229741,
+            "travel_date": "2026-09-25",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 435877320,
+            "travel_date": "2026-09-26",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 443229756,
+            "travel_date": "2026-09-27",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 435664526,
+            "travel_date": "2026-09-30",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 444907508,
+            "travel_date": "2026-10-02",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 444923478,
+            "travel_date": "2026-10-03",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 445549619,
+            "travel_date": "2026-10-04",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 445549619,
+            "travel_date": "2026-10-04",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 445830253,
+            "travel_date": "2026-10-05",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 445931495,
+            "travel_date": "2026-10-05",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 430218134,
+            "travel_date": "2026-10-07",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 443874668,
+            "travel_date": "2026-10-07",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 444797302,
+            "travel_date": "2026-10-10",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 445572181,
+            "travel_date": "2026-10-11",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 425060092,
+            "travel_date": "2026-10-12",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 448876298,
+            "travel_date": "2026-10-19",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 449158856,
+            "travel_date": "2026-10-19",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 449343507,
+            "travel_date": "2026-10-19",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 448994097,
+            "travel_date": "2026-10-22",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 425883966,
+            "travel_date": "2026-10-31",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 441183611,
+            "travel_date": "2026-11-04",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 448972214,
+            "travel_date": "2026-11-04",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 448972214,
+            "travel_date": "2026-11-04",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 452996352,
+            "travel_date": "2026-11-07",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 452672010,
+            "travel_date": "2026-11-09",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 453278857,
+            "travel_date": "2026-11-16",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 457294573,
+            "travel_date": "2026-11-28",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 456094598,
+            "travel_date": "2026-11-29",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 457512248,
+            "travel_date": "2026-11-29",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 458385089,
+            "travel_date": "2026-12-03",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 459119055,
+            "travel_date": "2026-12-06",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 458056998,
+            "travel_date": "2026-12-07",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [
+        "Aggressive Abusive Behaviour",
+        "Scam Fraud",
+        "Unsafe Driving"
+      ],
+      "quality_breakdown": {
+        "Unclear Meeting Point Location": 20,
+        "Supplier Not Responsive": 17,
+        "Unexpected Cancellation": 16,
+        "Attraction Closed": 11,
+        "Activity Not As Advertised": 9,
+        "Guide Language Wrong or Low Proficiency": 7,
+        "Unsuitable For Disabled Customers": 3
+      },
+      "pickup_breakdown": {
+        "Pickup/Guide Late or No Show": 71,
+        "Unclear Pickup Information": 8
+      },
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 77,
+        "tagged_quality_bookings": 74,
+        "of_which_supplier_cancellations_counted_not_displayed": 3,
+        "pickup_defect_bookings": 77
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-13",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 457512248,
+          "travel_date": "2026-11-29",
+          "review_date": "2026-12-01",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Valerie was very engaging and knowledgeable! Highly recommended!"
+        },
+        {
+          "booking_id": 456563591,
+          "travel_date": "2026-11-23",
+          "review_date": "2026-11-27",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Unclear Meeting Point Location"
+          ],
+          "comment": "Only thing was the instructions not clear on where to meet"
+        },
+        {
+          "booking_id": 443874668,
+          "travel_date": "2026-10-07",
+          "review_date": "2026-11-16",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Its not enough time to do justice to the place or the cost. I would recommend you dedicate a day or 2 to the museum or skip it and focus on Versailles or other places. The tour guide was ok, but we did not start on time and getting stuck at only the mona lisa was a bit disappointing. Surely there is more."
+        },
+        {
+          "booking_id": 448972214,
+          "travel_date": "2026-11-04",
+          "review_date": "2026-11-04",
+          "rating": 1,
+          "language": "ja",
+          "tags": [
+            "Pickup/Guide Late or No Show",
+            "Supplier Not Responsive"
+          ],
+          "comment": "1人置き去りにされ、送信機も返せず困り果てました。最悪です。"
+        },
+        {
+          "booking_id": 452382748,
+          "travel_date": "2026-11-02",
+          "review_date": "2026-11-03",
+          "rating": 3,
+          "language": "de",
+          "tags": [
+            "Unclear Meeting Point Location"
+          ],
+          "comment": "Der Guide hatte eine undeutliche englische Aussprache, Umgebung sehr laut, Treffpunkt unklar. Louvre war beeindruckend."
+        },
+        {
+          "booking_id": 448994097,
+          "travel_date": "2026-10-22",
+          "review_date": "2026-10-23",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Unclear Pickup Information"
+          ],
+          "comment": "Good overall experience and Megan the tour guide was helpful and friendly"
+        },
+        {
+          "booking_id": 417275561,
+          "travel_date": "2026-10-12",
+          "review_date": "2026-10-13",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Attraction Closed"
+          ],
+          "comment": "Unfortunately museum staff were on strike so we were very late entering the museum and there was no place to sit in the cold, drafty hallway. That was a bummer. I was ready to leave after two hours and then a miracle occurred and Julienne was able to help us get inside. We had a real highlights tour. She is knowledgable and fun and made the best of a tough situation."
+        },
+        {
+          "booking_id": 412810666,
+          "travel_date": "2026-10-12",
+          "review_date": "2026-10-12",
+          "rating": 3,
+          "language": "es",
+          "tags": [
+            "Attraction Closed",
+            "Duration Not As Advertised",
+            "Unexpected Change to Activity"
+          ],
+          "comment": "Aurelia era una guía muy entusiasta e informada, es lamentable que debido a los inconvenientes por huelga para entrar al Louvre, no hayamos podido el tour completo con ella"
+        },
+        {
+          "booking_id": 443182315,
+          "travel_date": "2026-09-25",
+          "review_date": "2026-09-28",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "The whole experience was amazing. I wish I could take Maryam on every iconic trip with me. She was pleasant, thoughtful, friendly and very knowledgeable. Knew all the facts and statistics. Made my experience a memorable one!"
+        },
+        {
+          "booking_id": 435877320,
+          "travel_date": "2026-09-26",
+          "review_date": "2026-09-27",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "I have a great experience"
+        },
+        {
+          "booking_id": 436478076,
+          "travel_date": "2026-09-09",
+          "review_date": "2026-09-10",
+          "rating": 4,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Lower Price Destination"
+          ],
+          "comment": "Sophie our tour guide was the best part of the tour. She was awesome. One of the best I’ve seen. But I’m NOT a fan of Get Your Guide. They should not mislead by putting Mona Lisa in the title. There was no advantage to paying for a tour to see a part of the museum and get no closer to the Mona Lisa than the general entry ticket public. The ONLY advantage was a fast track ticket."
+        },
+        {
+          "booking_id": 433686666,
+          "travel_date": "2026-09-07",
+          "review_date": "2026-09-08",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Pickup/Guide Late or No Show",
+            "Unsuitable For Disabled Customers"
+          ],
+          "comment": "If you take this tour please note if you have mobility issues this is not the tour for you. Too many steps. No wheelchairs allowed. But our guide was very understanding and allowed for me being last in the group."
+        },
+        {
+          "booking_id": 436701160,
+          "travel_date": "2026-09-07",
+          "review_date": "2026-09-08",
+          "rating": 4,
+          "language": "en",
+          "tags": [
+            "Attraction Closed"
+          ],
+          "comment": "unfortunately they closed the entrance to the object d'art section and although we followed the map (and asked directons) we traveled through the same halls and kept beig directed to thee same closed entrance..which was frustrating. However the museum itself is awesome and a must see!!!!! The tour guide was friendly and informative. We enjoyed the masterpiece tour. It was during our free time that we experien Ed the object d'art closure."
+        },
+        {
+          "booking_id": 430199145,
+          "travel_date": "2026-08-31",
+          "review_date": "2026-08-31",
+          "rating": 5,
+          "language": "de",
+          "tags": [
+            "Unclear Meeting Point Location"
+          ],
+          "comment": "Es ist verwirrend, den Guit nicht am Haupteingang zu treffen"
+        },
+        {
+          "booking_id": 431513943,
+          "travel_date": "2026-08-21",
+          "review_date": "2026-08-22",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Unclear Meeting Point Location"
+          ],
+          "comment": "Gabriella did an amazing job! Great energy and communication was with wonderful."
+        },
+        {
+          "booking_id": 426791971,
+          "travel_date": "2026-08-06",
+          "review_date": "2026-08-07",
+          "rating": 4,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "Enjoyed the tour guide for the museum but found the information re: the cruise ticket after to be lacking, fragmented and inaccurate."
+        },
+        {
+          "booking_id": 424640914,
+          "travel_date": "2026-08-02",
+          "review_date": "2026-08-02",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Unclear Meeting Point Location"
+          ],
+          "comment": "Very difficult to find the meeting place. Address and location site were too vague. Wasted too much time trying to confirm meeting site. Please select a more obvious location."
+        },
+        {
+          "booking_id": 420024516,
+          "travel_date": "2026-07-29",
+          "review_date": "2026-07-30",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Attraction Closed"
+          ],
+          "comment": "My trip was wonderful. The guide was very knowledgeable. The sad thing was, I wanted to visit Napoleon III apartment, but it was closed."
+        },
+        {
+          "booking_id": 408156735,
+          "travel_date": "2026-07-23",
+          "review_date": "2026-07-23",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "Tour was not worth the money, I feel partially scammed because the tour guide focused on only 2-3 things in the whole museum and failed to mention or stopped by some other cool things. The ticket itself costs €30, but we paid more than €100 per person for something that we could’ve gotten at information desk."
+        },
+        {
+          "booking_id": 417641666,
+          "travel_date": "2026-07-16",
+          "review_date": "2026-07-19",
+          "rating": 5,
+          "language": "es",
+          "tags": [
+            "Unclear Meeting Point Location"
+          ],
+          "comment": "La guía espectacular, muy amable, muy pendiente del grupo y espectacular el museo!"
+        },
+        {
+          "booking_id": 417498480,
+          "travel_date": "2026-07-06",
+          "review_date": "2026-07-14",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Duration Not As Advertised",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "After meeting at a location which was a 5 minute walk from the museum, we then headed there. Note - This is a 2-3 hour tour. When we arrived at the museum, we were led straight to the central area so the group could go a buy drinks and go to the toilet. The actual tour didn’t start until 45 minutes after the advertised start time which was extremely frustrating. We had limited time in Paris, and spending almost an hour waiting for a bunch of adults to go to the toilet was disappointing. Other than the tour was really good, I just wish they could cut the wasted 45 minutes out of it."
+        },
+        {
+          "booking_id": 418947342,
+          "travel_date": "2026-07-11",
+          "review_date": "2026-07-14",
+          "rating": 4,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Duration Not As Advertised",
+            "Lower Price Destination"
+          ],
+          "comment": "Our guide was fantastic - knowledgeable, funny, and clearly experienced at navigating the Louvre’s crowds. He got us to the major highlights (Mona Lisa, Venus de Milo) early before the crowds built up, which we really appreciated. However, the tour was advertised as 2 hours but ran for only 1 hour 30 minutes - we entered at 9:05am and were done by 10:35am. For a paid, timed tour, that’s a meaningful shortfall. Great guide, but the tour needs to deliver on its advertised length, or pricing/refunds should reflect what’s actually provided."
+        },
+        {
+          "booking_id": 418929940,
+          "travel_date": "2026-07-11",
+          "review_date": "2026-07-14",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Duration Not As Advertised"
+          ],
+          "comment": "Did not get a full 2 hour tour as advertised. We entered the museum a little past 9am like 9:05am and our tour ended at 10:35am. The tour guide was amazing and funny which made it enjoyable and he also was focused on getting us to the main famous monuments before the crowd which was excellent.. but, we were promised a 2 hour tour so he should have continued on to other famous paintings until the two hours was up. I brought this up with customer service and they only offered a $10 refund when my refund should have been $20 according to the calculations on time and the amount of money I paid."
+        },
+        {
+          "booking_id": 411889931,
+          "travel_date": "2026-07-04",
+          "review_date": "2026-07-04",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Sin the tour guy (Hindu I think) Was fenomenal, funny and really approachable, really acknowledging And he was on time"
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+    },
+    {
+      "tour_id": 403886,
+      "activity_title": "Paris: Eiffel Tower Summit or 2nd Floor Reserved Access",
+      "supplier_id": 1263,
+      "on_simulator_pages": true,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Attraction Tours",
+      "has_pickup": false,
+      "home_city_id": 16,
+      "home_city": "Paris",
+      "home_country": "France",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-13",
+      "total_bookings": 4711,
+      "total_travel_days": 4711,
+      "defect_denominator": 4711,
+      "reviews_in_window": 949,
+      "rating_in_window": 4.6195995785036885,
+      "rating_sd": 0.8504624256154978,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 64,
+      "quality_defect_rate": 0.013585226066652516,
+      "pickup_defect_bookings": 26,
+      "pickup_defect_rate": 0.005518998089577585,
+      "non_fm_cancellations": 2,
+      "non_fm_cxl_rate": 0.0004245383145828911,
+      "non_fm_cancellations_dbr": 2,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 0,
+      "defect_rate_bar": 0.02,
+      "rating_bar": 4.6,
+      "ts_tag_bookings": 4,
+      "ts_tag_rate": 0.0008490766291657822,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 4.40839358138e-05,
+      "supplier_ts_tag_bookings": 22,
+      "supplier_ts_tag_rate": 0.0011306403535820742,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": true,
+      "has_badge": true,
+      "has_badge_min": true,
+      "dbr_tags": [
+        {
+          "booking_id": 419383606,
+          "travel_date": "2026-07-14",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 419722592,
+          "travel_date": "2026-07-14",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 415849948,
+          "travel_date": "2026-07-18",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 419960248,
+          "travel_date": "2026-07-24",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 419784057,
+          "travel_date": "2026-07-29",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 425741383,
+          "travel_date": "2026-08-01",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 428914304,
+          "travel_date": "2026-08-11",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 428352792,
+          "travel_date": "2026-08-12",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 429687038,
+          "travel_date": "2026-08-13",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 429514513,
+          "travel_date": "2026-08-14",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 429792441,
+          "travel_date": "2026-08-14",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 428430444,
+          "travel_date": "2026-08-16",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 431187948,
+          "travel_date": "2026-08-17",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 432072247,
+          "travel_date": "2026-08-18",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 427869563,
+          "travel_date": "2026-08-20",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 424567060,
+          "travel_date": "2026-08-21",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 433031134,
+          "travel_date": "2026-08-24",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 432900885,
+          "travel_date": "2026-08-26",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 423379416,
+          "travel_date": "2026-08-30",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 424652496,
+          "travel_date": "2026-09-04",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 437476343,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 437775712,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 433467644,
+          "travel_date": "2026-09-10",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 439531828,
+          "travel_date": "2026-09-11",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 426851911,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 427736251,
+          "travel_date": "2026-09-13",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 439245832,
+          "travel_date": "2026-09-15",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 439245832,
+          "travel_date": "2026-09-15",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 427084356,
+          "travel_date": "2026-09-16",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 440860232,
+          "travel_date": "2026-09-19",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 429598647,
+          "travel_date": "2026-09-21",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 432638255,
+          "travel_date": "2026-09-21",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 441569455,
+          "travel_date": "2026-09-21",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 439969055,
+          "travel_date": "2026-10-03",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 439969055,
+          "travel_date": "2026-10-03",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 442051908,
+          "travel_date": "2026-10-03",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 440589000,
+          "travel_date": "2026-10-04",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 422359520,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 426723034,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 426723034,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 428386462,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 444270775,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 444964012,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 443781706,
+          "travel_date": "2026-10-12",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 443781706,
+          "travel_date": "2026-10-12",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 426265265,
+          "travel_date": "2026-10-14",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 437424258,
+          "travel_date": "2026-10-14",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 447611232,
+          "travel_date": "2026-10-14",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 447611232,
+          "travel_date": "2026-10-14",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 447154077,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 448959721,
+          "travel_date": "2026-10-19",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 424147387,
+          "travel_date": "2026-10-21",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 424147387,
+          "travel_date": "2026-10-21",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 431245973,
+          "travel_date": "2026-10-21",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 433555232,
+          "travel_date": "2026-10-23",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 449214992,
+          "travel_date": "2026-10-28",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 449661233,
+          "travel_date": "2026-10-29",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 448085438,
+          "travel_date": "2026-10-30",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 449962712,
+          "travel_date": "2026-10-31",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 451414001,
+          "travel_date": "2026-10-31",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 447388083,
+          "travel_date": "2026-11-01",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 428965244,
+          "travel_date": "2026-11-05",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 428965244,
+          "travel_date": "2026-11-05",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 387486405,
+          "travel_date": "2026-11-07",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 425027176,
+          "travel_date": "2026-11-10",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 436550483,
+          "travel_date": "2026-11-24",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 450869679,
+          "travel_date": "2026-12-04",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 452109389,
+          "travel_date": "2026-12-06",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 458265090,
+          "travel_date": "2026-12-06",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_api"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.005518998089577585,
+        "pickup_defect_bookings": 26,
+        "applicable_records": [
+          {
+            "booking_id": 425970187,
+            "travel_date": "2026-08-03",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 428028202,
+            "travel_date": "2026-08-13",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 429687038,
+            "travel_date": "2026-08-13",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 428430444,
+            "travel_date": "2026-08-16",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 431187948,
+            "travel_date": "2026-08-17",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 433376384,
+            "travel_date": "2026-08-29",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 427469071,
+            "travel_date": "2026-09-06",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 436686040,
+            "travel_date": "2026-09-06",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 439531828,
+            "travel_date": "2026-09-11",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 443320609,
+            "travel_date": "2026-09-27",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 443869347,
+            "travel_date": "2026-10-03",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 446141422,
+            "travel_date": "2026-10-07",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 422359520,
+            "travel_date": "2026-10-10",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 426723034,
+            "travel_date": "2026-10-10",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 444270775,
+            "travel_date": "2026-10-10",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 444964012,
+            "travel_date": "2026-10-10",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 448998749,
+            "travel_date": "2026-10-18",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 431245973,
+            "travel_date": "2026-10-21",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 448319014,
+            "travel_date": "2026-10-22",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 447388083,
+            "travel_date": "2026-11-01",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 447223186,
+            "travel_date": "2026-11-12",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 454559001,
+            "travel_date": "2026-11-16",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 455949724,
+            "travel_date": "2026-11-20",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 436550483,
+            "travel_date": "2026-11-24",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 459291892,
+            "travel_date": "2026-12-08",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 459082311,
+            "travel_date": "2026-12-12",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [
+        "Aggressive Abusive Behaviour",
+        "Scam Fraud",
+        "Transport Breakdown",
+        "Unsafe Environment"
+      ],
+      "quality_breakdown": {
+        "Activity Not As Advertised": 20,
+        "Supplier Not Responsive": 9,
+        "Unexpected Cancellation": 9,
+        "Attraction Closed": 9,
+        "Unclear Meeting Point Location": 9,
+        "Guide Language Wrong or Low Proficiency": 6,
+        "Unsuitable For Disabled Customers": 4,
+        "Extra Charge": 3
+      },
+      "pickup_breakdown": {
+        "Pickup/Guide Late or No Show": 25,
+        "Unclear Pickup Information": 1
+      },
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 64,
+        "tagged_quality_bookings": 62,
+        "of_which_supplier_cancellations_counted_not_displayed": 2,
+        "pickup_defect_bookings": 26
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-13",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 459082311,
+          "travel_date": "2026-12-12",
+          "review_date": "2026-12-13",
+          "rating": 5,
+          "language": "pt",
+          "tags": [
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Fui de Uber até o ponto de encontro, lá atrasaram 30 minutos, mas sem problemas. A guia foi muito simpática e atenciosa, mesmo não falando português! O passeio foi excelente, subimos até o topo, muito frio e vento, mas valeu a pena."
+        },
+        {
+          "booking_id": 450869679,
+          "travel_date": "2026-12-04",
+          "review_date": "2026-12-05",
+          "rating": 5,
+          "language": "de",
+          "tags": [
+            "Unclear Meeting Point Location"
+          ],
+          "comment": "War super - jedoch ist der treffpunkt nicht direkt beim eifelturm sonden 900m entfernt"
+        },
+        {
+          "booking_id": 454559001,
+          "travel_date": "2026-11-16",
+          "review_date": "2026-11-20",
+          "rating": 2,
+          "language": "en",
+          "tags": [
+            "Unclear Pickup Information"
+          ],
+          "comment": "It was not fun walking from the office to the Eiffel Tower. It was much better if our guide told the histories. She couldn't manage all group together going up to the second floor. We never saw her again. Wasted time to catch up from the GYG office."
+        },
+        {
+          "booking_id": 448085438,
+          "travel_date": "2026-10-30",
+          "review_date": "2026-11-03",
+          "rating": 4,
+          "language": "fr",
+          "tags": [
+            "Guide Language Wrong or Low Proficiency"
+          ],
+          "comment": "Très belle expérience ! Dommage que le guide ( super ! ) est parlé anglais et non français"
+        },
+        {
+          "booking_id": 449214992,
+          "travel_date": "2026-10-28",
+          "review_date": "2026-11-01",
+          "rating": 4,
+          "language": "de",
+          "tags": [
+            "Guide Language Wrong or Low Proficiency"
+          ],
+          "comment": "Wäre schön,wenn es auch deutschsprachig wäre.denn Guide deshalb nicht verstanden."
+        },
+        {
+          "booking_id": 449661233,
+          "travel_date": "2026-10-29",
+          "review_date": "2026-10-30",
+          "rating": 2,
+          "language": "de",
+          "tags": [
+            "Activity Not As Advertised",
+            "Lower Price Destination",
+            "No Ticket Needed",
+            "Scam Fraud"
+          ],
+          "comment": "Der Eiffelturm ist ein tolles Erlebnis. Jedoch ist das angebotene Paket sehr missverständlich. Man glaubt dass man zu dem hohen Preis eine Fahrkarte zur Spitze erhält. Jedoch ist in der Zweiten Etage schluss. Weiters wurde uns für unser 7 Jähriges Enkelkind eine Erwachsenenkarte verkauft. Alles in Allem hätten wir um 1/3 des Preises die Tickets Vorort erhalten können. Ist leider doch eine Abzocke. Ich hatte bisher ganz gute Erfahrungen mit Getyourguide aber diesmal war ich echt enttäuscht."
+        },
+        {
+          "booking_id": 424147387,
+          "travel_date": "2026-10-21",
+          "review_date": "2026-10-29",
+          "rating": 2,
+          "language": "de",
+          "tags": [
+            "Extra Charge",
+            "Guide Language Wrong or Low Proficiency"
+          ],
+          "comment": "Für eine stockende und unverständliche Erklärung zum Eifelturm in schlechtem Englisch knapp 55 € mehr als den ursprünglichen Eintrittspreis von 37 € am Turm zu verlangen, ist schlichtweg unverschämt und absolut inakzeptabel. 🤬"
+        },
+        {
+          "booking_id": 431245973,
+          "travel_date": "2026-10-21",
+          "review_date": "2026-10-22",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "It was ok. I lot of money to go to the top. The guide only brought us to the second floor and left us. I didn’t even know she left. She talked about a few facts on the way over to the tower and showed us some pictures in the line up."
+        },
+        {
+          "booking_id": 448959721,
+          "travel_date": "2026-10-19",
+          "review_date": "2026-10-20",
+          "rating": 5,
+          "language": "uk",
+          "tags": [
+            "Guide Language Wrong or Low Proficiency"
+          ],
+          "comment": "Підйом дуже сподобалось а на вершині дух захвативает таке чудове враження ємоції но хотілось щоб гид був україномовний"
+        },
+        {
+          "booking_id": 447154077,
+          "travel_date": "2026-10-19",
+          "review_date": "2026-10-19",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "There was no guided tour just two minutes of very basic information because the security check took longer than expected. We learned more about the Tower on the Tootbus. However, as I paid for the guided tour and not only for the access to the Eiffeltower, I would have expected a solution like information given on the platform instead. As it was, the experience was absolutely not worth what I paid for it. I would not recommend this tour to anybody. Just buy tickets for the access."
+        },
+        {
+          "booking_id": 444964012,
+          "travel_date": "2026-10-10",
+          "review_date": "2026-10-16",
+          "rating": 2,
+          "language": "no",
+          "tags": [
+            "Pickup/Guide Late or No Show",
+            "Supplier Not Responsive",
+            "Transport Breakdown"
+          ],
+          "comment": "Heisen opp til toppen fikk tekniske problemer. Guiden skulle sjekke opp og samlet inn bilettene våre på 2 etg. Sa han skulle føre pengene tilbake.Vi skulle vente på han på et avtalt møtested til han hadde sjekket .Like etter ble heisen i orden, men da hadde vi ikke billettene og guiden kom aldri tilbake. Endte med at vi måtte kjøpe ny bilett dagen etter for å få med hele opplevelsen helt til topps."
+        },
+        {
+          "booking_id": 437424258,
+          "travel_date": "2026-10-14",
+          "review_date": "2026-10-15",
+          "rating": 1,
+          "language": "pt",
+          "tags": [
+            "Activity Not As Advertised",
+            "No Ticket Needed",
+            "Voucher Not Accepted"
+          ],
+          "comment": "Eu não comprei com guia e mesmo que tivesse comprado o meu ingresso deveria ser reservado, cheguei, não tive acesso a torre e ainda tive que gastar e comprar tudo novamente, meu ingresso deveria ter sido respeitado e me entregue!"
+        },
+        {
+          "booking_id": 426723034,
+          "travel_date": "2026-10-10",
+          "review_date": "2026-10-14",
+          "rating": 2,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Pickup/Guide Late or No Show",
+            "Refund not received",
+            "Unexpected Cancellation"
+          ],
+          "comment": "The guide took our tickets off us and said the elevator was closed to the top level and would not reopen Said we would get a refund The elevator opened just after that but he already left with our paid tickets I presume he had other tours and did not care about us Very disappointing as we came all way from Australia"
+        },
+        {
+          "booking_id": 444270775,
+          "travel_date": "2026-10-10",
+          "review_date": "2026-10-14",
+          "rating": 2,
+          "language": "de",
+          "tags": [
+            "Attraction Closed",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Der Besuch der Turmspitze wurde, als wir auf dem 2. Stock ankamen annulliert und wir konnten nicht hochgehen. Der Tour Leader sammelte die Tickets ein (ich hatte 2 Tickets gekauft) und war verschwunden. Ich verlange mindestens 50 % des gesamten Preises rückerstattet!"
+        },
+        {
+          "booking_id": 422359520,
+          "travel_date": "2026-10-10",
+          "review_date": "2026-10-11",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Long delay for access due to tech fault, not tour guides fault. Party was split up at first lift, guide nowhere to be found once we reached the top of first lift, ticket stated that guide would direct to top tier lift, we and another couple who were in the same group were left to fend for ourselves. Not happy with being abandoned by a guide who failed to make sure the whole group were directed before leaving. Hence review rating."
+        },
+        {
+          "booking_id": 440589000,
+          "travel_date": "2026-10-04",
+          "review_date": "2026-10-05",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Unexpected Change to Activity",
+            "Unsafe Environment",
+            "Unsuitable For Disabled Customers"
+          ],
+          "comment": "Wonderful experience and our Guide was excellent. Thanks for helping me check this off my bucket list."
+        },
+        {
+          "booking_id": 442051908,
+          "travel_date": "2026-10-03",
+          "review_date": "2026-10-04",
+          "rating": 1,
+          "language": "sv",
+          "tags": [
+            "Activity Not As Advertised",
+            "No Ticket Needed"
+          ],
+          "comment": "Blev lurad av semantik. Var inte säker på att du får åka till toppen på tornet. Vilken tjänst du än väljer så blir det nog bara andra våningen.."
+        },
+        {
+          "booking_id": 443320609,
+          "travel_date": "2026-09-27",
+          "review_date": "2026-09-28",
+          "rating": 3,
+          "language": "de",
+          "tags": [
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Grundsätzlich gut, 11:45 Uhr Tickets abholen, dann aber erst um 12:35 Uhr im Innenbereich des Eiffelturms zu sein. Dann noch die Sicherheitskontrolle. Die angegebene Dauer 1,5 Stunden braucht man nur um auf die Spitze zu gelangen. Danach sollte man dann noch Zeit einplanen, für die eigentliche Aussicht und das Erlebnis. Der Guide, Nataliia war sehr nett, sprach sehr gutes und verständliches Englisch. Ein paar Hintergrundinformationen zum Turm hat sie uns auch erklärt."
+        },
+        {
+          "booking_id": 432638255,
+          "travel_date": "2026-09-21",
+          "review_date": "2026-09-22",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "All the guy did was take us to the Eiffel Tower and up to the second floor and then left. She showed us a couple of pictures at the base on the construction of the tower, but nothing else. We watched other guided tours on the second floor, where they watched to each corner of the Eiffel Tower and explain the buildings in the history of what they were seeing. The guided tour portion of the ticket was almost worthless."
+        },
+        {
+          "booking_id": 429598647,
+          "travel_date": "2026-09-21",
+          "review_date": "2026-09-21",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Unclear Meeting Point Location"
+          ],
+          "comment": "Everything was perfect except for the instructions on picking up the tickets. Exchanging the voucher for tickets was a little bit misleading and made us think we had to go one place to exchange something for something else and then go to another place to meet for the actual tour."
+        },
+        {
+          "booking_id": 439531828,
+          "travel_date": "2026-09-11",
+          "review_date": "2026-09-11",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Basically there was no tour you only had us walk all the way to your office and walk back again to the tower and end up getting a very very brief overview and then left alone the whole tour did not take more than 10 min basically the rat was walking"
+        },
+        {
+          "booking_id": 431187948,
+          "travel_date": "2026-08-17",
+          "review_date": "2026-08-20",
+          "rating": 1,
+          "language": "de",
+          "tags": [
+            "Activity Not As Advertised",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Der Guide hat nicht gewartet am Turm, er hat auch nicht auf die Teilnehmer geachtet, somit hatten wir nur 10 Minuten Führung und danach nichts mehr! War nicht zu empfehlen!"
+        },
+        {
+          "booking_id": 428914304,
+          "travel_date": "2026-08-11",
+          "review_date": "2026-08-19",
+          "rating": 3,
+          "language": "de",
+          "tags": [
+            "No Skip The Line",
+            "Unclear Meeting Point Location"
+          ],
+          "comment": "Es war sehr langwierig. Wir dachten, wir bekommen schnelleren Einlass. War nicht so. Trotzdem sehr lange Wartezeiten am Fahrstuhl. Guide hat Zuviel geredet. Der Treffpunkt war außerdem weit weg. Das abholen der Karten war gleichzeitig der Treffpunkt. Das hätte besser kommuniziert werden sollen. Hätten sonst andere Karten gekauft. Das erste Mal, dass wir keine Karten mobil bekommen haben. Den Weg zweimal laufen bei 38 Grad war nicht schön."
+        },
+        {
+          "booking_id": 429514513,
+          "travel_date": "2026-08-14",
+          "review_date": "2026-08-17",
+          "rating": 4,
+          "language": "de",
+          "tags": [
+            "Unexpected Cancellation"
+          ],
+          "comment": "Leider infolge des Wetters nicht auf die Spitze gekommen da es zu warm war. Bei zu viel Hitze, Regen, Schnee, Gewitter ist die Spitze gesperrt. Leider hatten wir 40 Grad."
+        },
+        {
+          "booking_id": 425741383,
+          "travel_date": "2026-08-01",
+          "review_date": "2026-08-02",
+          "rating": 4,
+          "language": "tr",
+          "tags": [
+            "Change Drop Off Location",
+            "Guide Language Wrong or Low Proficiency"
+          ],
+          "comment": "Rehberimiz 100 Mt eşlik edip bizleri Bıraktı"
+        },
+        {
+          "booking_id": 419960248,
+          "travel_date": "2026-07-24",
+          "review_date": "2026-07-28",
+          "rating": 3,
+          "language": "de",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "Sehr überteuerte Karte, nur um auf den Eiffelturm gebracht zu werden. Es gab zwar ein paar wenige Infos aber das kann man nicht wirklich als Führung ansehen."
+        },
+        {
+          "booking_id": 415849948,
+          "travel_date": "2026-07-18",
+          "review_date": "2026-07-18",
+          "rating": 4,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "This was not a guided tour. The guide had no microphone, headset, or any other audio equipment, so only the few people standing right next to him could hear what he was saying. At the beginning of the tour, it was still possible to hear a little because there weren’t many people around. However, once we reached the Eiffel Tower, only about four people standing close to the guide could hear him. Everyone else heard absolutely nothing. For this reason, it cannot honestly be described as a guided tour. What we actually received were tickets with a shorter queue to access the Eiffel Tower—and nothing more."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+    },
+    {
+      "tour_id": 398194,
+      "activity_title": "Versailles: Palace Tour & Gardens Access with Reserved Entry",
+      "supplier_id": 1263,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Attraction Tours",
+      "has_pickup": false,
+      "home_city_id": 16,
+      "home_city": "Paris",
+      "home_country": "France",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-13",
+      "total_bookings": 3479,
+      "total_travel_days": 3479,
+      "defect_denominator": 3479,
+      "reviews_in_window": 792,
+      "rating_in_window": 4.806818181818182,
+      "rating_sd": 0.5901029306796306,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 13,
+      "quality_defect_rate": 0.0037367059499856282,
+      "pickup_defect_bookings": 10,
+      "pickup_defect_rate": 0.002874389192296637,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 0,
+      "defect_rate_bar": 0.02,
+      "rating_bar": 4.6,
+      "ts_tag_bookings": 1,
+      "ts_tag_rate": 0.0002874389192296637,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 4.40839358138e-05,
+      "supplier_ts_tag_bookings": 22,
+      "supplier_ts_tag_rate": 0.0011306403535820742,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": true,
+      "has_badge": true,
+      "has_badge_min": true,
+      "dbr_tags": [
+        {
+          "booking_id": 418608316,
+          "travel_date": "2026-07-12",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 418608316,
+          "travel_date": "2026-07-12",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 423416433,
+          "travel_date": "2026-07-24",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 423416433,
+          "travel_date": "2026-07-24",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 417134301,
+          "travel_date": "2026-08-14",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 433533321,
+          "travel_date": "2026-08-25",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 436578140,
+          "travel_date": "2026-09-01",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 408536822,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 431872193,
+          "travel_date": "2026-09-18",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 399338489,
+          "travel_date": "2026-10-03",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 441453874,
+          "travel_date": "2026-10-06",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 444568812,
+          "travel_date": "2026-10-13",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 448004161,
+          "travel_date": "2026-10-14",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 438081314,
+          "travel_date": "2026-10-20",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 450102022,
+          "travel_date": "2026-11-07",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "review"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.002874389192296637,
+        "pickup_defect_bookings": 10,
+        "applicable_records": [
+          {
+            "booking_id": 396596522,
+            "travel_date": "2026-07-09",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 423416433,
+            "travel_date": "2026-07-24",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 386180505,
+            "travel_date": "2026-07-28",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 419101141,
+            "travel_date": "2026-08-13",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 429236881,
+            "travel_date": "2026-08-19",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 427451607,
+            "travel_date": "2026-09-05",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 439605824,
+            "travel_date": "2026-09-12",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 444826657,
+            "travel_date": "2026-10-02",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 415687106,
+            "travel_date": "2026-10-06",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 453713182,
+            "travel_date": "2026-11-24",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [
+        "Damage To Belongings"
+      ],
+      "quality_breakdown": {
+        "Unexpected Cancellation": 4,
+        "Activity Not As Advertised": 3,
+        "Unsuitable For Disabled Customers": 2,
+        "Unclear Meeting Point Location": 2,
+        "Attraction Closed": 2,
+        "Supplier Not Responsive": 1,
+        "Extra Charge": 1
+      },
+      "pickup_breakdown": {
+        "Pickup/Guide Late or No Show": 5,
+        "Unclear Pickup Information": 5
+      },
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 13,
+        "tagged_quality_bookings": 13,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 10
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-13",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 450102022,
+          "travel_date": "2026-11-07",
+          "review_date": "2026-11-08",
+          "rating": 5,
+          "language": "sv",
+          "tags": [
+            "Unsuitable For Disabled Customers"
+          ],
+          "comment": "Valerie var toppen. Inte bra med en rullstolsburen individ i en grupp borde vara i en speciell grupp"
+        },
+        {
+          "booking_id": 415687106,
+          "travel_date": "2026-10-06",
+          "review_date": "2026-10-14",
+          "rating": 4,
+          "language": "en",
+          "tags": [
+            "Duration Not As Advertised",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "The palace is gorgeous and the history is amazing. This review is about our guide and our specific tour. Our guide spoke pretty rapidly- with a French accent this could be difficult to understand at times. My kids took their headsets off almost immediately. Our tour guide was pleasant but seemed uninterested in engaging the group- paid no attention to kids. He sped through the tour and was abruptly finished. We paid for a 2 hour tour. He stayed about an hour and 15 mins with us. Honestly my kids were happy about that, but we have had numerous tours where the guide is so engaging that when the time is up, everyone is sad to see them go. I would not book this specific tour again. It was not terrible, but I could have learned it all at my own pace from an audio guide. Skipping the line was valuable but the line was short that day anyway."
+        },
+        {
+          "booking_id": 408536822,
+          "travel_date": "2026-09-12",
+          "review_date": "2026-09-13",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "Tour guide was excellent. He explained well and spoke good English very good and well articulated. The musical fountain did not happen in the afternoon the day we went. The tour package did not include the evening color fountain show which was an additional 41 euros for US folks."
+        },
+        {
+          "booking_id": 433533321,
+          "travel_date": "2026-08-25",
+          "review_date": "2026-08-26",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Unclear Meeting Point Location"
+          ],
+          "comment": "⭐⭐⭐⭐⭐ We had a wonderful guided tour of Versailles with Frederick! He was incredibly knowledgeable, friendly, and engaging throughout the entire experience. He shared so much fascinating history and explained everything in a way that kept us interested from beginning to end. Frederick’s passion and knowledge truly made our visit to Versailles even more special and memorable. We really appreciated his kindness, professionalism, and attention to our group. **Highly recommend Frederick for anyone visiting Versailles!**"
+        },
+        {
+          "booking_id": 396596522,
+          "travel_date": "2026-07-09",
+          "review_date": "2026-07-19",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Unclear Pickup Information"
+          ],
+          "comment": "Our visit to the Palace of Versailles, including the gardens, was an amazing experience. The palace is breathtaking, with incredible architecture, beautifully decorated rooms, and the famous Hall of Mirrors. The gardens are just as impressive—vast, perfectly maintained, and filled with beautiful fountains, sculptures, and scenic walking paths. They are definitely worth including in your visit. A special thank you to our guide, who was outstanding. They were knowledgeable, engaging, and passionate about the history of Versailles. Their stories made the visit much more interesting, and they answered all our questions with enthusiasm. The tour was well organized and enjoyable from start to finish. I highly recommend this guided tour with the gardens included for anyone visiting Versailles."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+    },
+    {
+      "tour_id": 415425,
+      "activity_title": "From Paris: Versailles Palace & Gardens with Transportation",
+      "supplier_id": 1263,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Day Tours",
+      "has_pickup": false,
+      "home_city_id": 16,
+      "home_city": "Paris",
+      "home_country": "France",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-13",
+      "total_bookings": 3194,
+      "total_travel_days": 3194,
+      "defect_denominator": 3194,
+      "reviews_in_window": 674,
+      "rating_in_window": 4.591988130563799,
+      "rating_sd": 0.8056235630041624,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 34,
+      "quality_defect_rate": 0.010644959298685034,
+      "pickup_defect_bookings": 21,
+      "pickup_defect_rate": 0.006574827802128992,
+      "non_fm_cancellations": 1,
+      "non_fm_cxl_rate": 0.00031308703819661864,
+      "non_fm_cancellations_dbr": 1,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 0,
+      "defect_rate_bar": 0.02,
+      "rating_bar": 4.6,
+      "ts_tag_bookings": 10,
+      "ts_tag_rate": 0.0031308703819661866,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 4.40839358138e-05,
+      "supplier_ts_tag_bookings": 22,
+      "supplier_ts_tag_rate": 0.0011306403535820742,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 1.0,
+      "activity_weighted_case_rate": 0.0002602133749675,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 409231237,
+          "travel_date": "2026-07-14",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 409231237,
+          "travel_date": "2026-07-14",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 417217388,
+          "travel_date": "2026-07-14",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 419927263,
+          "travel_date": "2026-07-14",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 407607436,
+          "travel_date": "2026-07-15",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 414005219,
+          "travel_date": "2026-07-19",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 414005219,
+          "travel_date": "2026-07-19",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 412795861,
+          "travel_date": "2026-07-21",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 409500121,
+          "travel_date": "2026-07-22",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 377620463,
+          "travel_date": "2026-08-01",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 393004680,
+          "travel_date": "2026-08-02",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 393004680,
+          "travel_date": "2026-08-02",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 420555063,
+          "travel_date": "2026-08-07",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 428859843,
+          "travel_date": "2026-08-09",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 431911609,
+          "travel_date": "2026-08-18",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 432112647,
+          "travel_date": "2026-08-18",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 418250170,
+          "travel_date": "2026-08-20",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 424172704,
+          "travel_date": "2026-08-20",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 431653802,
+          "travel_date": "2026-08-20",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 433481167,
+          "travel_date": "2026-08-23",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 386901936,
+          "travel_date": "2026-09-01",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 431870269,
+          "travel_date": "2026-09-01",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 408833753,
+          "travel_date": "2026-09-11",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 437219321,
+          "travel_date": "2026-09-11",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 429923576,
+          "travel_date": "2026-09-16",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 386657910,
+          "travel_date": "2026-09-17",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 416668643,
+          "travel_date": "2026-09-18",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 416668643,
+          "travel_date": "2026-09-18",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 424747274,
+          "travel_date": "2026-09-20",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 441766865,
+          "travel_date": "2026-09-20",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 430620403,
+          "travel_date": "2026-09-25",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 441804900,
+          "travel_date": "2026-09-25",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 441804900,
+          "travel_date": "2026-09-25",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 440158259,
+          "travel_date": "2026-09-29",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 442704983,
+          "travel_date": "2026-10-06",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 419542307,
+          "travel_date": "2026-10-24",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 450302890,
+          "travel_date": "2026-10-24",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 442141518,
+          "travel_date": "2026-11-11",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 445885880,
+          "travel_date": "2026-12-04",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.006574827802128992,
+        "pickup_defect_bookings": 21,
+        "applicable_records": [
+          {
+            "booking_id": 411892847,
+            "travel_date": "2026-07-07",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 408311822,
+            "travel_date": "2026-07-09",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 393916763,
+            "travel_date": "2026-07-14",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 412800473,
+            "travel_date": "2026-07-14",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 412800473,
+            "travel_date": "2026-07-14",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 419927263,
+            "travel_date": "2026-07-14",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 414005219,
+            "travel_date": "2026-07-19",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 412795861,
+            "travel_date": "2026-07-21",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 423484277,
+            "travel_date": "2026-07-25",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 401071094,
+            "travel_date": "2026-07-28",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 413958283,
+            "travel_date": "2026-07-29",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 425431306,
+            "travel_date": "2026-07-30",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 425860037,
+            "travel_date": "2026-08-01",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 411740313,
+            "travel_date": "2026-08-18",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 431653802,
+            "travel_date": "2026-08-20",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 431653802,
+            "travel_date": "2026-08-20",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 385578288,
+            "travel_date": "2026-08-28",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 438921702,
+            "travel_date": "2026-09-10",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 429029711,
+            "travel_date": "2026-10-07",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 443462248,
+            "travel_date": "2026-10-08",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 448904913,
+            "travel_date": "2026-10-21",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 443002158,
+            "travel_date": "2026-10-27",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 442141518,
+            "travel_date": "2026-11-11",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [
+        "Accident Injury",
+        "Aggressive Abusive Behaviour",
+        "Reckless Behavior",
+        "Scam Fraud",
+        "Transport Breakdown",
+        "Unsafe Environment"
+      ],
+      "quality_breakdown": {
+        "Activity Not As Advertised": 11,
+        "Guide Language Wrong or Low Proficiency": 7,
+        "Supplier Not Responsive": 7,
+        "Unsuitable For Disabled Customers": 4,
+        "Unclear Meeting Point Location": 3,
+        "Attraction Closed": 3,
+        "Unexpected Cancellation": 2,
+        "Extra Charge": 1
+      },
+      "pickup_breakdown": {
+        "Pickup/Guide Late or No Show": 17,
+        "Unclear Pickup Information": 4
+      },
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 34,
+        "tagged_quality_bookings": 34,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 21
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-13",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 445885880,
+          "travel_date": "2026-12-04",
+          "review_date": "2026-12-05",
+          "rating": 5,
+          "language": "it",
+          "tags": [
+            "Guide Language Wrong or Low Proficiency"
+          ],
+          "comment": "prevedere guida in italiano"
+        },
+        {
+          "booking_id": 448904913,
+          "travel_date": "2026-10-21",
+          "review_date": "2026-10-22",
+          "rating": 4,
+          "language": "en",
+          "tags": [
+            "Duration Not As Advertised",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "fabulous place to visit but felt not enough time to see everything. advised to be at meeting point 10 mins early but guide didnt arrive until 10 mins after time advertised to leave."
+        },
+        {
+          "booking_id": 438921702,
+          "travel_date": "2026-09-10",
+          "review_date": "2026-09-11",
+          "rating": 1,
+          "language": "es",
+          "tags": [
+            "Change Pick Up Time",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Estuvimos al regreso en el punto de encuentro a las 18, en vez de a las 17:50 como dijo la guia, no porque fueramos irresponsables sino porque los jardines de versalles son enormes y lamentablemente no llegamos a tiempo Corrimos, mi papa casi se cae Y todo al Vicio, llegamos solo 10 min tarde y se habian ido No esperaron, ni llamaron ni enviaron un msje de wapp, cuando en cambio a la Ida..salimos tarde y hubo q esperar, son unos nefastos"
+        },
+        {
+          "booking_id": 411740313,
+          "travel_date": "2026-08-18",
+          "review_date": "2026-08-25",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Duration Not As Advertised",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "It was fine. Left at least 20 mins later than advertised and had to walk about 10 mins to bus. Bus trip was very quick and only took about 30-40 mins. No toilet at meeting spot except for a public toilet which was disgusting - excrement everywhere. I realise GYG don’t have any influence over this but surely they have a reporting system?"
+        },
+        {
+          "booking_id": 431653802,
+          "travel_date": "2026-08-20",
+          "review_date": "2026-08-21",
+          "rating": 2,
+          "language": "en",
+          "tags": [
+            "Confirmation Not Received",
+            "No Ticket Needed",
+            "Pickup/Guide Late or No Show",
+            "Supplier Not Responsive"
+          ],
+          "comment": "All 21 of us were given tickets by our guide & then he left. After going through security we were denied entry because our ticket was correct time BUT for THE PREVIOUS DAY!! So we were escorted OUT of Versailles Palace. After contacting Get Your Guide by chat, a person finally called me back. We were directed back to the entry gate & met by a different guide with correct tickets. We then returned through security & these tickets were accepted!!! Total TIME LOST = 1 hour"
+        },
+        {
+          "booking_id": 428859843,
+          "travel_date": "2026-08-09",
+          "review_date": "2026-08-10",
+          "rating": 4,
+          "language": "es",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "La guía Beatriz muy amable y profesional, el recorrido de ida y vuelta al palacio de Versalles fue bueno. Solo tuvimos un problema con el trencito, que no nos explicaron cual era el recorrido y fuimos a donde no queriamos"
+        },
+        {
+          "booking_id": 425431306,
+          "travel_date": "2026-07-30",
+          "review_date": "2026-08-09",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Change Drop Off Location",
+            "Pickup/Guide Late or No Show",
+            "Transport Breakdown"
+          ],
+          "comment": "The bus ride there was good. The Palace was fabulous BUT the bus left without us leaving my 11 year old daughter and I stranded in Versailles. We were waiting for the mini train which took forever to arrive, then my daughter needed the toilet. My mobile phone had run out of battery so I couldn’t call to say we were running 5 minutes late. I did miss one call but we literally were 5 minutes late and as we walked quickly to the collection point we saw the bus go past us and although I called the company it wouldnt wait for us just outside the car park. We literally saw the bus drive right past us through the car park. No attempt was made to call us again! We then had to find the train station and pay for 1 train & 2 x metros back to Paris."
+        },
+        {
+          "booking_id": 420555063,
+          "travel_date": "2026-08-07",
+          "review_date": "2026-08-09",
+          "rating": 3,
+          "language": "de",
+          "tags": [
+            "Audio Guide Broken",
+            "Guide Language Wrong or Low Proficiency"
+          ],
+          "comment": "Leider war der Audioguide nicht zu gebrauchen. Dafür, dass man im Grunde nur den Transport und den Eintritt hatte, war der Preis definitiv zu hoch. Den Guide im Bus konnte ich überhaupt nicht verstehen."
+        },
+        {
+          "booking_id": 425860037,
+          "travel_date": "2026-08-01",
+          "review_date": "2026-08-01",
+          "rating": 5,
+          "language": "es",
+          "tags": [
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Increíble,súper cómodo y fácil"
+        },
+        {
+          "booking_id": 409500121,
+          "travel_date": "2026-07-22",
+          "review_date": "2026-07-29",
+          "rating": 4,
+          "language": "es",
+          "tags": [
+            "Attraction Closed",
+            "Food or Drinks Low Quality or Not As Advertised"
+          ],
+          "comment": "La guia fue super profesional y el transporte cómodo y puntual. Sólo tuvimos que hacer las colas de control de seguridad. Recomiendo ir con ese tranporte si vas a recorrer todo y pasar el día. Es intenso y quedás muerto. Lo que no me gustó es que en Versailles las fuentes estaban apagadas! Un día espectacular y las fuentes apagadas con la excusa de que preservan las tuberías de Luis XIV (!?). Todas! Ni siquiera alguna para que el visitante pueda imaginar cómo eran funcionando. Una pena realmente. A la salida del Palacio, al finalizar la tarde, en el café no quedaba nada para comer! El servicio al visitante debería mejorar."
+        },
+        {
+          "booking_id": 412800473,
+          "travel_date": "2026-07-14",
+          "review_date": "2026-07-22",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Duration Not As Advertised",
+            "Pickup/Guide Late or No Show",
+            "Unexpected Change to Activity"
+          ],
+          "comment": "Our trip was the day after Bastille Day. The Bastille Day that occurs every year. We get there and we are told that they don’t know the roads would be bad so we can’t take the bus we paid for and must take a train. They tell us this has never happened to them. We complain and they are quick to point to a disclaimer that says if they can not provide a bus then they will provide a train ticket. So apparently it has happened enough for them to have a standard process to pivot to and a disclaimer. When we were walking to the train we just kept walking in circles until the guide could get another guide to buy all the tickets. We asked how long and were told 3 minutes. It was over 45 minutes from that point until we were on the train. Overall it ran at least 1 hour late due to bad planning and untruthful was from the tour company. Just take your own train there. These people will lie to you."
+        },
+        {
+          "booking_id": 414005219,
+          "travel_date": "2026-07-19",
+          "review_date": "2026-07-19",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Accident Injury",
+            "Aggressive Abusive Behaviour",
+            "Pickup/Guide Late or No Show",
+            "Refund not received",
+            "Unsafe Environment",
+            "Unsuitable For Disabled Customers"
+          ],
+          "comment": "Worst experience I have ever had. I have been using get your guide for ages and today was terrible. They made arrive by 8:25 only for the guide to pick us up at 8:40. I asked the guide my 77 years old mother could sit in the front as she feels sick in buses, she didn’t care. The guide then sprinted to the bus (a 10 min walk with other elderly people in the group), in a bad terrain, there was a gap in the floor, my mother fell with her face on the floor. She barely provided support, someone came to call support, we could not go to the trip and I have not heard back from her your guide. Not the ripe of professional service I would expected. BTW, this was only transport to the palace, not a guided tour. Worst experience ever"
+        },
+        {
+          "booking_id": 409231237,
+          "travel_date": "2026-07-14",
+          "review_date": "2026-07-18",
+          "rating": 3,
+          "language": "pt",
+          "tags": [
+            "Activity Not As Advertised",
+            "Guide Language Wrong or Low Proficiency"
+          ],
+          "comment": "Houve um problema com o ônibus na ida devido ao feriado de 14 de julho; por isso, tivemos que ir de trem. A guia não nos acompanhou dentro do Palácio. Ela apenas nos acompanhou no trajeto até o Palácio e deu assistência na volta. O \"guia em português\" que escolhemos, na verdade, eram os áudios disponíveis no aplicativo PopGuide, e isso não estava claro para nós quando fechamos o passeio. No mais, o Palácio é muito bonito, mas não o visitaria novamente no verão nem com esse tipo de guia."
+        },
+        {
+          "booking_id": 407607436,
+          "travel_date": "2026-07-15",
+          "review_date": "2026-07-16",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "The scheduled time for the experience, starting at noon is not ideal because you will only have two hours to see the WHOLE PALACE because they close between 4 and 4.30pm no matter what. Besides, the guide did NOT warned us that you MUST take the long route whinin the palace, and NEVER start at the ground floor otherwise the route takes you outside the palace in a mandatory way and you cannot enter again to see the 4th floor or whatever many rooms you could not see because the routes are fixed and you cannot go back unless you take the longer route, which was not advised by the guide or the app. The app is horrible, not useful at all SO I could not see the value for money. There are numbers in the places, and the app does not work for those, only names, but you have to look everywhere for the name of the room because there is no search engine within the app, no way to ask questions, so you are on your own."
+        },
+        {
+          "booking_id": 393916763,
+          "travel_date": "2026-07-14",
+          "review_date": "2026-07-14",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Pickup/Guide Late or No Show",
+            "Transport Breakdown"
+          ],
+          "comment": "In the morning we had a big issue with a bus that was not available. But at the end we made a perfect tour because our guide Salome was incredibly great to make everything best. She has been really fast to solve in the best way all problem and she did perfectly! She made our day!! Thank you Salome 😊"
+        },
+        {
+          "booking_id": 408311822,
+          "travel_date": "2026-07-09",
+          "review_date": "2026-07-10",
+          "rating": 4,
+          "language": "en",
+          "tags": [
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "what needs to be improved are a couple of items. 1.) be more on time. I fit there before the doors opened and they opened late. 2 ) have more places to sit while we wait for the tour guide to decide to get ready 3.) HAVE AIR CONDITIONING"
+        },
+        {
+          "booking_id": 411892847,
+          "travel_date": "2026-07-07",
+          "review_date": "2026-07-09",
+          "rating": 1,
+          "language": "fr",
+          "tags": [
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Trop peu de temps sur le site... 40 minutes de retard au départ."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+    },
+    {
+      "tour_id": 398191,
+      "activity_title": "Versailles Palace Guided Tour with Reserved Entry",
+      "supplier_id": 1263,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Attraction Tours",
+      "has_pickup": false,
+      "home_city_id": 16,
+      "home_city": "Paris",
+      "home_country": "France",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-13",
+      "total_bookings": 979,
+      "total_travel_days": 979,
+      "defect_denominator": 979,
+      "reviews_in_window": 212,
+      "rating_in_window": 4.773584905660377,
+      "rating_sd": 0.5806193599063809,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 6,
+      "quality_defect_rate": 0.006128702757916241,
+      "pickup_defect_bookings": 1,
+      "pickup_defect_rate": 0.0010214504596527069,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 0,
+      "defect_rate_bar": 0.02,
+      "rating_bar": 4.6,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 4.40839358138e-05,
+      "supplier_ts_tag_bookings": 22,
+      "supplier_ts_tag_rate": 0.0011306403535820742,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": true,
+      "has_badge": true,
+      "has_badge_min": true,
+      "dbr_tags": [
+        {
+          "booking_id": 398205222,
+          "travel_date": "2026-07-07",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 417982266,
+          "travel_date": "2026-07-11",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 403208960,
+          "travel_date": "2026-07-25",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 426007003,
+          "travel_date": "2026-08-14",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 439211391,
+          "travel_date": "2026-09-10",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 448717997,
+          "travel_date": "2026-10-17",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0010214504596527069,
+        "pickup_defect_bookings": 1,
+        "applicable_records": [
+          {
+            "booking_id": 421426400,
+            "travel_date": "2026-07-30",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Guide Language Wrong or Low Proficiency": 2,
+        "Activity Not As Advertised": 2,
+        "Attraction Closed": 1,
+        "Unclear Meeting Point Location": 1
+      },
+      "pickup_breakdown": {
+        "Pickup/Guide Late or No Show": 1
+      },
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 6,
+        "tagged_quality_bookings": 6,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 1
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-13",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 439211391,
+          "travel_date": "2026-09-10",
+          "review_date": "2026-09-12",
+          "rating": 2,
+          "language": "de",
+          "tags": [
+            "Guide Language Wrong or Low Proficiency"
+          ],
+          "comment": "Für den bezahlten Preis hätte ich eine professionelle Führung erwartet. Die Führerin sprach weitgehend unverständliches Englisch (der stark französische Akzent machte das Verständnis für meine ausländischen Gäste fast unmöglich). Außerdem überhäufte sie die Besucher mit vielen historischen Fakten, ohne die inneren Zusammenhänge zu erklären."
+        },
+        {
+          "booking_id": 426007003,
+          "travel_date": "2026-08-14",
+          "review_date": "2026-08-15",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Too Crowded",
+            "Unclear Meeting Point Location"
+          ],
+          "comment": "I liked that it was where I wanted to go but it was almost pointless having a guided. Donatella was leading 26 people and most of the time we couldn't hear her because she was too far away and she would leave without directing the whole group. The group size was too big for this activity and she should have a sign or flag. Also her tone was extremely monotone and she messed up quite a few times with the information given. Another issue is Monica. When we first arrived and she scanned our tickets, she said we were in her group. By the time we found out she wasn't our guide, we missed hearing Donatella introduce herself or any instructions because we weren't connected to her channel on the Vox. I had to ask Monica and then she told me but to never be seen again."
+        },
+        {
+          "booking_id": 421426400,
+          "travel_date": "2026-07-30",
+          "review_date": "2026-07-31",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Duration Not As Advertised",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Warning if you are short on time! We had a 9:30 am - 90 mins tour. It didn’t start until 9:45, it’s a 10 mins walk to the palace and then we stood in the hall for 15 mins for a French history lesson. So the actual tour didn’t start until well after 10:15 and we had to leave at 11 am , so we missed half the tour."
+        },
+        {
+          "booking_id": 417982266,
+          "travel_date": "2026-07-11",
+          "review_date": "2026-07-12",
+          "rating": 5,
+          "language": "de",
+          "tags": [
+            "Attraction Closed"
+          ],
+          "comment": "Die Führung durch das Schloss war sehr gut. Der Hameau konnte leider nicht besichtigt werden, da er wegen Hitze ab 15.45 h geschlossen war. Von dem Gesamtpreis (170 €) wurden uns nur 4 € erstattet, obwohl der Hameau sicher auch noch ein Highlight gewesen wäre. Daher habe ich das Preis-Leistungs-Verhältnis nur mit drei Sternen bewertet."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+    },
+    {
+      "tour_id": 407616,
+      "activity_title": "From Paris: Versailles Palace Guided Tour & Gardens Access",
+      "supplier_id": 1263,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Day Tours",
+      "has_pickup": false,
+      "home_city_id": 16,
+      "home_city": "Paris",
+      "home_country": "France",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-13",
+      "total_bookings": 824,
+      "total_travel_days": 824,
+      "defect_denominator": 824,
+      "reviews_in_window": 187,
+      "rating_in_window": 4.7005347593582885,
+      "rating_sd": 0.7304069661160703,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 7,
+      "quality_defect_rate": 0.00849514563106796,
+      "pickup_defect_bookings": 3,
+      "pickup_defect_rate": 0.0036407766990291263,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 0,
+      "defect_rate_bar": 0.02,
+      "rating_bar": 4.6,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 4.40839358138e-05,
+      "supplier_ts_tag_bookings": 22,
+      "supplier_ts_tag_rate": 0.0011306403535820742,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": true,
+      "has_badge": true,
+      "has_badge_min": true,
+      "dbr_tags": [
+        {
+          "booking_id": 410507381,
+          "travel_date": "2026-07-12",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 388256581,
+          "travel_date": "2026-07-17",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 436324592,
+          "travel_date": "2026-09-09",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 416524797,
+          "travel_date": "2026-09-26",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 447466158,
+          "travel_date": "2026-10-22",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 452042077,
+          "travel_date": "2026-11-03",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 454930155,
+          "travel_date": "2026-11-18",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0036407766990291263,
+        "pickup_defect_bookings": 3,
+        "applicable_records": [
+          {
+            "booking_id": 417365661,
+            "travel_date": "2026-09-06",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 414157421,
+            "travel_date": "2026-10-06",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 431292962,
+            "travel_date": "2026-10-06",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Supplier Not Responsive": 3,
+        "Guide Language Wrong or Low Proficiency": 2,
+        "Unsuitable For Disabled Customers": 1,
+        "Activity Not As Advertised": 1
+      },
+      "pickup_breakdown": {
+        "Pickup/Guide Late or No Show": 3
+      },
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 7,
+        "tagged_quality_bookings": 7,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 3
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-13",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 447466158,
+          "travel_date": "2026-10-22",
+          "review_date": "2026-10-23",
+          "rating": 2,
+          "language": "en",
+          "tags": [
+            "Guide Language Wrong or Low Proficiency"
+          ],
+          "comment": "Versailles is spectacular! Amazing! Wonderful! Unfortunately, it is VERY crowded! Moving from room to room was difficult with the crush of the crowd around you. Impossible to keep up with the guide (Florian) who went along without attention to the group except at the very beginning and the very end (not a large group, only 13). We lost Florian several times and more than half of the time we were unable to hear what he was saying - made worse by the fact that he was often a room or two ahead of us (and we weren’t the end of the group). Florian is soft spoken which didn’t help. And his English was okay but stuttering along. Versailles - definitely a must for your trip if you haven’t been. Semi-private tour for sure. GetYourGuide seemed well organized. Hope for a guide other than Florian. If you take a tour, go back through after the tour at a slower pace maybe with an audio-guide. DON’T miss the gardens - amazing to walk around."
+        },
+        {
+          "booking_id": 416524797,
+          "travel_date": "2026-09-26",
+          "review_date": "2026-10-10",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Duration Not As Advertised"
+          ],
+          "comment": "The tour had two parts. The first one was the Versailles Palace and it was great. Then there was some free time for lunch, but the only place to have lunch was a very crowded restaurant with a long wait time to enter, so we did not eat at all. Second part took us to the Pettite Trianon, skipping the Grand Trianon stop where we could eat in a non-crowded restaurant. The Pettite Trianon was interesting, but the walking around afterwards to a village and all the gardens and farms was very tiring, time consuming and not that interesting. As a result, we never had time to see Apollo and some other fountains, which we specifically wanted to see. It was very disappointing."
+        },
+        {
+          "booking_id": 414157421,
+          "travel_date": "2026-10-06",
+          "review_date": "2026-10-07",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "A day full of beauty and learning! The full day tour was excellent - highly recommended!"
+        },
+        {
+          "booking_id": 436324592,
+          "travel_date": "2026-09-09",
+          "review_date": "2026-09-13",
+          "rating": 3,
+          "language": "it",
+          "tags": [
+            "Guide Language Wrong or Low Proficiency"
+          ],
+          "comment": "Dovete prevedere la presenza di guide in francese o in italiano"
+        },
+        {
+          "booking_id": 417365661,
+          "travel_date": "2026-09-06",
+          "review_date": "2026-09-07",
+          "rating": 2,
+          "language": "en",
+          "tags": [
+            "Duration Not As Advertised",
+            "Pickup/Guide Late or No Show",
+            "Unexpected Change to Activity"
+          ],
+          "comment": "The bus never arrived to start the tour and they changed the tour to the afternoon. It disrupted my travel plans. Tour of Versailles was too long and not enough time permitted for the gardens."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+    },
+    {
+      "tour_id": 1006311,
+      "activity_title": "Notre-Dame Cathedral: Guided Tour with Timed Entrance",
+      "supplier_id": 1263,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Attraction Tours",
+      "has_pickup": false,
+      "home_city_id": 16,
+      "home_city": "Paris",
+      "home_country": "France",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-13",
+      "total_bookings": 339,
+      "total_travel_days": 339,
+      "defect_denominator": 339,
+      "reviews_in_window": 113,
+      "rating_in_window": 4.778761061946903,
+      "rating_sd": 0.7163213723394634,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 3,
+      "quality_defect_rate": 0.008849557522123894,
+      "pickup_defect_bookings": 5,
+      "pickup_defect_rate": 0.014749262536873156,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 0,
+      "defect_rate_bar": 0.02,
+      "rating_bar": 4.6,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 4.40839358138e-05,
+      "supplier_ts_tag_bookings": 22,
+      "supplier_ts_tag_rate": 0.0011306403535820742,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": true,
+      "has_badge": true,
+      "has_badge_min": true,
+      "dbr_tags": [
+        {
+          "booking_id": 415016578,
+          "travel_date": "2026-07-07",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 433684971,
+          "travel_date": "2026-09-23",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 442209041,
+          "travel_date": "2026-09-23",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.014749262536873156,
+        "pickup_defect_bookings": 5,
+        "applicable_records": [
+          {
+            "booking_id": 418866657,
+            "travel_date": "2026-07-10",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 431885352,
+            "travel_date": "2026-08-19",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 426354769,
+            "travel_date": "2026-09-23",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 433684971,
+            "travel_date": "2026-09-23",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 433684971,
+            "travel_date": "2026-09-23",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 442209041,
+            "travel_date": "2026-09-23",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Guide Language Wrong or Low Proficiency": 2,
+        "Activity Not As Advertised": 1
+      },
+      "pickup_breakdown": {
+        "Pickup/Guide Late or No Show": 5
+      },
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 3,
+        "tagged_quality_bookings": 3,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 5
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-13",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 433684971,
+          "travel_date": "2026-09-23",
+          "review_date": "2026-09-23",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Guide Language Wrong or Low Proficiency",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Claudia was 25 minutes late, did not apologize, did not introduce herself, did not have enough headsets, we could not see her in the crowds and her accent was so strong and she talked so fast, it was really hard to understand her. Her method of asking questions throughout tour was disconcerting/annoying. PVery disappointing tour."
+        },
+        {
+          "booking_id": 415016578,
+          "travel_date": "2026-07-07",
+          "review_date": "2026-07-12",
+          "rating": 4,
+          "language": "de",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "Gut,leider keine Turm Besteigung im Angebot"
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+    },
+    {
+      "tour_id": 430766,
+      "activity_title": "Paris: Eiffel Tower and Seine River Cruise tickets",
+      "supplier_id": 1263,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Attraction Tours",
+      "has_pickup": false,
+      "home_city_id": 16,
+      "home_city": "Paris",
+      "home_country": "France",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-13",
+      "total_bookings": 70,
+      "total_travel_days": 70,
+      "defect_denominator": 70,
+      "reviews_in_window": 10,
+      "rating_in_window": 4.6,
+      "rating_sd": 0.699205898780101,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 1,
+      "quality_defect_rate": 0.014285714285714285,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 0,
+      "defect_rate_bar": 0.02,
+      "rating_bar": 4.6,
+      "ts_tag_bookings": 1,
+      "ts_tag_rate": 0.014285714285714285,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 4.40839358138e-05,
+      "supplier_ts_tag_bookings": 22,
+      "supplier_ts_tag_rate": 0.0011306403535820742,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": true,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 447837518,
+          "travel_date": "2026-11-03",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "review"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [
+        "Aggressive Abusive Behaviour",
+        "Discriminating Behavior"
+      ],
+      "quality_breakdown": {
+        "Unsuitable For Disabled Customers": 1
+      },
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 1,
+        "tagged_quality_bookings": 1,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-13",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+    },
+    {
+      "tour_id": 49834,
+      "activity_title": "Versailles: Palace, Gardens & Queen’s Estate Guided Tour",
+      "supplier_id": 1263,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Day Tours",
+      "has_pickup": false,
+      "home_city_id": 16,
+      "home_city": "Paris",
+      "home_country": "France",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-13",
+      "total_bookings": 64,
+      "total_travel_days": 64,
+      "defect_denominator": 64,
+      "reviews_in_window": 19,
+      "rating_in_window": 4.894736842105263,
+      "rating_sd": 0.3153017676423058,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 1,
+      "quality_defect_rate": 0.015625,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 0,
+      "defect_rate_bar": 0.02,
+      "rating_bar": 4.6,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 4.40839358138e-05,
+      "supplier_ts_tag_bookings": 22,
+      "supplier_ts_tag_rate": 0.0011306403535820742,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": true,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 412576263,
+          "travel_date": "2026-08-14",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Activity Not As Advertised": 1
+      },
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 1,
+        "tagged_quality_bookings": 1,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-13",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+    },
+    {
+      "tour_id": 1334588,
+      "activity_title": "Versailles Palace and Musical Fountains Night Show",
+      "supplier_id": 1263,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Day Tours",
+      "has_pickup": false,
+      "home_city_id": 16,
+      "home_city": "Paris",
+      "home_country": "France",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-13",
+      "total_bookings": 30,
+      "total_travel_days": 30,
+      "defect_denominator": 30,
+      "reviews_in_window": 8,
+      "rating_in_window": 4.875,
+      "rating_sd": 0.3535533905932738,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 0,
+      "quality_defect_rate": 0.0,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 0,
+      "defect_rate_bar": 0.02,
+      "rating_bar": 4.6,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 4.40839358138e-05,
+      "supplier_ts_tag_bookings": 22,
+      "supplier_ts_tag_rate": 0.0011306403535820742,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": true,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {},
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 0,
+        "tagged_quality_bookings": 0,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-13",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+    },
+    {
+      "tour_id": 1263934,
+      "activity_title": "Paris: Montmartre Walking Tour with an Expert Guide",
+      "supplier_id": 1263,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Walking Tours",
+      "has_pickup": false,
+      "home_city_id": 16,
+      "home_city": "Paris",
+      "home_country": "France",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-13",
+      "total_bookings": 9,
+      "total_travel_days": 9,
+      "defect_denominator": 9,
+      "reviews_in_window": 0,
+      "rating_in_window": null,
+      "rating_sd": null,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 2,
+      "quality_defect_rate": 0.2222222222222222,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 2,
+      "non_fm_cxl_rate": 0.2222222222222222,
+      "non_fm_cancellations_dbr": 2,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 0,
+      "defect_rate_bar": 0.02,
+      "rating_bar": 4.6,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 4.40839358138e-05,
+      "supplier_ts_tag_bookings": 22,
+      "supplier_ts_tag_rate": 0.0011306403535820742,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": false,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": false,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {},
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 2,
+        "tagged_quality_bookings": 0,
+        "of_which_supplier_cancellations_counted_not_displayed": 2,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-13",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-13 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-13, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-14."
+    }
+  ],
+  "period": {
+    "start": "2026-07-01",
+    "end": "2026-12-13",
+    "rule": "July 1 to the latest data date, never more than the award period"
+  }
+}

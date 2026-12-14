@@ -11,11 +11,19 @@ Live: `https://melaniegyg.github.io/sxp/v3/` · Local: `http://localhost:8150/v3
 **Active.** Round 3 is for experiments. Unlike `v2/`, this tree is meant to
 change.
 
-## Split Local Tours only
+## Suppliers: Split Local Tours and GetYourGuide France
 
-`data/` holds one supplier, Split Local Tours (499177). The other four round-2
-suppliers were removed from `v3/data/` and from `suppliers.json`; they remain
-in `../v2/data/`. The switcher still works, it just has one entry.
+`data/` holds two suppliers. The other four round-2 suppliers were removed
+from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
+
+- **Split Local Tours (499177)**, pulled 4 Dec 2026, period Jul 1 – Dec 3.
+- **GetYourGuide France (1263)**, added 14 Dec 2026 at Melanie's request,
+  period **Jul 1 – Dec 13**: 11 Paris activities, 6 earn the badge. Built
+  by the same method as Split (below), with one difference: pickup records
+  are filtered by tag name at source, so they hold only the two counted
+  tags. Its cards therefore say "– Dec 13" where Split's say "– Dec 3".
+  By 14 Dec `sxp_activity_criteria` windows end Nov 30 (they used to roll
+  to yesterday), so its bars and flags were read from that refresh.
 
 ### The period: July 1 to the latest data
 
