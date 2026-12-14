@@ -328,12 +328,10 @@
             label: t("row.reviews.label", { n: MIN_REVIEWS }),
             description: t("row.reviews.desc"),
             status: status(a.crit_min_reviews),
-            ...(belowReviewGate
-              ? {
-                  metric: { value: String(a.reviews_in_window || 0), sub: t("row.min", { v: MIN_REVIEWS }) },
-                  cta: { label: t("row.reviews.cta") },
-                }
-              : {}),
+            // Passing shows the count too ("130 / 50 minimum", Melanie,
+            // 2026-12-15, 2827:130098); the CTA is for the failing state only.
+            metric: { value: I18N.num(a.reviews_in_window || 0, 0, 0), sub: t("row.min", { v: MIN_REVIEWS }) },
+            ...(belowReviewGate ? { cta: { label: t("row.reviews.cta") } } : {}),
           },
         ],
       },
@@ -553,17 +551,30 @@
       // than the amber "see those sections below to find out how to improve",
       // and it wins over the review gate. Every other failure is still listed
       // in its own section below.
+      // 2848:133914 "Banner - severe T&S case in this activity" (Melanie,
+      // 2026-12-14): red, headline only, naming the date eligibility
+      // returns — six months after the confirmed case. Wins over the review
+      // gate and every other failure, like the tag-rate banner below.
+      : !a.crit_ts_no_severe_case
+      ? {
+          critical: true,
+          headline: a.ts_excluded_until
+            ? t("banner.tsSevere.headline", { date: fmtLong(a.ts_excluded_until) })
+            : t("banner.tsSevere.headlineNoDate"),
+          body: null,
+        }
       : tsTagRateOnly(a)
       ? {
           critical: true,
           headline: t("banner.tsTagRate.headline"),
           body: t("banner.tsTagRate.body"),
         }
-      : belowReviewGate
-      ? {
-          headline: t("banner.reviews.headline"),
-          body: t("banner.reviews.body", { n: MIN_REVIEWS }),
-        }
+      // No banner when the activity fails only on review count or quality
+      // standards (Melanie, 2026-12-15): the failing card at the top of the
+      // page says it. Banners stay for the ineligible states above and for
+      // an operational (cancellation policy) failure below.
+      : belowReviewGate || (topFailing && topFailing.id !== "operational")
+      ? null
       : topFailing
       ? {
           // One key per section rather than lower-casing the title, which

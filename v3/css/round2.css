@@ -396,10 +396,14 @@ a.p-button:hover { text-decoration: none; }
    A Message. severity="success" is {GYG.surface.successWeak}, severity="warn"
    is {GYG.surface.warning} #ffecc1 — the two colours round 2 had hand-coded.
    No icon and no border: the design draws a plain coloured block. */
-.sx-banner { border: 0; border-radius: 10px; }
-.sx-banner .p-message-content { padding: 20px 24px; gap: 0; display: block; }
+/* Every banner shares the failing banner's 24px padding and 12px radius
+   (Melanie, 2026-12-15) — the success banner was 20/24 with radius 10. */
+.sx-banner { border: 0; border-radius: 12px; }
+.sx-banner .p-message-content { padding: 24px; gap: 0; display: block; }
 .sx-banner .p-message-icon { display: none; }
-.sx-banner__h { font: 700 16px/24px var(--font-family); color: var(--sx-ink); margin: 0; }
+/* 16/22 Bold — the same as the red headline-only banner (Melanie,
+   2026-12-15). Was 16/24. */
+.sx-banner__h { font: 700 16px/22px var(--font-family); color: var(--sx-ink); margin: 0; }
 .sx-banner__b { font: var(--font-caption); color: var(--sx-ink); margin: 8px 0 0; }
 /* The failing banner, 2519:10642: padding 24, radius 12, 16 between headline
    and body; a 24px warning icon 12 left of a Title 3 20/24 headline; Body
@@ -418,6 +422,9 @@ a.p-button:hover { text-decoration: none; }
    differ — so this binds the design's surface and ink rather than taking the
    preset's red text. */
 .sx-banner--critical { background: var(--gyg-surface-critical-weak); }
+/* Headline-only (the severe T&S banner, 2848:133914): Body Strong 16/22
+   rather than the node's Title 3 — Melanie, 2026-12-15, it read too big. */
+.sx-banner--fail.sx-banner--single .sx-banner__h { font: 700 16px/22px var(--font-family); }
 .sx-banner--critical .p-message-text,
 .sx-banner--critical .sx-banner__h,
 .sx-banner--critical .sx-banner__b { color: var(--sx-ink); }
@@ -732,7 +739,8 @@ a.p-button:hover { text-decoration: none; }
    soft green throughout (Melanie), only lift + glow pop and ease away. */
 .sx-celebrate-scope { display: contents; }
 
-.sx-celebrate .sx-banner {
+.sx-celebrate .sx-banner,
+.sx-celebrate .sx-earned {
   animation: sx-banner-bounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
 }
 @keyframes sx-banner-bounce {
@@ -746,10 +754,10 @@ a.p-button:hover { text-decoration: none; }
   animation-delay: calc(1.1s + var(--card-i, 0) * 0.6s);
 }
 @keyframes sx-card-pop {
-  0% { transform: none; box-shadow: 0 0 0 0 rgba(13, 131, 69, 0); }
-  25% { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(13, 131, 69, 0.25); }
-  65% { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(13, 131, 69, 0.25); }
-  100% { transform: none; box-shadow: 0 0 0 0 rgba(13, 131, 69, 0); }
+  0% { transform: none; box-shadow: 0 0 0 0 rgba(250, 79, 45, 0); }
+  25% { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(250, 79, 45, 0.35); }
+  65% { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(250, 79, 45, 0.35); }
+  100% { transform: none; box-shadow: 0 0 0 0 rgba(250, 79, 45, 0); }
 }
 
 .sx-celebrate .sx-card .sx-chk {
@@ -767,7 +775,7 @@ a.p-button:hover { text-decoration: none; }
 .sx-confetti { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sx-celebrate *, .sx-celebrate { animation: none !important; }
+  .sx-celebrate:not(.is-forced) *, .sx-celebrate:not(.is-forced) { animation: none !important; }
 }
 
 /* Complaint share ("74% of complaints"), Caption 14/20 secondary. */
@@ -959,3 +967,42 @@ a.p-button:hover { text-decoration: none; }
   .sx-ob-slide-enter-from, .sx-ob-slide-leave-to,
   .sx-ob--intro.sx-ob-slide-enter-from { transform: none; }
 }
+
+/* Internal preview button for the celebration (not on ?supplier links). */
+.sx-preview-btn {
+  position: fixed; right: 140px; bottom: 30px; z-index: 50;   /* left of Help */
+  padding: 8px 14px; border: 1px dashed #b8860b; border-radius: 20px;
+  background: #fff8db; color: #7a5a00; font: var(--font-caption-strong);
+  cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.sx-preview-btn:hover { background: #fff1b8; }
+
+/* Earned banner, 2848:133669: maroon #3e0a00, radius 8, padding 24, white
+   Title 3. The seal sits at the node's offset: 92px above the banner's top
+   edge and 63px past its right edge, 220x188 (object-fit: cover, as drawn). */
+.sx-earned {
+  position: relative;
+  background: #3e0a00;
+  border-radius: 8px;
+  padding: 24px;
+  padding-right: 200px;   /* keep the headline clear of the seal */
+}
+.sx-earned__h { font: var(--font-title-3); color: #fff; margin: 0; }
+.sx-earned__seal {
+  position: absolute;
+  right: -63px; top: -92px;
+  width: 219.5px; height: 187.7px;
+  object-fit: cover;
+  pointer-events: none;
+}
+/* During the celebration the seal stamps in: drops from larger, tilted. */
+.sx-celebrate .sx-earned__seal { animation: sx-seal-stamp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both; }
+@keyframes sx-seal-stamp {
+  0% { transform: scale(1.6) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(0.94) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* Status chips never wrap (Melanie, 2026-12-15): "Operational standards not
+   met" broke onto two lines in the 220px column, now 270px. */
+.sx-t .p-tag { white-space: nowrap; }

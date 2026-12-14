@@ -804,12 +804,13 @@ export const ExclusionBanner = {
 export const BadgeBanner = {
   props: { badge: Object, tsExclusion: Boolean },
   template: `
-    <Message v-if="badge.earned" severity="success" :closable="false" class="sx-banner">
-      <p class="sx-banner__h">{{ t('banner.earned.headline', { month: badge.awardMonth }) }}</p>
-      <p class="sx-banner__b">
-        {{ t('banner.earned.body') }} <strong>{{ badge.awardDate }}</strong>
-      </p>
-    </Message>
+    <!-- 2848:133669 "card-october" (Melanie, 2026-12-15): maroon, a white
+         Title 3 headline only, and the Gold Standard seal (image 8829)
+         overlapping the top-right corner. The body line is gone. -->
+    <div v-if="badge.earned" class="sx-earned" role="status">
+      <p class="sx-earned__h">{{ t('banner.earned.headline', { month: badge.awardMonth }) }}</p>
+      <img class="sx-earned__seal" src="assets/img/gold-standard-seal.png" alt="" width="220" height="188">
+    </div>
     <!-- 2519:10642: warning icon beside a Title 3 headline, Body below it.
          The copy is built in criteria-model.js (badge.failBanner) — the node
          draws one case, the model generalises it. The award date it used to
@@ -817,11 +818,12 @@ export const BadgeBanner = {
     <!-- A supplier-level exclusion is red and has no icon (2553:99723);
          everything else is the amber banner with the warning triangle. -->
     <Message v-else-if="badge.failBanner && badge.failBanner.critical" severity="error"
-             :closable="false" class="sx-banner sx-banner--fail sx-banner--critical">
+             :closable="false" class="sx-banner sx-banner--fail sx-banner--critical"
+             :class="{ 'sx-banner--single': !badge.failBanner.body }">
       <p class="sx-banner__h">{{ badge.failBanner.headline }}</p>
-      <p class="sx-banner__b">{{ badge.failBanner.body }}</p>
+      <p v-if="badge.failBanner.body" class="sx-banner__b">{{ badge.failBanner.body }}</p>
     </Message>
-    <Message v-else severity="warn" :closable="false" class="sx-banner sx-banner--fail">
+    <Message v-else-if="badge.failBanner" severity="warn" :closable="false" class="sx-banner sx-banner--fail">
       <div class="sx-banner__row">
         <img src="assets/icons/triangle-exclamation-24.svg" alt="" width="24" height="24">
         <p class="sx-banner__h">{{ badge.failBanner.headline }}</p>

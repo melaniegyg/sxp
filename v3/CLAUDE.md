@@ -30,7 +30,8 @@ overview:
   three "how the month works" cards. "See where your activities stand" goes
   on; "Skip" goes to the overview.
 - **Readiness** (2818:127029): per standard, how many in-scope activities
-  meet it, with a bar; then "Closest to the badge", the activities missing
+  meet it, with a bar; then "Where to start" (was "Closest to the badge";
+  Melanie, 14 Dec), the activities missing
   exactly one standard, each with a "Missing: {standard}. {reason}" line and
   View details. The node's numbers are a mock; these come from `SXP.build`
   on each activity, so they agree with the activity pages. An activity below
@@ -57,6 +58,33 @@ overview:
 - Not built: the node's fourth frame (2818:127148), a "This month" timeline
   still titled "Excellence program".
 
+## Earned-badge celebration is gold
+
+Melanie, 15 Dec 2026: the confetti on an earned activity (`js/confetti.js`)
+is gold only — six gold shades as flipping foil strips, dots, and twinkling
+four-point sparkles with a soft glow — and slightly denser (4 per burst).
+The cards' pop glow is guiding red #FA4F2D (was green, briefly gold).
+
+**The earned banner is 2848:133669** ("card-october"): maroon #3e0a00,
+radius 8, padding 24, a white Title 3 headline and no body line, with the
+Gold Standard seal (`assets/img/gold-standard-seal.png`, the node's image
+8829, downscaled to 600px) overlapping its top-right corner at the node's
+offset. In the celebration the seal stamps in. The node's copy still says
+"Excellent Experience"; the page says Gold Standard. It still plays once per tab
+per activity (sessionStorage) and never under reduced motion — except via
+the **"✨ Replay celebration"** button, bottom right beside Help, shown on
+an earned activity's Next month view and never on `?supplier` links. It is
+an internal preview control; clicking it plays even under reduced motion
+(`.sx-celebrate.is-forced`).
+
+## Banners: only where the activity is ineligible
+
+Melanie, 15 Dec 2026: an activity failing only on review count or quality
+standards gets **no banner**; its failing card, sorted to the top, says it.
+Banners remain for the earned state, the supplier exclusion, a severe T&S
+case (2848:133914), the T&S tag rate, and an operational (cancellation
+policy) failure. `failBanner` is null for the dropped cases.
+
 ## Activity page components, Dec 14 (2827:129658)
 
 Melanie, 14 Dec 2026: "Components -- Dec 14" replaces the earlier card and
@@ -73,7 +101,9 @@ row designs.
   beneath ("4.60 minimum", "2.0% maximum", "50 minimum"; `row.min` /
   `row.max`) — then label and description, then any CTA on the right
   ("Collect more reviews", "Contact us"). Failing icons are the red
-  x-square. Passing review/operational rows show the icon alone. "See
+  x-square. The review count shows its number and "50 minimum" whether it passes or
+  fails (2827:130098, revised 15 Dec); passing operational rows show the
+  icon alone. "See
   details" no longer turns into "Hide details"; the chevron flips.
 - **Copy** per the nodes: "Review count", "24-hour free cancellation",
   "Trust and safety", rating "…from the last 6 months", pickup "Bookings with
@@ -99,6 +129,19 @@ row designs.
 from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
 
 - **Split Local Tours (499177)**, pulled 4 Dec 2026, period Jul 1 – Dec 3.
+- **Split Local (Scenarios)**, `#split-ts-severe`, added 14 Dec 2026:
+  a scenario, not a third supplier. Four of Split's real activities
+  (862564, 893244, 894164, 899804), with **synthetic** numbers on the Game
+  of Thrones tour (899804): 412 bookings, 118 reviews at 4.86, low rates —
+  and one confirmed severe (sev 1–2) case on the activity itself, confirmed
+  1 Oct 2026, banned to 1 Apr 2027 (six months, keep that invariant). Rule A
+  at activity level, so only that tour fails ("Operational standards not
+  met"). Marked in its `_note`. The menu label is "Split Local (Scenarios)"; the chip
+  still reads "Split Local Tours". Its page shows the banner from 2848:133914: red, headline only, "Due
+  to trust and safety issues, your activity is not eligible for the program
+  until April 1, 2027" (`banner.tsSevere.*`, any activity failing rule A;
+  wins over every other banner bar the supplier exclusion). The T&S row
+  reads "…confirmed in the last 6 months" again, per that node.
 - **GetYourGuide France (1263)**, added 14 Dec 2026 at Melanie's request,
   period **Jul 1 – Dec 13**: 11 Paris activities, 6 earn the badge. Built
   by the same method as Split (below), with one difference: pickup records
@@ -159,7 +202,7 @@ the method above is the spec.
 | Tour | Result |
 |---|---|
 | 862564 Diocletian's Palace | **Earns** — 962 bookings, rating 4.79 (bar 4.7), complaints 0.31%, pickup 0.52% |
-| 893244 Split and Trogir | Misses complaints (7/301 = 2.3%) and pickup (6/301 = 2.0%), bar 1.0%. **Passes T&S**: only 1 T&S booking since Jul 1 (the June 13 one falls outside) |
+| 893244 Split and Trogir (shown as "Havar Small-Group Tour with Cruise Ship Drop-Off" since 15 Dec, `_note_title`) | Misses complaints (7/301 = 2.3%) and pickup (6/301 = 2.0%), bar 1.0%. **Passes T&S**: only 1 T&S booking since Jul 1 (the June 13 one falls outside) |
 | 894164 Trogir | Under 50 reviews (1) |
 | 899804, 1189628 | Under 50 reviews (1, 2) |
 

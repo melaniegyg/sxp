@@ -216,7 +216,7 @@ const App = {
         <DataTable v-if="rows.length" :value="rows" dataKey="tourId" class="sx-t">
           <Column field="title" :header="t('ov.col.product')" sortable />
           <!-- Not sortable on This month: every row is an em dash there. -->
-          <Column :header="t('ov.col.status')" style="width:220px"
+          <Column :header="t('ov.col.status')" style="width:270px"
                   sortField="statusRank" :sortable="!preLaunch">
             <template #body="{ data }"><StatusTag :chip="data.chip" :pre-launch="preLaunch" /></template>
           </Column>

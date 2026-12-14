@@ -1,0 +1,693 @@
+{
+  "supplier_id": 499177,
+  "supplier_name": "Split Local Tours",
+  "study": "Supplier Excellence Program - 3rd round",
+  "exported_at": "2026-12-04",
+  "source": "Recomputed for travel dates 2026-07-01..2026-12-03 from production.dwh.fact_booking_v2 (status_id 1,2), production.on_trip.dim_booking_defect and production.dwh.fact_review (status 'active', joined on booking). Bars, in-scope, cancellation policy and T&S rules A/B from production.supply_analytics.sxp_activity_criteria as of 2026-12-04 12:51.",
+  "dbr_tag_scope": {
+    "displayed_quality_tags": [
+      "Activity Not As Advertised",
+      "Guide Language Wrong or Low Proficiency",
+      "Supplier Not Responsive",
+      "Unexpected Cancellation",
+      "Unclear Meeting Point Location",
+      "Extra Charge",
+      "Attraction Closed",
+      "Activity Oversubscribed",
+      "Unsuitable For Disabled Customers"
+    ],
+    "counted_not_displayed": "Non-force-majeure supplier cancellation (dim_booking_defect.has_supplier_cancellation; no FM flag available in this table)"
+  },
+  "note": "Scenario: Split Local Tours with a synthetic severe T&S case on the Game of Thrones tour (899804). Other activities real.",
+  "summary": {
+    "activities": 4,
+    "has_badge": 1,
+    "activity_ids": [
+      862564,
+      893244,
+      894164,
+      899804
+    ]
+  },
+  "activities": [
+    {
+      "tour_id": 862564,
+      "activity_title": "Split: Diocletian's Palace & Old Town Small Group Tour",
+      "supplier_id": 499177,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Walking Tours",
+      "has_pickup": false,
+      "home_city_id": 268,
+      "home_city": "Split",
+      "home_country": "Croatia, Republic of",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-03",
+      "total_bookings": 962,
+      "total_travel_days": 962,
+      "defect_denominator": 962,
+      "reviews_in_window": 339,
+      "rating_in_window": 4.787610619469026,
+      "rating_sd": 0.6025290992058822,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 3,
+      "quality_defect_rate": 0.0031185031185031187,
+      "pickup_defect_bookings": 5,
+      "pickup_defect_rate": 0.005197505197505198,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 5,
+      "defect_rate_bar": 0.01,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 0.0,
+      "supplier_valid_cases": 0,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0013477088948787063,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": true,
+      "has_badge": true,
+      "has_badge_min": true,
+      "dbr_tags": [
+        {
+          "booking_id": 423163297,
+          "travel_date": "2026-07-23",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 423163297,
+          "travel_date": "2026-07-23",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 433324398,
+          "travel_date": "2026-08-22",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 449099050,
+          "travel_date": "2026-10-18",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "relay"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.005197505197505198,
+        "pickup_defect_bookings": 5,
+        "applicable_records": [
+          {
+            "booking_id": 419615518,
+            "travel_date": "2026-07-18",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 411897258,
+            "travel_date": "2026-09-01",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 443429230,
+            "travel_date": "2026-09-25",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 443999631,
+            "travel_date": "2026-09-28",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 443999631,
+            "travel_date": "2026-09-28",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 444450577,
+            "travel_date": "2026-09-30",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [],
+      "dbr_reconciliation": {
+        "quality_defect_bookings_criteria": 3,
+        "quality_defect_bookings_dim": 3,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings_criteria": 5,
+        "pickup_defect_bookings_dim": 5,
+        "quality_match": true,
+        "pickup_match": true
+      },
+      "quality_breakdown": {
+        "Activity Not As Advertised": 2,
+        "Guide Language Wrong or Low Proficiency": 1
+      },
+      "pickup_breakdown": {
+        "Pickup/Guide Late or No Show": 4,
+        "Unclear Pickup Information": 1
+      },
+      "_note_pickup_breakdown": "Re-filtered from pickup_problem_rate.applicable_records, which the export builds from the Pickup Problems CATEGORY and therefore includes Change Pick Up Time / Change Pick Up Location. Those two tags are not counted by the pickup rate. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-03",
+      "_note_period": "Round 3: every number here is recomputed for travel dates 2026-07-01..2026-12-03 (July 1 to the latest data), not taken from sxp_activity_criteria's rolling 180-day window. Method reproduces the table exactly over its own window; see v3/CLAUDE.md. platform_dbr and supplier_bookings_ts_months were not recomputed and are null.",
+      "reviews": [
+        {
+          "booking_id": 433324398,
+          "travel_date": "2026-08-22",
+          "review_date": "2026-08-26",
+          "rating": 3,
+          "language": "it",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "Palazzo di Diocleziano magnifico. Spiegazioni della guida esaurienti, ma dovrebbe dosare il suo inglese per essere più comprensibile anche ai non madre lingua e ridurre le divagazioni politiche. Tour caro per una semplice spiegazione del palazzo (non si visita altro nella città vecchia) e senza biglietti d'ingresso inclusi."
+        },
+        {
+          "booking_id": 444450577,
+          "travel_date": "2026-09-30",
+          "review_date": "2026-09-30",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "guide was very knowledgeable. she spoke loudly."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's tagged bookings, Jul 1 - Dec 3 2026, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment: two rejected 1-star reviews (never public) and two rating-only reviews are left out. `tags` are every defect tag on that booking. Pulled 2026-12-04.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
+    },
+    {
+      "tour_id": 893244,
+      "activity_title": "Havar Small-Group Tour with Cruise Ship Drop-Off",
+      "supplier_id": 499177,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Day Tours",
+      "has_pickup": true,
+      "home_city_id": 268,
+      "home_city": "Split",
+      "home_country": "Croatia, Republic of",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-03",
+      "total_bookings": 301,
+      "total_travel_days": 301,
+      "defect_denominator": 301,
+      "reviews_in_window": 89,
+      "rating_in_window": 4.831460674157303,
+      "rating_sd": 0.4823228609405778,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 7,
+      "quality_defect_rate": 0.023255813953488372,
+      "pickup_defect_bookings": 6,
+      "pickup_defect_rate": 0.019933554817275746,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 5,
+      "defect_rate_bar": 0.01,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 1,
+      "ts_tag_rate": 0.0033222591362126247,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 0.0,
+      "supplier_valid_cases": 0,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0013477088948787063,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": false,
+      "crit_pickup_rate": false,
+      "crit_rating": true,
+      "crit_defect_rate_min": false,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 436077585,
+          "travel_date": "2026-08-31",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 420458260,
+          "travel_date": "2026-09-02",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 411097573,
+          "travel_date": "2026-09-11",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 394161026,
+          "travel_date": "2026-09-27",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 416077117,
+          "travel_date": "2026-09-29",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 439774653,
+          "travel_date": "2026-10-02",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 436112235,
+          "travel_date": "2026-10-09",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "care_api"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.019933554817275746,
+        "pickup_defect_bookings": 6,
+        "applicable_records": [
+          {
+            "booking_id": 419113860,
+            "travel_date": "2026-09-20",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 394161026,
+            "travel_date": "2026-09-27",
+            "defect_tag": "Change Pick Up Location",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 416077117,
+            "travel_date": "2026-09-29",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 418483250,
+            "travel_date": "2026-09-29",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 381400318,
+            "travel_date": "2026-10-05",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 432328202,
+            "travel_date": "2026-10-11",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 367641752,
+            "travel_date": "2026-10-24",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [
+        "Accident Injury",
+        "Aggressive Abusive Behaviour",
+        "Unsafe Environment"
+      ],
+      "dbr_reconciliation": {
+        "quality_defect_bookings_criteria": 7,
+        "quality_defect_bookings_dim": 7,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings_criteria": 6,
+        "pickup_defect_bookings_dim": 6,
+        "quality_match": true,
+        "pickup_match": true
+      },
+      "quality_breakdown": {
+        "Activity Not As Advertised": 2,
+        "Unsuitable For Disabled Customers": 2,
+        "Supplier Not Responsive": 1,
+        "Unexpected Cancellation": 1,
+        "Unclear Meeting Point Location": 1
+      },
+      "pickup_breakdown": {
+        "Unclear Pickup Information": 4,
+        "Pickup/Guide Late or No Show": 2
+      },
+      "_note_pickup_breakdown": "Re-filtered from pickup_problem_rate.applicable_records, which the export builds from the Pickup Problems CATEGORY and therefore includes Change Pick Up Time / Change Pick Up Location. Those two tags are not counted by the pickup rate. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-03",
+      "_note_period": "Round 3: every number here is recomputed for travel dates 2026-07-01..2026-12-03 (July 1 to the latest data), not taken from sxp_activity_criteria's rolling 180-day window. Method reproduces the table exactly over its own window; see v3/CLAUDE.md. platform_dbr and supplier_bookings_ts_months were not recomputed and are null.",
+      "reviews": [
+        {
+          "booking_id": 420458260,
+          "travel_date": "2026-09-02",
+          "review_date": "2026-09-06",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Unsuitable For Disabled Customers",
+            "Accident Injury",
+            "Aggressive Abusive Behaviour",
+            "Unsafe Environment"
+          ],
+          "comment": "The tour guide we felt talked too much. She had so much knowledge which was amazing but it was too and too much standing around. Would love to have had time to explore both towns on our own."
+        },
+        {
+          "booking_id": 416077117,
+          "travel_date": "2026-09-29",
+          "review_date": "2026-09-30",
+          "rating": 4,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Guide was great. The organization is mediocre. It’s supposed to be small group tour, but was combine with other group from cruise, even though the entire group was split in two, I would not call 20 people a small group. And we had to wait for other group to join us, so we started 20 minutes late."
+        },
+        {
+          "booking_id": 418483250,
+          "travel_date": "2026-09-29",
+          "review_date": "2026-10-21",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Unclear Pickup Information"
+          ],
+          "comment": "Antonia our tour guide was very informative and knowledgable. Bus ride to Trogir was enjoyable, learning more about Croatia. Both Split and Trogir town tour was fantastic providing the highlights of both towns. Highly recommend taking this tour."
+        },
+        {
+          "booking_id": 436112235,
+          "travel_date": "2026-10-09",
+          "review_date": "2026-10-10",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Unsuitable For Disabled Customers"
+          ],
+          "comment": "Ivan was our driver, he was great , very knowledgeable. He was also very accommodating to our needs and patient when we wanted to shop . My daughter uses a mobility scooter and he was very helpful."
+        },
+        {
+          "booking_id": 432328202,
+          "travel_date": "2026-10-11",
+          "review_date": "2026-10-12",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Unclear Pickup Information"
+          ],
+          "comment": "This was a wonderful tour. Our tour guide ivan was excellent. He was knowledgabe, informative and very kind. The castle was amazing and ivan made it come aluve. I highly recommend this tour"
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's tagged bookings, Jul 1 - Dec 3 2026, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment: two rejected 1-star reviews (never public) and two rating-only reviews are left out. `tags` are every defect tag on that booking. Pulled 2026-12-04.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14.",
+      "_note_title": "Title changed for the prototype (Melanie, 2026-12-15). The live activity is 'Split and Trogir Small-Group Tour with Cruise Ship Drop-Off'."
+    },
+    {
+      "tour_id": 894164,
+      "activity_title": "Trogir: Visit the UNESCO-Listed Town with Transfer from Split",
+      "supplier_id": 499177,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Day Tours",
+      "has_pickup": false,
+      "home_city_id": 1300,
+      "home_city": "Trogir",
+      "home_country": "Croatia, Republic of",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-03",
+      "total_bookings": 5,
+      "total_travel_days": 5,
+      "defect_denominator": 5,
+      "reviews_in_window": 1,
+      "rating_in_window": 5.0,
+      "rating_sd": null,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 1,
+      "quality_defect_rate": 0.2,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 0,
+      "defect_rate_bar": 0.02,
+      "rating_bar": 4.6,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 0.0,
+      "supplier_valid_cases": 0,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0013477088948787063,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": false,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": false,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 440224169,
+          "travel_date": "2026-09-14",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "relay"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "dbr_reconciliation": {
+        "quality_defect_bookings_criteria": 1,
+        "quality_defect_bookings_dim": 1,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings_criteria": 0,
+        "pickup_defect_bookings_dim": 0,
+        "quality_match": true,
+        "pickup_match": true
+      },
+      "quality_breakdown": {
+        "Activity Not As Advertised": 1
+      },
+      "pickup_breakdown": {},
+      "_note_pickup_breakdown": "Re-filtered from pickup_problem_rate.applicable_records, which the export builds from the Pickup Problems CATEGORY and therefore includes Change Pick Up Time / Change Pick Up Location. Those two tags are not counted by the pickup rate. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-03",
+      "_note_period": "Round 3: every number here is recomputed for travel dates 2026-07-01..2026-12-03 (July 1 to the latest data), not taken from sxp_activity_criteria's rolling 180-day window. Method reproduces the table exactly over its own window; see v3/CLAUDE.md. platform_dbr and supplier_bookings_ts_months were not recomputed and are null.",
+      "reviews": [],
+      "_note_reviews": "Reviews left on this activity's tagged bookings, Jul 1 - Dec 3 2026, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment: two rejected 1-star reviews (never public) and two rating-only reviews are left out. `tags` are every defect tag on that booking. Pulled 2026-12-04.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public. Pulled 2026-12-14."
+    },
+    {
+      "tour_id": 899804,
+      "activity_title": "Split: Private 2h Game of Thrones Tour in Split Old Town",
+      "supplier_id": 499177,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Guided Experiences",
+      "l2_category": "Walking Tours",
+      "has_pickup": false,
+      "home_city_id": 268,
+      "home_city": "Split",
+      "home_country": "Croatia, Republic of",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-03",
+      "total_bookings": 412,
+      "total_travel_days": 412,
+      "defect_denominator": 412,
+      "reviews_in_window": 118,
+      "rating_in_window": 4.86,
+      "rating_sd": 0.41,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 2,
+      "quality_defect_rate": 0.0048543689320388345,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 5,
+      "defect_rate_bar": 0.01,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 1,
+      "ts_tag_rate": 0.0024271844660194173,
+      "supplier_valid_sev12_cases": 1,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0013477088948787063,
+      "activity_valid_sev12_cases": 1,
+      "activity_weighted_cases": 1.0,
+      "activity_weighted_case_rate": 0.0024271844660194173,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": false,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": true,
+      "meets_ts": false,
+      "meets_excellence": true,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "dbr_reconciliation": {
+        "quality_defect_bookings_criteria": 0,
+        "quality_defect_bookings_dim": 0,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings_criteria": 0,
+        "pickup_defect_bookings_dim": 0,
+        "quality_match": true,
+        "pickup_match": true
+      },
+      "quality_breakdown": {
+        "Unclear Meeting Point Location": 1,
+        "Guide Language Wrong or Low Proficiency": 1
+      },
+      "pickup_breakdown": {},
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-03",
+      "reviews": [],
+      "cancellations": [],
+      "ts_confirmed": "2026-10-01",
+      "ts_excluded_until": "2027-04-01",
+      "_note": "SYNTHETIC (Melanie, 2026-12-14): this activity's numbers are invented to show a confirmed severe (sev 1-2) trust and safety case on the activity itself - rule A, activity level. It otherwise clears every bar, so T&S is its only failure. The case was confirmed 2026-10-01; the ban runs six months to 2027-04-01. The other three activities are the real Split Local Tours rows, unchanged."
+    }
+  ],
+  "period": {
+    "start": "2026-07-01",
+    "end": "2026-12-03",
+    "rule": "July 1 to the latest data date, never more than the award period"
+  }
+}

@@ -3,7 +3,7 @@
 // ============================================================
 import { createSxpApp } from "./primevue-setup.js";
 import { AppShell, SectionCard, BadgeBanner, ICONS } from "./components.js";
-import { createSupplierState, pageHref, initialMonth } from "./supplier-data.js";
+import { createSupplierState, pageHref, initialMonth, LOCKED } from "./supplier-data.js";
 import { confettiRain } from "./confetti.js";
 
 // ---------------------------------------------------------------
@@ -156,7 +156,7 @@ const App = {
   // Opens on NEXT MONTH, like the overview (Melanie, 2026-11-20): the
   // assessment is what "View details" promises; the promo is one click away.
   // …unless "View details" was clicked on This month, which carries over.
-  data: () => ({ month: initialMonth(), celebrating: false }),
+  data: () => ({ month: initialMonth(), celebrating: false, forced: false, locked: LOCKED }),
   computed: {
     act() { return this.model.activity; },
     // Non-null only when this view should celebrate: earned badge, Next month.
@@ -201,16 +201,23 @@ const App = {
       immediate: true,
       handler(key) {
         if (!key || reducedMotion() || !firstTimeThisVisit(key)) return;
-        this.celebrating = false;
-        this.$nextTick(() => {
-          this.celebrating = true;
-          setTimeout(() => confettiRain(), 200);
-          setTimeout(() => { this.celebrating = false; }, CELEBRATE_MS);
-        });
+        this.celebrate(false);
       },
     },
   },
   methods: {
+    // `forced` is the preview button: it plays even under reduced motion,
+    // since clicking it is an explicit request (round2.css checks the class).
+    celebrate(forced) {
+      this.celebrating = false;
+      this.forced = forced;
+      this.$nextTick(() => {
+        this.celebrating = true;
+        setTimeout(() => confettiRain({ perBurst: 4 }), 200);
+        clearTimeout(this._celebrateTimer);
+        this._celebrateTimer = setTimeout(() => { this.celebrating = false; this.forced = false; }, CELEBRATE_MS);
+      });
+    },
     // "Check your status" is the promo's way into the assessment — the same
     // destination as Next month, so it drives the toggle rather than going
     // anywhere of its own.
@@ -263,13 +270,17 @@ const App = {
       <template v-else-if="act">
         <!-- display: contents, so the page column's 24px gap still spaces
              the banner and cards; the class only scopes the animations. -->
-        <div class="sx-celebrate-scope" :class="{ 'sx-celebrate': celebrating }">
+        <div class="sx-celebrate-scope" :class="{ 'sx-celebrate': celebrating, 'is-forced': forced }">
           <BadgeBanner :badge="act.badge" :ts-exclusion="tsExclusion" />
           <SectionCard v-for="(s, i) in act.sections" :key="s.id" :section="s"
                        :period="act.period.text" :award-range="act.period.awardRange" :catalogue="catalogue"
                        :style="{ '--card-i': i }" />
         </div>
       </template>
+      <!-- Internal preview control (Melanie, 2026-12-15): replays the
+           earned-badge celebration. Hidden on ?supplier links. -->
+      <button v-if="!locked && act && act.badge.earned && month === 'next'" type="button"
+              class="sx-preview-btn" @click="celebrate(true)">✨ Replay celebration</button>
     </AppShell>
   `,
 };

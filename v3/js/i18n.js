@@ -93,9 +93,9 @@
       "ob.ready.sub": "Based on the last 6 months of bookings: {range}",
       "ob.ready.reviews.d": "At least 50 new reviews in the last 6 months",
       "ob.ready.count": "{n} of {total} activities",
-      "ob.closest.title": "Closest to the badge",
-      "ob.closest.sub.one": "This activity is missing just 1 standard. Start here.",
-      "ob.closest.sub.many": "These activities are missing just 1 standard. Start here.",
+      "ob.closest.title": "Where to start",
+      "ob.closest.sub.one": "This activity meets every standard but one.",
+      "ob.closest.sub.many": "These activities meet every standard but one.",
       "ob.missing": "Missing: {section}. {reason}",
       "ob.why.reviews": "{n} of 50 reviews so far.",
       "ob.why.cancellation": "Cancellation policy is stricter than 24 hours.",
@@ -114,7 +114,7 @@
 
       // --- Chips -------------------------------------------------
       "chip.excellence": "Gold Standard",
-      "chip.reviews": "Reviews not met",
+      "chip.reviews": "Review count not met",
       "chip.operations": "Operational standards not met",
       "chip.quality": "Quality standards not met",
 
@@ -169,9 +169,9 @@
       "row.ts.failManipulation":
         "This activity is not eligible for the badge because your account has been flagged for review manipulation. Search for messages from {email} in your emails to find more details.",
       "row.ts.failSevere":
-        "This activity is not eligible for the badge because it has a severe trust and safety case confirmed in this period.",
+        "This activity is not eligible for the badge because it has a severe trust and safety case confirmed in the last 6 months.",
       "row.ts.failSevereUntil":
-        "This activity is not eligible for the badge because it has a severe trust and safety case confirmed in this period. From {date} it will be eligible again.",
+        "This activity is not eligible for the badge because it has a severe trust and safety case confirmed in the last 6 months. From {date} it will be eligible again.",
       "row.ts.failTagRate":
         "This activity is not eligible for the badge because it has a pattern of trust and safety investigations from the last 6 months.",
       "row.ts.reason": "a trust and safety issue",
@@ -242,6 +242,8 @@
       "banner.excluded.body":
         "This activity is not eligible for the badge because your supplier account has been flagged for review manipulation.",
       // 2162:10512, verbatim.
+      "banner.tsSevere.headline": "Due to trust and safety issues, your activity is not eligible for the program until {date}",
+      "banner.tsSevere.headlineNoDate": "Due to trust and safety issues, your activity is not eligible for the program",
       "banner.tsTagRate.headline": "This activity does not meet the operational standards to be eligible for the program",
       "banner.tsTagRate.body":
         "This activity is not eligible for the badge because it has a pattern of trust and safety investigations from the last 6 months.",
@@ -332,9 +334,9 @@
       "ob.ready.sub": "Según las reservas de los últimos 6 meses: {range}",
       "ob.ready.reviews.d": "Al menos 50 reseñas nuevas en los últimos 6 meses",
       "ob.ready.count": "{n} de {total} actividades",
-      "ob.closest.title": "Las más cerca de la insignia",
-      "ob.closest.sub.one": "A esta actividad solo le falta 1 estándar. Empieza por aquí.",
-      "ob.closest.sub.many": "A estas actividades solo les falta 1 estándar. Empieza por aquí.",
+      "ob.closest.title": "Por dónde empezar",
+      "ob.closest.sub.one": "Esta actividad cumple todos los estándares menos uno.",
+      "ob.closest.sub.many": "Estas actividades cumplen todos los estándares menos uno.",
       "ob.missing": "Falta: {section}. {reason}",
       "ob.why.reviews": "{n} de 50 reseñas por ahora.",
       "ob.why.cancellation": "La política de cancelación es más estricta que 24 horas.",
@@ -352,7 +354,7 @@
         "Tu cuenta de proveedor ha sido marcada porque hay indicios de que has incurrido en conductas contrarias a nuestra política de reseñas. Las reseñas deben reflejar la experiencia de clientes reales y no pueden estar influidas ni manipuladas de ninguna manera. Por este motivo, tus actividades quedan excluidas del programa por ahora.",
 
       "chip.excellence": "Gold Standard",
-      "chip.reviews": "Reseñas: no cumple",
+      "chip.reviews": "Número de reseñas: no cumple",
       "chip.operations": "Estándares operativos: no cumple",
       "chip.quality": "Estándares de calidad: no cumple",
 
@@ -405,9 +407,9 @@
       "row.ts.failManipulation":
         "Esta actividad no puede optar a la insignia porque tu cuenta ha sido marcada por manipulación de reseñas. Busca en tu correo los mensajes de {email} para obtener más información.",
       "row.ts.failSevere":
-        "Esta actividad no puede optar a la insignia porque tiene un caso grave de confianza y seguridad confirmado en este periodo.",
+        "Esta actividad no puede optar a la insignia porque tiene un caso grave de confianza y seguridad confirmado en los últimos 6 meses.",
       "row.ts.failSevereUntil":
-        "Esta actividad no puede optar a la insignia porque tiene un caso grave de confianza y seguridad confirmado en este periodo. A partir del {date} podrá volver a optar.",
+        "Esta actividad no puede optar a la insignia porque tiene un caso grave de confianza y seguridad confirmado en los últimos 6 meses. A partir del {date} podrá volver a optar.",
       "row.ts.failTagRate":
         "Esta actividad no puede optar a la insignia porque presenta un patrón de investigaciones de confianza y seguridad en los últimos 6 meses.",
       "row.ts.reason": "un problema de confianza y seguridad",
@@ -472,6 +474,8 @@
       "banner.excluded.headline": "Esta actividad no cumple los estándares operativos para participar en el programa",
       "banner.excluded.body":
         "Esta actividad no puede optar a la insignia porque tu cuenta de proveedor ha sido marcada por manipulación de reseñas.",
+      "banner.tsSevere.headline": "Por problemas de confianza y seguridad, tu actividad no puede participar en el programa hasta el {date}",
+      "banner.tsSevere.headlineNoDate": "Por problemas de confianza y seguridad, tu actividad no puede participar en el programa",
       "banner.tsTagRate.headline": "Esta actividad no cumple los estándares operativos para participar en el programa",
       "banner.tsTagRate.body":
         "Esta actividad no puede optar a la insignia porque presenta un patrón de investigaciones de confianza y seguridad en los últimos 6 meses.",

@@ -16,6 +16,15 @@
       "supplierName": "GetYourGuide France",
       "activities": 11,
       "badges": 6
+    },
+    {
+      "id": "split-ts-severe",
+      "file": "supplier-499177-split-ts-severe.json",
+      "supplierId": 499177,
+      "supplierName": "Split Local (Scenarios)",
+      "activities": 4,
+      "badges": 1,
+      "_note": "Synthetic scenario: severe T&S case on 899804."
     }
   ]
 }
