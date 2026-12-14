@@ -58,12 +58,23 @@ overview:
 - Not built: the node's fourth frame (2818:127148), a "This month" timeline
   still titled "Excellence program".
 
-## Earned-badge celebration is gold
+## Design-team quiz behind the G logo
+
+Melanie, 15 Dec 2026, for presenting to the design team: clicking the G logo
+(top left, both pages) opens a full-screen takeover with a three-question quiz (`js/quiz.js`, English
+only). Questions, options, answers and explanations are the `QUESTIONS`
+array at the top of that file. Q1: minimum reviews for the January badge
+— 50 (Melanie, 15 Dec). Q2: a negative review in May vs the January badge
+— "No", the period is Jul 1 – Dec 31 (Claude's answer, unconfirmed). Q3: how complaints are calculated — "Based on reviews and customer care
+contacts" (Melanie, 15 Dec). A perfect score rains leaves. The logo stays a
+plain image on `?supplier` links.
+
+## Earned-badge celebration: orange laurel leaves
 
 Melanie, 15 Dec 2026: the confetti on an earned activity (`js/confetti.js`)
-is gold only — six gold shades as flipping foil strips, dots, and twinkling
-four-point sparkles with a soft glow — and slightly denser (4 per burst).
-The cards' pop glow is guiding red #FA4F2D (was green, briefly gold).
+is orange laurel leaves matching the badge seal — pointed almonds with a
+pale midrib, five guiding-red shades, turning over as they fall — 5 per
+burst. (It was briefly gold foil and sparkles the same day.) The cards' pop glow is guiding red #FA4F2D (was green, briefly gold).
 
 **The earned banner is 2848:133669** ("card-october"): maroon #3e0a00,
 radius 8, padding 24, a white Title 3 headline and no body line, with the

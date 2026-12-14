@@ -987,7 +987,9 @@ a.p-button:hover { text-decoration: none; }
   padding: 24px;
   padding-right: 200px;   /* keep the headline clear of the seal */
 }
-.sx-earned__h { font: var(--font-title-3); color: #fff; margin: 0; }
+/* Medium 500 rather than the node's Bold — white bold on maroon read too
+   heavy (Melanie, 2026-12-15). Size stays Title 3, 20/24. */
+.sx-earned__h { font: 500 20px/24px var(--font-family); color: #fff; margin: 0; }
 .sx-earned__seal {
   position: absolute;
   right: -63px; top: -92px;
@@ -1006,3 +1008,47 @@ a.p-button:hover { text-decoration: none; }
 /* Status chips never wrap (Melanie, 2026-12-15): "Operational standards not
    met" broke onto two lines in the 220px column, now 270px. */
 .sx-t .p-tag { white-space: nowrap; }
+
+/* ---------- Design-team quiz (js/quiz.js), from the G logo ---------- */
+.topnav__logo-btn { border: 0; background: none; padding: 0; cursor: pointer; line-height: 0; border-radius: 8px; }
+.topnav__logo-btn:hover .topnav__logo { transform: rotate(-12deg) scale(1.06); }
+.topnav__logo-btn .topnav__logo { transition: transform .2s ease; }
+.topnav__logo-btn:focus-visible { outline: 2px solid var(--gyg-interactive-primary, #0071eb); outline-offset: 3px; }
+/* Full-screen takeover: the dialog fills the viewport, white, no radius. */
+.sx-quiz.p-dialog {
+  width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh;
+  margin: 0; border: 0; border-radius: 0; box-shadow: none;
+}
+.sx-quiz .p-dialog-content {
+  height: 100%; padding: 0; border-radius: 0; overflow-y: auto;
+  display: flex; align-items: center; justify-content: center;
+}
+.sx-quiz__inner { width: 100%; max-width: 720px; padding: 64px 24px; box-sizing: border-box; }
+.sx-quiz .sx-quiz__top { position: fixed; top: 24px; left: 32px; right: 32px; margin: 0; }
+.sx-quiz__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.sx-quiz__step { font: var(--font-caption-strong); color: #fa4f2d; text-transform: uppercase; letter-spacing: .04em; }
+.sx-quiz__close { border: 0; background: none; padding: 4px; cursor: pointer; line-height: 0; border-radius: 6px; }
+.sx-quiz__close:hover { background: #f3f4f6; }
+.sx-quiz__q { font: 700 36px/44px var(--font-family); color: var(--sx-ink); margin: 0 0 32px; }
+.sx-quiz__opts { display: flex; flex-direction: column; gap: 10px; }
+.sx-quiz__opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 20px; border: 1px solid #dcdfe4; border-radius: 12px; background: #fff;
+  font: var(--font-body-strong); color: var(--sx-ink); text-align: left; cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, opacity .15s ease;
+}
+.sx-quiz__opt:hover:not(:disabled) { border-color: var(--gyg-interactive-primary, #0071eb); background: #f5f9ff; }
+.sx-quiz__opt:disabled { cursor: default; }
+.sx-quiz__opt.is-correct { border-color: #0d8345; background: #e7f6ee; }
+.sx-quiz__opt.is-wrong { border-color: #c72a3d; background: #ffe8ed; }
+.sx-quiz__opt.is-dim { opacity: .55; }
+.sx-quiz__mark { font-weight: 700; }
+.sx-quiz__opt.is-correct .sx-quiz__mark { color: #0d8345; }
+.sx-quiz__opt.is-wrong .sx-quiz__mark { color: #c72a3d; }
+.sx-quiz__why { margin-top: 16px; padding: 14px 16px; border-radius: 8px; font: var(--font-body); color: var(--sx-ink); }
+.sx-quiz__why p { margin: 0; }
+.sx-quiz__why.is-right { background: #e7f6ee; }
+.sx-quiz__why.is-wrong { background: #fff4e5; }
+.sx-quiz__verdict { font-weight: 700; margin-bottom: 4px !important; }
+.sx-quiz__sum { font: var(--font-body); color: var(--sx-muted); margin: -8px 0 0; }
+.sx-quiz__actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }

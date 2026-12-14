@@ -213,7 +213,7 @@ const App = {
       this.forced = forced;
       this.$nextTick(() => {
         this.celebrating = true;
-        setTimeout(() => confettiRain({ perBurst: 4 }), 200);
+        setTimeout(() => confettiRain({ perBurst: 5 }), 200);
         clearTimeout(this._celebrateTimer);
         this._celebrateTimer = setTimeout(() => { this.celebrating = false; this.forced = false; }, CELEBRATE_MS);
       });

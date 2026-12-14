@@ -14,6 +14,7 @@
 // casing survives.
 // ============================================================
 import { LOCKED, activityCount, supportsSpanish } from "./supplier-data.js";
+import { QuizDialog } from "./quiz.js";
 
 // Copy comes from js/i18n.js. Templates call the global `t` (registered in
 // primevue-setup.js); plain JS here uses this.
@@ -175,10 +176,14 @@ export const SupplierSwitcher = {
 // grey for Overview, blue for Excellence program, which is the active page.
 // `trailing` marks the four parents that carry a chevron.
 export const AppShell = {
-  components: { SupplierSwitcher },
+  components: { SupplierSwitcher, QuizDialog },
   props: { suppliers: Array, entry: Object, supplierName: String },
   emits: ["select", "lang"],
   data: () => ({
+    // The G logo opens the design-team quiz (js/quiz.js) — never on
+    // ?supplier links, where it stays a plain logo.
+    quizOpen: false,
+    quizEnabled: !LOCKED,
     // `key` is the i18n key; the label is resolved at render time.
     navTop: [
       { key: "nav.home", icon: "monument" },
@@ -241,7 +246,11 @@ export const AppShell = {
   template: `
     <header class="topnav">
       <div style="display:flex;align-items:center;gap:24px;">
-        <img src="assets/logo-gyg.svg" alt="GetYourGuide" class="topnav__logo">
+        <button v-if="quizEnabled" type="button" class="topnav__logo-btn" aria-label="Open the Gold Standard quiz"
+                @click="quizOpen = true">
+          <img src="assets/logo-gyg.svg" alt="GetYourGuide" class="topnav__logo">
+        </button>
+        <img v-else src="assets/logo-gyg.svg" alt="GetYourGuide" class="topnav__logo">
       </div>
       <div class="topnav__right">
         <!-- English / Español, for suppliers listed with Spanish in
@@ -306,6 +315,8 @@ export const AppShell = {
         <div style="height:60px;"></div>
       </div>
     </main>
+
+    <QuizDialog v-if="quizEnabled" v-model:visible="quizOpen" />
 
     <button class="help-btn" :aria-label="t('help')">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
