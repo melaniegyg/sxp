@@ -47,6 +47,10 @@ overview:
 - Icons from the node in `assets/icons/`: `gold-badge-a/b/c.svg` (the chip's
   "badge 5", third piece mirrored), `calendar-24`, `clock-rotate`,
   `badge-check`. Arrows reuse `ICONS.arrowRight`.
+- **The overview table sorts** by Product and by Badge status (2818:127499
+  draws indicators on both). Status sorts by outcome, not label —
+  `STATUS_RANK` in `app-overview.js`: Gold Standard, quality, operations,
+  reviews. Not sortable on This month, where every row is a dash.
 - Not built: the node's fourth frame (2818:127148), a "This month" timeline
   still titled "Excellence program".
 

@@ -30,6 +30,12 @@ const CRITERIA = [
   ["magnifier-bar-chart-ink", "sec.quality", "ov.crit.quality.d"],
 ];
 
+// Badge status sorts by outcome, not by label (Melanie, 2026-12-14; both
+// headers carry sort indicators in 2818:127499): Gold Standard first, then the
+// failures from the one nearest the badge to the one furthest — quality,
+// operations, then too few reviews.
+const STATUS_RANK = { excellence: 0, quality: 1, operations: 2, reviews: 3 };
+
 const App = {
   components: { AppShell, StatusTag, ExclusionBanner, Onboarding },
   setup() {
@@ -98,7 +104,7 @@ const App = {
         (r) =>
           (!this.filterStatus || (r.chip && r.chip.id === this.filterStatus)) &&
           (!this.filterProduct || r.tourId === this.filterProduct)
-      );
+      ).map((r) => ({ ...r, statusRank: STATUS_RANK[r.chip && r.chip.id] ?? 9 }));
     },
   },
   watch: {
@@ -203,8 +209,10 @@ const App = {
         </div>
 
         <DataTable v-if="rows.length" :value="rows" dataKey="tourId" class="sx-t">
-          <Column field="title" :header="t('ov.col.product')" />
-          <Column :header="t('ov.col.status')" style="width:220px">
+          <Column field="title" :header="t('ov.col.product')" sortable />
+          <!-- Not sortable on This month: every row is an em dash there. -->
+          <Column :header="t('ov.col.status')" style="width:220px"
+                  sortField="statusRank" :sortable="!preLaunch">
             <template #body="{ data }"><StatusTag :chip="data.chip" :pre-launch="preLaunch" /></template>
           </Column>
           <Column style="width:180px" bodyClass="sx-t__act">
