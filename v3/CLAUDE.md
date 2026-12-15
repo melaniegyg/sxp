@@ -167,6 +167,14 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   the Dubai Opera walking tour (458481) has 2 reviews and also fails the
   24-hour cancellation policy, so it shows "Review count not met". Built
   with the same method, cancellations included.
+- **Atlantis The Palm (361851)**, `#atlantis`, added 15 Dec 2026, period
+  **Jul 1 – Dec 14**: 10 Dubai activities, only 2 in scope (Lost World
+  Aquarium diving; Waterpark Day Pass & Dolphin Kayak), both "Review count
+  not met" (3 and 4 reviews). The other 8 are tickets. No badges. Its
+  Aquaventure Day Pass row (570397, ticketed) carries
+  `crit_ts_case_rate = false` while the supplier's other rows are true — at
+  odds with rule B being supplier-level; not visible on the page because
+  that activity is out of scope.
 - **GetYourGuide France (1263)**, added 14 Dec 2026 at Melanie's request,
   period **Jul 1 – Dec 13**: 11 Paris activities, 6 earn the badge. Built
   by the same method as Split (below), with one difference: pickup records

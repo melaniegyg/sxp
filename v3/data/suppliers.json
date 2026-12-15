@@ -33,6 +33,14 @@
       "supplierName": "GetYourGuide Tours & Tickets GmbH",
       "activities": 13,
       "badges": 1
+    },
+    {
+      "id": "atlantis",
+      "file": "supplier-361851-atlantis-the-palm.json",
+      "supplierId": 361851,
+      "supplierName": "Atlantis The Palm",
+      "activities": 10,
+      "badges": 0
     }
   ]
 }

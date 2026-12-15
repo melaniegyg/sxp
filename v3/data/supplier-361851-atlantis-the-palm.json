@@ -1,0 +1,1967 @@
+{
+  "supplier_id": 361851,
+  "supplier_name": "ATLANTIS THE PALM LIMITED",
+  "study": "Supplier Excellence Program - 3rd round",
+  "exported_at": "2026-12-15",
+  "source": "Recomputed for travel dates 2026-07-01..2026-12-14 from production.dwh.fact_booking_v2 (status_id 1,2), production.on_trip.dim_booking_defect and production.dwh.fact_review (status 'active', joined on booking). Bars, in-scope, cancellation policy and T&S rules A/B from production.supply_analytics.sxp_activity_criteria as of 2026-12-15.",
+  "dbr_tag_scope": {
+    "displayed_quality_tags": [
+      "Activity Not As Advertised",
+      "Guide Language Wrong or Low Proficiency",
+      "Supplier Not Responsive",
+      "Unexpected Cancellation",
+      "Unclear Meeting Point Location",
+      "Extra Charge",
+      "Attraction Closed",
+      "Activity Oversubscribed",
+      "Unsuitable For Disabled Customers"
+    ],
+    "counted_not_displayed": "Non-force-majeure supplier cancellation (dim_booking_defect.has_supplier_cancellation; no FM flag available in this table)"
+  },
+  "note": "Point-in-time snapshot; criteria recompute on a rolling window.",
+  "summary": {
+    "activities": 10,
+    "has_badge": 0,
+    "has_badge_min": 0,
+    "activity_ids": [
+      570397,
+      570399,
+      703515,
+      570396,
+      567692,
+      567685,
+      567691,
+      567683,
+      567675,
+      1026025
+    ]
+  },
+  "activities": [
+    {
+      "tour_id": 570397,
+      "activity_title": "Dubai: Atlantis Aquaventure World Waterpark Day Pass",
+      "supplier_id": 361851,
+      "on_simulator_pages": true,
+      "l0_category": "Ticketed",
+      "l1_category": "Theme Parks & Water Parks",
+      "l2_category": "Amusement Parks & Water Parks",
+      "has_pickup": false,
+      "home_city_id": 173,
+      "home_city": "Dubai",
+      "home_country": "United Arab Emirates",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-14",
+      "total_bookings": 2591,
+      "total_travel_days": 2591,
+      "defect_denominator": 2591,
+      "reviews_in_window": 450,
+      "rating_in_window": 4.511111111111111,
+      "rating_sd": 1.0745532499409534,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 50,
+      "quality_defect_rate": 0.0192975685063682,
+      "pickup_defect_bookings": 1,
+      "pickup_defect_rate": 0.00038595137012736397,
+      "non_fm_cancellations": 1,
+      "non_fm_cxl_rate": 0.00038595137012736397,
+      "non_fm_cancellations_dbr": 1,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 2,
+      "ts_tag_rate": 0.0007719027402547279,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 2.0,
+      "supplier_valid_cases": 2,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0004810004810005,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0004935834155972359,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 2.0,
+      "activity_weighted_case_rate": 0.0007639419404125,
+      "crit_in_scope": false,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": false,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": false,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": false,
+      "meets_ts": false,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 419701328,
+          "travel_date": "2026-07-12",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 416927405,
+          "travel_date": "2026-07-16",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 420964248,
+          "travel_date": "2026-07-17",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 420987541,
+          "travel_date": "2026-07-17",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 422031591,
+          "travel_date": "2026-07-21",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 422031591,
+          "travel_date": "2026-07-21",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 423022513,
+          "travel_date": "2026-07-23",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 423747296,
+          "travel_date": "2026-07-25",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 423749610,
+          "travel_date": "2026-07-25",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 422486312,
+          "travel_date": "2026-07-26",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 424035741,
+          "travel_date": "2026-07-26",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 424102510,
+          "travel_date": "2026-07-26",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 422191788,
+          "travel_date": "2026-07-31",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 422191788,
+          "travel_date": "2026-07-31",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 426129565,
+          "travel_date": "2026-08-02",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 428225722,
+          "travel_date": "2026-08-07",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 428225722,
+          "travel_date": "2026-08-07",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 427198895,
+          "travel_date": "2026-08-09",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 428532810,
+          "travel_date": "2026-08-09",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 428708351,
+          "travel_date": "2026-08-09",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 428875918,
+          "travel_date": "2026-08-09",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 429664452,
+          "travel_date": "2026-08-11",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 430259641,
+          "travel_date": "2026-08-14",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 430259641,
+          "travel_date": "2026-08-14",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 430562881,
+          "travel_date": "2026-08-14",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 430562881,
+          "travel_date": "2026-08-14",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 429365136,
+          "travel_date": "2026-08-15",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 427704449,
+          "travel_date": "2026-08-16",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 427704449,
+          "travel_date": "2026-08-16",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 432155066,
+          "travel_date": "2026-08-19",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 432155066,
+          "travel_date": "2026-08-19",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 432812818,
+          "travel_date": "2026-08-22",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 432815916,
+          "travel_date": "2026-08-22",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 432815916,
+          "travel_date": "2026-08-22",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 432996330,
+          "travel_date": "2026-08-22",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 432715410,
+          "travel_date": "2026-08-23",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 432715410,
+          "travel_date": "2026-08-23",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 433805058,
+          "travel_date": "2026-08-23",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 433834687,
+          "travel_date": "2026-08-23",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 421863300,
+          "travel_date": "2026-08-28",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 424325793,
+          "travel_date": "2026-08-28",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 435398324,
+          "travel_date": "2026-08-28",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 432334446,
+          "travel_date": "2026-08-29",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 424589716,
+          "travel_date": "2026-08-30",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 424589716,
+          "travel_date": "2026-08-30",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 424589716,
+          "travel_date": "2026-08-30",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 436589116,
+          "travel_date": "2026-09-01",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 436589116,
+          "travel_date": "2026-09-01",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 436589116,
+          "travel_date": "2026-09-01",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 437185999,
+          "travel_date": "2026-09-03",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 441151707,
+          "travel_date": "2026-09-17",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 443463562,
+          "travel_date": "2026-09-26",
+          "defect_tag": "Activity Oversubscribed",
+          "defect_category": "Too Many People",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 444446301,
+          "travel_date": "2026-09-30",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 446671551,
+          "travel_date": "2026-10-09",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 449324125,
+          "travel_date": "2026-10-20",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 450834316,
+          "travel_date": "2026-10-26",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 452687319,
+          "travel_date": "2026-11-05",
+          "defect_tag": "Activity Oversubscribed",
+          "defect_category": "Too Many People",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 452687319,
+          "travel_date": "2026-11-05",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 452687319,
+          "travel_date": "2026-11-05",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 453641531,
+          "travel_date": "2026-11-09",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 455165272,
+          "travel_date": "2026-11-16",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 456454720,
+          "travel_date": "2026-11-23",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 456510957,
+          "travel_date": "2026-11-23",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 457664904,
+          "travel_date": "2026-11-29",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.00038595137012736397,
+        "pickup_defect_bookings": 1,
+        "applicable_records": [
+          {
+            "booking_id": 429474645,
+            "travel_date": "2026-08-15",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [
+        "Aggressive Abusive Behaviour",
+        "Discriminating Behavior",
+        "Scam Fraud"
+      ],
+      "quality_breakdown": {
+        "Activity Not As Advertised": 21,
+        "Attraction Closed": 17,
+        "Supplier Not Responsive": 10,
+        "Extra Charge": 7,
+        "Unexpected Cancellation": 4,
+        "Activity Oversubscribed": 2,
+        "Unclear Meeting Point Location": 1
+      },
+      "pickup_breakdown": {
+        "Unclear Pickup Information": 1
+      },
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 50,
+        "tagged_quality_bookings": 49,
+        "of_which_supplier_cancellations_counted_not_displayed": 1,
+        "pickup_defect_bookings": 1
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-14",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-14 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 453641531,
+          "travel_date": "2026-11-09",
+          "review_date": "2026-11-13",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Attraction Closed"
+          ],
+          "comment": "Slides, slides and more slides. On daybof our visit \"Leap of Faith\" was closed that was the only down side of an excellent day. Food seems a little expensive but only order 1 portion as it will easily feed 2 the portions are that big. Food is fresh tasty and good."
+        },
+        {
+          "booking_id": 449324125,
+          "travel_date": "2026-10-20",
+          "review_date": "2026-10-20",
+          "rating": 1,
+          "language": "fr",
+          "tags": [
+            "Attraction Closed"
+          ],
+          "comment": "On ne nous a pas averti que l’espace enfant était fermé donc à part les bouées rien. Nous n’avons trouvé aucun transat pour nous asseoir. Donc mauvaise journée"
+        },
+        {
+          "booking_id": 436589116,
+          "travel_date": "2026-09-01",
+          "review_date": "2026-09-01",
+          "rating": 2,
+          "language": "pl",
+          "tags": [
+            "Activity Not As Advertised",
+            "Attraction Closed",
+            "Extra Charge",
+            "Food or Drinks Low Quality or Not As Advertised"
+          ],
+          "comment": "w ogóle się nie podobało od samego początku problem z zakupem biletu dla mojego dziecka który Pan uważał za osobę dorosła przy kasie pokazuje id ze ma 6 lat a go to nie interesuje, wiec kupiłem biket przez aplikację opisane było ze atrakcje dla dzieci sa otwarte splash specjalne przyjechałem ze względu na to po dotarciu okazało sie ze strefa dla dzieci zamknięta to jakis żart, zapłaciłem za bilety 1200AED po przejściu za bramki okazuje sie ze 85AED trzeba dodatkowo zapłacić za szafki, gdzie w innych parkach sa za darmo ,ceny jedzenia i picia też tak wywalone w kosmos ze odechciało sie tam byc po dwóch godzinach, polecam zakup butów do wody w sklepie day on day za 20AED na miejscu znajomi płacili juz 100 za skarpetki ktore malo pomagały, najważniejsza atrakcja okazało sie rzeka w kamizelkach spędziłem najwięcej czasu"
+        },
+        {
+          "booking_id": 432815916,
+          "travel_date": "2026-08-22",
+          "review_date": "2026-08-30",
+          "rating": 1,
+          "language": "fr",
+          "tags": [
+            "Activity Not As Advertised",
+            "Attraction Closed",
+            "Unexpected Change to Activity"
+          ],
+          "comment": "la moitié des attractions étaient fermés à 18h!!!! Donc on a profité de 16h à 18h. puis à 18h impossible de faire la majorité des attractions. C'est vraiment honteux !!!"
+        },
+        {
+          "booking_id": 432996330,
+          "travel_date": "2026-08-22",
+          "review_date": "2026-08-30",
+          "rating": 1,
+          "language": "fr",
+          "tags": [
+            "Attraction Closed"
+          ],
+          "comment": "La majorité des attractions étaient fermés à 18. On avait des billets de 16h à 20h Donc 2 heures de fermeture sur 4 pour la plupart des attractions !!! Honte à vous"
+        },
+        {
+          "booking_id": 424325793,
+          "travel_date": "2026-08-28",
+          "review_date": "2026-08-29",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Attraction Closed",
+            "Lower Price Destination"
+          ],
+          "comment": "Half the areas were closed and could not access"
+        },
+        {
+          "booking_id": 421863300,
+          "travel_date": "2026-08-28",
+          "review_date": "2026-08-28",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Extra Charge",
+            "Refund not received",
+            "Voucher Not Accepted"
+          ],
+          "comment": "Tickets wouldn’t work and had to purchase full price tickets for only 4 hours."
+        },
+        {
+          "booking_id": 432715410,
+          "travel_date": "2026-08-23",
+          "review_date": "2026-08-24",
+          "rating": 3,
+          "language": "de",
+          "tags": [
+            "Activity Not As Advertised",
+            "Duration Not As Advertised",
+            "Extra Charge",
+            "Food or Drinks Low Quality or Not As Advertised",
+            "Lower Price Destination"
+          ],
+          "comment": "An sich war es schon sehr gut direkt beim Eingang hieß es aber das man dann nochmal 60 aed zahlen muss für ein spint dann waren die Wartezeiten extrem lange. Wir haben von 16:00 Uhr bis 20:00 Uhr gebucht gehabt und um 18:30 Uhr 18:00 Uhr hat schon die Hälfte von den Rutschen zugemacht und man konnte nicht mehr alles somit erleben und weil die Wartezeit pro Rutsche irgendwie 1 Stunde dauert was 45 Minuten für jede Rutsche konnten wir nur drei rutschen beziehungsweise vier rutschen, rutschen und deswegen macht es irgendwie nicht so viel Sinn des Ticket und das hätte man auch ruhig reinschreiben können und diese kühlen Arm schon waren auf jeden Fall nicht kühl ist es war eigentlich Geldverschwendung"
+        },
+        {
+          "booking_id": 432812818,
+          "travel_date": "2026-08-22",
+          "review_date": "2026-08-23",
+          "rating": 3,
+          "language": "fr",
+          "tags": [
+            "Activity Not As Advertised",
+            "Lower Price Destination"
+          ],
+          "comment": "Nous avions pris le pass week end / 16h-20h Malheureusement et ce n était pas mentionné il faut savoir qu’à partir de 18h 1/3 du parc est fermé (zone 3 + plage ) d’où notre déception"
+        },
+        {
+          "booking_id": 432155066,
+          "travel_date": "2026-08-19",
+          "review_date": "2026-08-19",
+          "rating": 2,
+          "language": "de",
+          "tags": [
+            "Activity Not As Advertised",
+            "Attraction Closed"
+          ],
+          "comment": "Nirgendwo steht, dass der halbe Park geschlossen ist und umgebaut wird !!! Aber man bezahlt den vollen Preis….."
+        },
+        {
+          "booking_id": 427704449,
+          "travel_date": "2026-08-16",
+          "review_date": "2026-08-17",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Attraction Closed",
+            "Lower Price Destination"
+          ],
+          "comment": "Loads of children’s slides closed for maintenance"
+        },
+        {
+          "booking_id": 429365136,
+          "travel_date": "2026-08-15",
+          "review_date": "2026-08-15",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "It would have been helpful to state that the slides in the furthest away part of the park would be closed at 6pm. We could have started at that end and made our way back to the front had we have known. Missed out on quite a few slides as a result and there were also several slides that weren’t open at all. Slightly disappointing experience."
+        },
+        {
+          "booking_id": 428708351,
+          "travel_date": "2026-08-09",
+          "review_date": "2026-08-10",
+          "rating": 1,
+          "language": "de",
+          "tags": [
+            "Attraction Closed",
+            "Duration Not As Advertised"
+          ],
+          "comment": "der Preis für 4 Stunden war nicht gerechtfertigt. sehr lange Wartezeiten, einge Sachen waren geschlossen und ab 6 Uhr auch die meisten rutschen. wir konnten genau 3 Mal rutschen in dieser Zeit."
+        },
+        {
+          "booking_id": 428225722,
+          "travel_date": "2026-08-07",
+          "review_date": "2026-08-08",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Extra Charge"
+          ],
+          "comment": "Awful misleading tickets In the details it says activity start at 10 AM, but when I arrived the Waterpark said this ticket starts at 4 PM and I had to pay extra money to get in"
+        },
+        {
+          "booking_id": 422191788,
+          "travel_date": "2026-07-31",
+          "review_date": "2026-08-01",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "No Ticket Needed"
+          ],
+          "comment": "The waterpark is amazing. One of the best I have seen. Reason for 1 star is the Day Pass you buy with this company is a scam. Hidden away on the small print is a condition that you can only get in the waterpark after 4pm despite it being advertised as a 'Day Pass' not evening. I contacted the e-chat support and had a message conversation with a lady who agreed it was misleading, wouldn't update access and only suggested that I pay on the door prices at the venue £320 🫪. I was offered a partial refund. Misleading information on the app continues to catch a few more people out. Other people in the Q had the same issues."
+        },
+        {
+          "booking_id": 424102510,
+          "travel_date": "2026-07-26",
+          "review_date": "2026-07-27",
+          "rating": 3,
+          "language": "de",
+          "tags": [
+            "Attraction Closed"
+          ],
+          "comment": "Wir waren im Juli da. Ein Tower war zu, sodass man nur einen Teil erleben konnte. Es war ziemlich voll,sodass man bei vielen Attraktionen einfach sehr lange anstehen musste. Sicherheit war sehr gut. Mitarbeiter alle super lieb und hilfsbereit. Essen sehr teuer. Wasser kostenfrei verfügbar."
+        },
+        {
+          "booking_id": 419701328,
+          "travel_date": "2026-07-12",
+          "review_date": "2026-07-14",
+          "rating": 5,
+          "language": "de",
+          "tags": [
+            "Attraction Closed"
+          ],
+          "comment": "Der Park ist wirklich super eindrucksvoll! Knapp sieben Stunden waren wir da und ich weiß nicht, ob wir wirklich alles gesehen haben. Leider war ein Teil gesperrt und es kam auch vereinzelt zu ‚technischen Ausfällen‘. Aber dennoch: absolut empfehlenswert 👍🏽"
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
+      "cancellations": [
+        {
+          "travel_date": "2026-10-23",
+          "participants": 2,
+          "cancelled_on": "2026-10-13"
+        }
+      ],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+    },
+    {
+      "tour_id": 570399,
+      "activity_title": "Dubai: Atlantis Aquaventure Day Pass & Lost World Aquarium",
+      "supplier_id": 361851,
+      "on_simulator_pages": false,
+      "l0_category": "Ticketed",
+      "l1_category": "Theme Parks & Water Parks",
+      "l2_category": "Amusement Parks & Water Parks",
+      "has_pickup": false,
+      "home_city_id": 173,
+      "home_city": "Dubai",
+      "home_country": "United Arab Emirates",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-14",
+      "total_bookings": 612,
+      "total_travel_days": 612,
+      "defect_denominator": 612,
+      "reviews_in_window": 126,
+      "rating_in_window": 4.682539682539683,
+      "rating_sd": 0.8546418538854148,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 8,
+      "quality_defect_rate": 0.013071895424836602,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 2.0,
+      "supplier_valid_cases": 2,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0004810004810005,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0004935834155972359,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": false,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 430472792,
+          "travel_date": "2026-08-23",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 430472792,
+          "travel_date": "2026-08-23",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 430472792,
+          "travel_date": "2026-08-23",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 434656144,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 438988474,
+          "travel_date": "2026-09-13",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 439555207,
+          "travel_date": "2026-09-13",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 443520843,
+          "travel_date": "2026-09-27",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 443857920,
+          "travel_date": "2026-10-09",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 444671065,
+          "travel_date": "2026-10-23",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 457980307,
+          "travel_date": "2026-12-01",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Attraction Closed": 4,
+        "Extra Charge": 2,
+        "Activity Not As Advertised": 2,
+        "Unexpected Cancellation": 1
+      },
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 8,
+        "tagged_quality_bookings": 8,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-14",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-14 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 444671065,
+          "travel_date": "2026-10-23",
+          "review_date": "2026-10-31",
+          "rating": 4,
+          "language": "en",
+          "tags": [
+            "Extra Charge"
+          ],
+          "comment": "The Atlantis water park was very good the aquarium was also brilliant, little one had a fab time lots to do. Only thing was we got told there most likely won’t be any sunbeds available and best to hire them at an extra cost and also hire out towels and lockers separately, which cost a lot more than what we paid on our food. When we got in there was plenty of sun-beds available really we didn’t need to pay the extras!!! Disappointed with this."
+        },
+        {
+          "booking_id": 443857920,
+          "travel_date": "2026-10-09",
+          "review_date": "2026-10-13",
+          "rating": 5,
+          "language": "de",
+          "tags": [
+            "Attraction Closed"
+          ],
+          "comment": "War super und hat viel Spaß gemacht!"
+        },
+        {
+          "booking_id": 434656144,
+          "travel_date": "2026-09-07",
+          "review_date": "2026-09-08",
+          "rating": 5,
+          "language": "de",
+          "tags": [
+            "Extra Charge"
+          ],
+          "comment": "Ein toller Freizeitpark. Wir hatten 7 h Rutschenspass auf hohem Niveau. Ein kleiner Beigeschmack war, dass wir für eine Familienschließfach über 20€ zusätzlich zahlen mussten. Das ist schon Abzocke. Aber dennoch, der Park ist Mega"
+        },
+        {
+          "booking_id": 430472792,
+          "travel_date": "2026-08-23",
+          "review_date": "2026-08-23",
+          "rating": 1,
+          "language": "fr",
+          "tags": [
+            "Activity Not As Advertised",
+            "Attraction Closed",
+            "Duration Not As Advertised"
+          ],
+          "comment": "Je trouve que cela ne vaut pas la peine certaines attractions fermées d’autres ne fonctionnaient pendant plus de 30 minutes sans compter la queue depuis 20 minutes . C’est très chere pour ce qui propose l’aquarium ne vaut pas la peine en 5 min on fait le tour rien d’exceptionnel . On part beaucoup de temps inutilement. . Décevant"
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+    },
+    {
+      "tour_id": 703515,
+      "activity_title": "Dubai: Aquaventure World AquaXpress Fast-Pass Only",
+      "supplier_id": 361851,
+      "on_simulator_pages": false,
+      "l0_category": "Ticketed",
+      "l1_category": "Theme Parks & Water Parks",
+      "l2_category": "Amusement Parks & Water Parks",
+      "has_pickup": false,
+      "home_city_id": 173,
+      "home_city": "Dubai",
+      "home_country": "United Arab Emirates",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-14",
+      "total_bookings": 346,
+      "total_travel_days": 346,
+      "defect_denominator": 346,
+      "reviews_in_window": 31,
+      "rating_in_window": 4.354838709677419,
+      "rating_sd": 1.3795745019576187,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 2,
+      "quality_defect_rate": 0.005780346820809248,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 2.0,
+      "supplier_valid_cases": 2,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0004810004810005,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0004935834155972359,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": false,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 436397541,
+          "travel_date": "2026-09-01",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 442264054,
+          "travel_date": "2026-09-21",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Activity Not As Advertised": 1,
+        "Unexpected Cancellation": 1
+      },
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 2,
+        "tagged_quality_bookings": 2,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-14",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-14 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 436397541,
+          "travel_date": "2026-09-01",
+          "review_date": "2026-09-01",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "No Ticket Needed"
+          ],
+          "comment": "Doesn’t come included with ticket and won’t refund"
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+    },
+    {
+      "tour_id": 570396,
+      "activity_title": "Dubai: Lost World Aquarium Day Pass",
+      "supplier_id": 361851,
+      "on_simulator_pages": false,
+      "l0_category": "Ticketed",
+      "l1_category": "Entrance Tickets",
+      "l2_category": "Zoos & Aquariums",
+      "has_pickup": false,
+      "home_city_id": 173,
+      "home_city": "Dubai",
+      "home_country": "United Arab Emirates",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-14",
+      "total_bookings": 226,
+      "total_travel_days": 226,
+      "defect_denominator": 226,
+      "reviews_in_window": 60,
+      "rating_in_window": 4.233333333333333,
+      "rating_sd": 1.2263583498553297,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 8,
+      "quality_defect_rate": 0.035398230088495575,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 2.0,
+      "supplier_valid_cases": 2,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0004810004810005,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0004935834155972359,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": false,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": false,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": false,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 419188471,
+          "travel_date": "2026-07-10",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 427918528,
+          "travel_date": "2026-08-07",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 432885555,
+          "travel_date": "2026-08-22",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 435558155,
+          "travel_date": "2026-08-29",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 438034584,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 440065722,
+          "travel_date": "2026-09-14",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 445134746,
+          "travel_date": "2026-10-02",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 459820540,
+          "travel_date": "2026-12-11",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Attraction Closed": 5,
+        "Activity Not As Advertised": 3
+      },
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 8,
+        "tagged_quality_bookings": 8,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-14",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-14 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 438034584,
+          "travel_date": "2026-09-07",
+          "review_date": "2026-09-07",
+          "rating": 5,
+          "language": "de",
+          "tags": [
+            "Attraction Closed",
+            "Change Pick Up Time"
+          ],
+          "comment": "Wir waren Anfang September hier. Statt 10:00 Uhr, wie bei GYG angegeben, hat es erst 11:00 Uhr aufgemacht. Das Aquarium ist sehr sehenswert & beeindruckend. In ca. 1h ist man etwa durch. Wir hatten Glück, es war nicht viel los. Leicht zu finden. Direkt im ‚Atlantis-The Palm Hotel‘."
+        },
+        {
+          "booking_id": 435558155,
+          "travel_date": "2026-08-29",
+          "review_date": "2026-08-30",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Food or Drinks Low Quality or Not As Advertised"
+          ],
+          "comment": "Only got 20 percent of what was promised to me! I am really disappointed btw!"
+        },
+        {
+          "booking_id": 432885555,
+          "travel_date": "2026-08-22",
+          "review_date": "2026-08-26",
+          "rating": 1,
+          "language": "de",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "Es war schön aber... die Hauptattraktion (ein Riesen Aquarium) war ein paar Meter am Eingang vorbei kostenfrei zu besichtigen. Leider deswegen überteuert."
+        },
+        {
+          "booking_id": 419188471,
+          "travel_date": "2026-07-10",
+          "review_date": "2026-07-12",
+          "rating": 3,
+          "language": "fr",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "Trop cher pour la prestation Pas de spectacle Pas de soigneur Visite très rapide A ajouter prix du trident Boutique extrêmement chère"
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+    },
+    {
+      "tour_id": 567692,
+      "activity_title": "Aquaventure World: Dolphin Encounter + Waterpark Day Pass",
+      "supplier_id": 361851,
+      "on_simulator_pages": false,
+      "l0_category": "Ticketed",
+      "l1_category": "Entrance Tickets",
+      "l2_category": "Zoos & Aquariums",
+      "has_pickup": false,
+      "home_city_id": 173,
+      "home_city": "Dubai",
+      "home_country": "United Arab Emirates",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-14",
+      "total_bookings": 127,
+      "total_travel_days": 127,
+      "defect_denominator": 127,
+      "reviews_in_window": 35,
+      "rating_in_window": 4.628571428571429,
+      "rating_sd": 0.9102589898327997,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 1,
+      "quality_defect_rate": 0.007874015748031496,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 2.0,
+      "supplier_valid_cases": 2,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0004810004810005,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0004935834155972359,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": false,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 435255345,
+          "travel_date": "2026-08-30",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Activity Not As Advertised": 1
+      },
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 1,
+        "tagged_quality_bookings": 1,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-14",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-14 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 435255345,
+          "travel_date": "2026-08-30",
+          "review_date": "2026-08-30",
+          "rating": 2,
+          "language": "fr",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "Je suis désolé mais payé 200 € pour toucher 2 3 fois le dauphin, c’est du vol"
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+    },
+    {
+      "tour_id": 567685,
+      "activity_title": "Dubai: Aquaventure World Dolphin Swim + Waterpark Day Pass",
+      "supplier_id": 361851,
+      "on_simulator_pages": false,
+      "l0_category": "Ticketed",
+      "l1_category": "Entrance Tickets",
+      "l2_category": "Zoos & Aquariums",
+      "has_pickup": false,
+      "home_city_id": 173,
+      "home_city": "Dubai",
+      "home_country": "United Arab Emirates",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-14",
+      "total_bookings": 86,
+      "total_travel_days": 86,
+      "defect_denominator": 86,
+      "reviews_in_window": 19,
+      "rating_in_window": 4.526315789473684,
+      "rating_sd": 0.9642741111341261,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 4,
+      "quality_defect_rate": 0.046511627906976744,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 2.0,
+      "supplier_valid_cases": 2,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0004810004810005,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0004935834155972359,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": false,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": false,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": false,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 432760161,
+          "travel_date": "2026-08-20",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 439327146,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 420740908,
+          "travel_date": "2026-09-15",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 447967437,
+          "travel_date": "2026-10-16",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Activity Not As Advertised": 1,
+        "Unsuitable For Disabled Customers": 1,
+        "Unclear Meeting Point Location": 1,
+        "Supplier Not Responsive": 1
+      },
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 4,
+        "tagged_quality_bookings": 4,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-14",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-14 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 432760161,
+          "travel_date": "2026-08-20",
+          "review_date": "2026-08-21",
+          "rating": 2,
+          "language": "fr",
+          "tags": [
+            "Activity Not As Advertised",
+            "Duration Not As Advertised",
+            "Food or Drinks Low Quality or Not As Advertised"
+          ],
+          "comment": "Très déçu de cette rencontre avec les dauphins. Le Pass nous dit 1h30 avec les dauphins mais en réalité c'est 30 minutes avec eux. Sur les 1h restante il y a 30 minutes qui comprend l habillage et une vidéo. Les 30 autres minutes sont une arnaque car elles n existent pas. L'activité était de 11h45 a 13h15 : on est tous sortis a 12h45 !!!! Les dauphins semblent heureux devant nous mais quand on les voit via la file d'attente en haut des toboggans du parc aquatique on les voit essayer de passer par dessus les murets pour rejoindre la mer ou tourner en rond comme des prisonniers. J'ai réalisé mon souhait de voir et toucher un dauphin mais plus jamais dans ces conditions pour ne pas contribuer a ce système."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+    },
+    {
+      "tour_id": 567691,
+      "activity_title": "Lost World Aquarium: Diving Experiences",
+      "supplier_id": 361851,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Adventure Tours",
+      "l2_category": "Water Sports & Activities",
+      "has_pickup": false,
+      "home_city_id": 173,
+      "home_city": "Dubai",
+      "home_country": "United Arab Emirates",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-14",
+      "total_bookings": 27,
+      "total_travel_days": 27,
+      "defect_denominator": 27,
+      "reviews_in_window": 3,
+      "rating_in_window": 5.0,
+      "rating_sd": 0.0,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 1,
+      "quality_defect_rate": 0.037037037037037035,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 2.0,
+      "supplier_valid_cases": 2,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0004810004810005,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0004935834155972359,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": false,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": false,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 439693313,
+          "travel_date": "2026-10-22",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Supplier Not Responsive": 1
+      },
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 1,
+        "tagged_quality_bookings": 1,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-14",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-14 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+    },
+    {
+      "tour_id": 567683,
+      "activity_title": "Dubai: Lost World Aquarium Ultimate Snorkel Experience",
+      "supplier_id": 361851,
+      "on_simulator_pages": false,
+      "l0_category": "Ticketed",
+      "l1_category": "Entrance Tickets",
+      "l2_category": "Zoos & Aquariums",
+      "has_pickup": false,
+      "home_city_id": 173,
+      "home_city": "Dubai",
+      "home_country": "United Arab Emirates",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-14",
+      "total_bookings": 26,
+      "total_travel_days": 26,
+      "defect_denominator": 26,
+      "reviews_in_window": 3,
+      "rating_in_window": 4.333333333333333,
+      "rating_sd": 1.1547005383792517,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 0,
+      "quality_defect_rate": 0.0,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 2.0,
+      "supplier_valid_cases": 2,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0004810004810005,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0004935834155972359,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": false,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {},
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 0,
+        "tagged_quality_bookings": 0,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-14",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-14 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+    },
+    {
+      "tour_id": 567675,
+      "activity_title": "Dubai: Aquaventure World Waterpark Day Pass & Dolphin Kayak",
+      "supplier_id": 361851,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Adventure Tours",
+      "l2_category": "Water Sports & Activities",
+      "has_pickup": false,
+      "home_city_id": 173,
+      "home_city": "Dubai",
+      "home_country": "United Arab Emirates",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-14",
+      "total_bookings": 9,
+      "total_travel_days": 9,
+      "defect_denominator": 9,
+      "reviews_in_window": 4,
+      "rating_in_window": 4.0,
+      "rating_sd": 2.0,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 0,
+      "quality_defect_rate": 0.0,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 2.0,
+      "supplier_valid_cases": 2,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0004810004810005,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0004935834155972359,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {},
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 0,
+        "tagged_quality_bookings": 0,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-14",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-14 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+    },
+    {
+      "tour_id": 1026025,
+      "activity_title": "Dubai: Atlantis Aquaventure After Dark Ticket",
+      "supplier_id": 361851,
+      "on_simulator_pages": false,
+      "l0_category": "Ticketed",
+      "l1_category": "Theme Parks & Water Parks",
+      "l2_category": "Amusement Parks & Water Parks",
+      "has_pickup": false,
+      "home_city_id": 173,
+      "home_city": "Dubai",
+      "home_country": "United Arab Emirates",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-14",
+      "total_bookings": 2,
+      "total_travel_days": 2,
+      "defect_denominator": 2,
+      "reviews_in_window": 0,
+      "rating_in_window": null,
+      "rating_sd": null,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 1,
+      "quality_defect_rate": 0.5,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 1,
+      "non_fm_cxl_rate": 0.5,
+      "non_fm_cancellations_dbr": 1,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 2.0,
+      "supplier_valid_cases": 2,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0004810004810005,
+      "supplier_ts_tag_bookings": 2,
+      "supplier_ts_tag_rate": 0.0004935834155972359,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0.0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": false,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": false,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": false,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {},
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 1,
+        "tagged_quality_bookings": 0,
+        "of_which_supplier_cancellations_counted_not_displayed": 1,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-14",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-14 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
+      "cancellations": [
+        {
+          "travel_date": "2026-10-16",
+          "participants": 2,
+          "cancelled_on": "2026-10-13"
+        }
+      ],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+    }
+  ],
+  "period": {
+    "start": "2026-07-01",
+    "end": "2026-12-14",
+    "rule": "July 1 to the latest data date, never more than the award period"
+  }
+}
