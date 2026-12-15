@@ -453,9 +453,10 @@ export const DisruptionList = {
   // Single-open, not `multiple`: opening one closes the rest (Melanie,
   // 2026-11-20). A tag card carries what you can do about it, so several open
   // at once is several competing instructions and a lot of scrolling past
-  // them. The first opens by default so the list never reads as inert.
+  // them. All start closed (Melanie, 2026-12-15) — "See details" shows the
+  // list, the supplier picks which card to open.
   // `reviewsFor` is the entry whose related reviews the dialog shows.
-  data: () => ({ open: "0", reviewsFor: null, vote: {} }),
+  data: () => ({ open: null, reviewsFor: null, vote: {} }),
   methods: {
     // Thumbs on a review: click again to clear. Local only.
     setVote(r, v) { this.vote = { ...this.vote, [r.booking_id]: this.vote[r.booking_id] === v ? null : v }; },
