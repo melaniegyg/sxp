@@ -41,6 +41,14 @@
       "supplierName": "Atlantis The Palm",
       "activities": 10,
       "badges": 0
+    },
+    {
+      "id": "cosmic",
+      "file": "supplier-313326-cosmic-attraction-tickets.json",
+      "supplierId": 313326,
+      "supplierName": "Cosmic Attraction Tickets",
+      "activities": 55,
+      "badges": 1
     }
   ]
 }

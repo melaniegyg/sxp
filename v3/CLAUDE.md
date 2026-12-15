@@ -167,6 +167,13 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   the Dubai Opera walking tour (458481) has 2 reviews and also fails the
   24-hour cancellation policy, so it shows "Review count not met". Built
   with the same method, cancellations included.
+- **Cosmic Attraction Tickets, Guided Tours & Experiences (313326)**,
+  `#cosmic`, added 15 Dec 2026, period **Jul 1 – Dec 14**: 55 activities,
+  mostly Istanbul tickets plus Lisbon, Paris, Stockholm and Budapest. 21 in
+  scope, 6 clear the review gate, 1 earns the badge (Stockholm Royal Palace
+  Guided Tour, 1351865). The biggest fixture by far (~790 KB); several
+  activities fail rule C (activity-level T&S tag rate) and Belem Tower
+  (1375011) fails the cancellation policy.
 - **Atlantis The Palm (361851)**, `#atlantis`, added 15 Dec 2026, period
   **Jul 1 – Dec 14**: 10 Dubai activities, only 2 in scope (Lost World
   Aquarium diving; Waterpark Day Pass & Dolphin Kayak), both "Review count
