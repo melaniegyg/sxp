@@ -181,12 +181,12 @@
       "row.rating.reason": "its rating",
       "row.complaints.label": "Complaints",
       "row.complaints.desc":
-        "The percentage of bookings with at least one general complaint flagged in a review or customer care contact must be {bar} or lower",
+        "The percentage of bookings with at least one general complaint flagged in a review or customer care contact",
       "row.complaints.reason": "complaints",
       "row.complaints.top": "Top complaints for this activity",
       "row.pickup.label": "Pickup issues",
       "row.pickup.desc":
-        "Bookings with at least one pickup issue flagged in a review or customer contact must be {bar} or lower",
+        "Bookings with at least one pickup issue flagged in a review or customer contact",
       "row.pickup.reason": "pickup issues",
       "row.pickup.top": "Top pickup issues for this activity",
       // Components -- Dec 14, 2827:129658.
@@ -252,6 +252,7 @@
       "banner.fail.headline.review-count": "This activity does not meet the review count to be awarded the badge",
       "banner.fail.headline.operational": "This activity does not meet the operational standards to be awarded the badge",
       "banner.fail.headline.quality": "This activity does not meet the quality standards to be awarded the badge",
+      "banner.fail.headline.ineligible": "This activity does not meet the operational standards to be eligible for the program",
       "banner.fail.body.one":
         "This activity doesn't meet the criteria due to {reasons}. See that section below to find out how to improve.",
       "banner.fail.body.many":
@@ -419,12 +420,12 @@
       "row.rating.reason": "su valoración",
       "row.complaints.label": "Quejas",
       "row.complaints.desc":
-        "El porcentaje de reservas con al menos una queja general registrada en una reseña o en un contacto con atención al cliente debe ser del {bar} o inferior",
+        "El porcentaje de reservas con al menos una queja general registrada en una reseña o en un contacto con atención al cliente",
       "row.complaints.reason": "las quejas",
       "row.complaints.top": "Principales quejas sobre esta actividad",
       "row.pickup.label": "Problemas de recogida",
       "row.pickup.desc":
-        "Las reservas con al menos un problema de recogida registrado en una reseña o en un contacto deben ser del {bar} o menos",
+        "Las reservas con al menos un problema de recogida registrado en una reseña o en un contacto con el cliente",
       "row.pickup.reason": "los problemas de recogida",
       "row.pickup.top": "Principales problemas de recogida en esta actividad",
       "row.min": "{v} mínimo",

@@ -425,6 +425,12 @@ a.p-button:hover { text-decoration: none; }
    differ — so this binds the design's surface and ink rather than taking the
    preset's red text. */
 .sx-banner--critical { background: var(--gyg-surface-critical-weak); }
+/* 2875:155749: Quality standards failing gets its own yellow banner, stacked
+   under the red Operational one with the page's 24px rhythm between them. */
+.sx-banners { display: flex; flex-direction: column; gap: 24px; }
+.sx-banner--warn { background: var(--gyg-surface-warning-weak); }
+.sx-banner--warn .p-message-text,
+.sx-banner--warn .sx-banner__h { color: var(--sx-ink); }
 /* Headline-only (the severe T&S banner, 2848:133914): Body Strong 16/22
    rather than the node's Title 3 — Melanie, 2026-12-15, it read too big. */
 .sx-banner--fail.sx-banner--single .sx-banner__h { font: 700 16px/22px var(--font-family); }

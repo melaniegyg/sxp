@@ -9,6 +9,22 @@
 // and the explanation shown once an answer is picked.
 import { confettiRain } from "./confetti.js";
 
+// Results go to a Google Sheet through an Apps Script web app (Melanie,
+// 2026-12-15; setup in scripts/quiz-results.gs). Paste the deployment's /exec
+// URL here; while it is empty nothing is sent. Anonymous: score and picks only.
+const RESULTS_URL = "https://script.google.com/macros/s/AKfycbzW-zXXoYPE-y_VKugqKu8iTiOhNZbLxnqhswNM-GGfpdAvxKx1Zxoyzfoa3amq0xh5/exec";
+
+function sendResults(payload) {
+  if (!RESULTS_URL) return;
+  // text/plain keeps it a "simple" request (no CORS preflight, which Apps
+  // Script can't answer); no-cors because we never read the reply.
+  fetch(RESULTS_URL, {
+    method: "POST", mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload),
+  }).catch(() => { /* a lost result shouldn't break the quiz */ });
+}
+
 const QUESTIONS = [
   {
     q: "To be awarded the January badge, an activity has to have a minimum of how many reviews?",
@@ -37,7 +53,7 @@ const QUESTIONS = [
 export const QuizDialog = {
   props: { visible: Boolean },
   emits: ["update:visible"],
-  data: () => ({ step: 0, picked: null, score: 0 }),
+  data: () => ({ step: 0, picked: null, score: 0, picks: [] }),
   computed: {
     questions: () => QUESTIONS,
     done() { return this.step >= QUESTIONS.length; },
@@ -50,15 +66,24 @@ export const QuizDialog = {
     visible(v) { if (v) this.reset(); },
   },
   methods: {
-    reset() { this.step = 0; this.picked = null; this.score = 0; },
+    reset() { this.step = 0; this.picked = null; this.score = 0; this.picks = []; },
     pick(i) {
       if (this.answered) return;
       this.picked = i;
+      this.picks.push(i);
       if (i === this.cur.correct) this.score++;
     },
     next() {
       this.step++;
       this.picked = null;
+      if (this.done) {
+        sendResults({
+          score: this.score, total: QUESTIONS.length,
+          answers: QUESTIONS.map((q, n) => ({
+            question: q.q, answer: q.options[this.picks[n]], correct: this.picks[n] === q.correct,
+          })),
+        });
+      }
       if (this.done && this.perfect &&
           !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
         setTimeout(() => confettiRain({ perBurst: 5, duration: 2200 }), 150);

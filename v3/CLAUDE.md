@@ -75,6 +75,15 @@ array at the top of that file. Q1: minimum reviews for the January badge
 contacts" (Melanie, 15 Dec). A perfect score rains leaves. The logo stays a
 plain image on `?supplier` links.
 
+**Results go to a Google Sheet** (Melanie, 15 Dec, anonymous). Reaching the
+results screen POSTs one row — score, and each question's pick and whether it
+was right — to an Apps Script web app; "Try again" sends another. Setup is in
+`../scripts/quiz-results.gs`; the deployment URL goes in `RESULTS_URL` at the
+top of `quiz.js`, and while that is empty nothing is sent. The request is
+`text/plain` + `no-cors` because Apps Script can't answer a CORS preflight,
+so the page never learns whether a row landed. The URL is public in the JS:
+anyone who finds it can add rows.
+
 ## Earned-badge celebration: orange laurel leaves
 
 Melanie, 15 Dec 2026: the confetti on an earned activity (`js/confetti.js`)
@@ -94,13 +103,28 @@ an earned activity's Next month view and never on `?supplier` links. It is
 an internal preview control; clicking it plays even under reduced motion
 (`.sx-celebrate.is-forced`).
 
-## Banners: only where the activity is ineligible
+## Banners: one per failing standard, stacked (2875:155749)
 
-Melanie, 15 Dec 2026: an activity failing only on review count or quality
-standards gets **no banner**; its failing card, sorted to the top, says it.
-Banners remain for the earned state, the supplier exclusion, a severe T&S
-case (2848:133914), the T&S tag rate, and an operational (cancellation
-policy) failure. `failBanner` is null for the dropped cases.
+Melanie, 15 Dec 2026, superseding the same day's "no banner for quality":
+`badge.failBanners` is a list of headline-only banners, one per failing
+standard, red above yellow, 24px apart, no icon and no body.
+
+| Fails | Banner |
+|---|---|
+| Operational, via any T&S rule | red, "…operational standards to be eligible for the program" |
+| Operational, cancellation policy only | red, "…operational standards to be awarded the badge" |
+| Quality (not below the review gate) | yellow, "…quality standards to be awarded the badge" |
+| Review count only | none |
+| Supplier exclusion | red with body (2553:99723), alone |
+
+This retires the dated severe-T&S headline (2848:133914, `banner.tsSevere.*`)
+and the tag-rate banner's body — the until-date is in the T&S row's own
+failure sentence. Those strings are now unused. Headlines stay 16/22 bold
+(Melanie's earlier "too big"), not the node's 20/24. The node's T&S row says
+"confirmed in this period"; the page still says "in the last 6 months",
+Melanie's earlier wording — unresolved. The node also draws the quality
+card's failing icons in amber rather than red (its annotation asks "Too many
+colors?"); not adopted.
 
 ## Activity page components, Dec 14 (2827:129658)
 
@@ -146,6 +170,13 @@ row designs.
 from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
 
 - **Split Local Tours (499177)**, pulled 4 Dec 2026, period Jul 1 – Dec 3.
+- **Split Local (Scenarios)** second scenario, 15 Dec 2026 (Melanie): a
+  fifth activity, the real Plitvice tour (1189628) with **synthetic**
+  numbers — custom 48-hour cancellation policy (fails the 24-hour row) and
+  Complaints at 7 of 340 bookings, 2.06% against the 1% bar. Everything else
+  clears, so it shows the operational banner naming both. Its complaint tags
+  and reviews are copied from Havar (893244) so the panel has content.
+  Marked in its `_note`.
 - **Split Local (Scenarios)**, `#split-ts-severe`, added 14 Dec 2026:
   a scenario, not a third supplier. Four of Split's real activities
   (862564, 893244, 894164, 899804), with **synthetic** numbers on the Game

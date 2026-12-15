@@ -823,30 +823,18 @@ export const BadgeBanner = {
       <p class="sx-earned__h">{{ t('banner.earned.headline', { month: badge.awardMonth }) }}</p>
       <img class="sx-earned__seal" src="assets/img/gold-standard-seal.png" alt="" width="220" height="188">
     </div>
-    <!-- 2519:10642: warning icon beside a Title 3 headline, Body below it.
-         The copy is built in criteria-model.js (badge.failBanner) — the node
-         draws one case, the model generalises it. The award date it used to
-         carry is gone, as in the design. -->
-    <!-- A supplier-level exclusion is red and has no icon (2553:99723);
-         everything else is the amber banner with the warning triangle. -->
-    <Message v-else-if="badge.failBanner && badge.failBanner.critical" severity="error"
-             :closable="false" class="sx-banner sx-banner--fail sx-banner--critical"
-             :class="{ 'sx-banner--single': !badge.failBanner.body }">
-      <p class="sx-banner__h">{{ badge.failBanner.headline }}</p>
-      <p v-if="badge.failBanner.body" class="sx-banner__b">{{ badge.failBanner.body }}</p>
-    </Message>
-    <Message v-else-if="badge.failBanner" severity="warn" :closable="false" class="sx-banner sx-banner--fail">
-      <div class="sx-banner__row">
-        <img src="assets/icons/triangle-exclamation-24.svg" alt="" width="24" height="24">
-        <p class="sx-banner__h">{{ badge.failBanner.headline }}</p>
-      </div>
-      <!-- Only say "keep working on it" where work on THIS activity can change
-           the outcome. A supplier-level Trust & Safety ban cannot — round 1's
-           documented copy bug. No round-2 activity fails T&S, so the second
-           sentence is currently unreachable. -->
-      <p class="sx-banner__b">
-        {{ badge.failBanner.body }}<template v-if="tsExclusion">{{ t('banner.tsExclusion') }}</template>
-      </p>
-    </Message>
+    <!-- 2875:155749 (Melanie, 2026-12-15): one headline-only banner per
+         failing standard, stacked — red for Operational, yellow for Quality.
+         No icon. Copy and order come from criteria-model.js
+         (badge.failBanners). The supplier exclusion is the one with a body. -->
+    <div v-else-if="badge.failBanners.length" class="sx-banners">
+      <Message v-for="(b, i) in badge.failBanners" :key="i"
+               :severity="b.tone === 'critical' ? 'error' : 'warn'" :closable="false"
+               class="sx-banner sx-banner--fail"
+               :class="[b.tone === 'critical' ? 'sx-banner--critical' : 'sx-banner--warn', { 'sx-banner--single': !b.body }]">
+        <p class="sx-banner__h">{{ b.headline }}</p>
+        <p v-if="b.body" class="sx-banner__b">{{ b.body }}</p>
+      </Message>
+    </div>
   `,
 };

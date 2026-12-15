@@ -517,74 +517,33 @@
       ? [...failingFirst.filter((x) => x.id === "operational"), ...failingFirst.filter((x) => x.id !== "operational")]
       : failingFirst).map((sec) => ({ ...sec, bookings }));
 
-    // The failing banner, from 2519:10642: "This activity does not meet the
-    // quality standards to be awarded the badge" / "This activity doesn't
-    // meet the criteria due to complaints. See that section below to find out
-    // how to improve."
+    // Banners, 2875:155749 "Product -- T&S Supplier" (Melanie, 2026-12-15):
+    // headline only, one per failing standard, stacked — red for Operational
+    // standards, yellow for Quality standards. Replaces the single banner that
+    // named the top section and listed reasons in a body; the cards below say
+    // which row failed. Below the review gate the quality line is withheld,
+    // so it adds no yellow banner, and a review-count failure has none
+    // (Melanie, 2026-12-15). The supplier-level exclusion keeps its own red
+    // banner with a body (2553:99723).
     //
-    // The node draws one case — Quality failing on complaints. Generalised:
-    // the headline names the TOPMOST failing section (the one the overview
-    // chip names, and the first card on the page), and the body lists every
-    // failing row's reason across all sections. "that section" becomes
-    // "those sections" when more than one has a real failure. The collapsed
-    // below-the-gate quality line is not a failure of its own and adds no
-    // reason — it is explained by "too few reviews".
-    const failingRows = sections
-      .flatMap((sec) => sec.rows.filter((r) => rowFailed(r) && r.bannerReason).map((r) => ({ sec: sec.id, r })));
-    const reasons = failingRows.map((x) => x.r.bannerReason);
-    const joinList = (xs) =>
-      xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + t("list.and") + xs[xs.length - 1];
-    const failingSectionCount = new Set(failingRows.map((x) => x.sec)).size;
-    const topFailing = sections.find(sectionFailed);
-    // Below the review gate the copy is Melanie's own (2026-11-20) — the
-    // design draws no banner for this state. It replaces the generic
-    // "does not meet the review count…" / "due to too few reviews".
-    // Excluded: 2553:99723. Red, no icon — `critical` rather than `warn`.
-    const failBanner = exclusion
-      ? {
-          critical: true,
-          headline: t("banner.excluded.headline"),
-          body: t("banner.excluded.body"),
-        }
-      // Round 3, 2162:10512: failing the T&S tag rate makes the activity
-      // ineligible outright, so it gets the red banner and its own copy rather
-      // than the amber "see those sections below to find out how to improve",
-      // and it wins over the review gate. Every other failure is still listed
-      // in its own section below.
-      // 2848:133914 "Banner - severe T&S case in this activity" (Melanie,
-      // 2026-12-14): red, headline only, naming the date eligibility
-      // returns — six months after the confirmed case. Wins over the review
-      // gate and every other failure, like the tag-rate banner below.
-      : !a.crit_ts_no_severe_case
-      ? {
-          critical: true,
-          headline: a.ts_excluded_until
-            ? t("banner.tsSevere.headline", { date: fmtLong(a.ts_excluded_until) })
-            : t("banner.tsSevere.headlineNoDate"),
-          body: null,
-        }
-      : tsTagRateOnly(a)
-      ? {
-          critical: true,
-          headline: t("banner.tsTagRate.headline"),
-          body: t("banner.tsTagRate.body"),
-        }
-      // No banner when the activity fails only on review count or quality
-      // standards (Melanie, 2026-12-15): the failing card at the top of the
-      // page says it. Banners stay for the ineligible states above and for
-      // an operational (cancellation policy) failure below.
-      : belowReviewGate || (topFailing && topFailing.id !== "operational")
-      ? null
-      : topFailing
-      ? {
-          // One key per section rather than lower-casing the title, which
-          // does not survive translation.
-          headline: t("banner.fail.headline." + topFailing.id),
-          body: t(failingSectionCount > 1 ? "banner.fail.body.many" : "banner.fail.body.one", {
-            reasons: joinList(reasons),
-          }),
-        }
-      : null;
+    // A Trust and Safety failure makes the activity ineligible for the
+    // program, so its red headline says "eligible for the program"; a
+    // cancellation-policy failure only costs the badge, "awarded the badge".
+    // The severe case's until-date now lives in the T&S row, not the banner.
+    const secFailed = (id) => sections.some((sec) => sec.id === id && sectionFailed(sec));
+    const tsFailed = !(a.crit_ts_no_severe_case && a.crit_ts_case_rate && a.crit_ts_tag_rate);
+    const failBanners = exclusion
+      ? [{ tone: "critical", headline: t("banner.excluded.headline"), body: t("banner.excluded.body") }]
+      : [
+          secFailed("operational") && {
+            tone: "critical",
+            headline: t(tsFailed ? "banner.fail.headline.ineligible" : "banner.fail.headline.operational"),
+          },
+          !belowReviewGate && secFailed("quality") && {
+            tone: "warn",
+            headline: t("banner.fail.headline.quality"),
+          },
+        ].filter(Boolean);
 
     return {
       tourId: a.tour_id,
@@ -600,7 +559,7 @@
         cityStep: a.destination_step,
         awardDate: fmtLong(AWARD_DATE),
         awardMonth: fmtMonth(AWARD_DATE),
-        failBanner,
+        failBanners,
       },
       period: { text: periodText(a), awardRange: awardRange(a), ...periodOf(a) },
       sections,
