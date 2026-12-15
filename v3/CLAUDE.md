@@ -58,6 +58,12 @@ overview:
 - Not built: the node's fourth frame (2818:127148), a "This month" timeline
   still titled "Excellence program".
 
+## Collapsed side menu centres the page
+
+Melanie, 15 Dec 2026: with the side menu collapsed to its 56px rail, the
+1104px content column centres in the space beside it (both pages).
+Expanded, it stays left-aligned beside the menu.
+
 ## Design-team quiz behind the G logo
 
 Melanie, 15 Dec 2026, for presenting to the design team: clicking the G logo
@@ -153,6 +159,14 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   until April 1, 2027" (`banner.tsSevere.*`, any activity failing rule A;
   wins over every other banner bar the supplier exclusion). The T&S row
   reads "…confirmed in the last 6 months" again, per that node.
+- **GetYourGuide Tours & Tickets GmbH (12725)**, `#gyg-dubai`, added
+  15 Dec 2026, period **Jul 1 – Dec 14**: 13 Dubai activities, only 3 in
+  scope — the other 10 are tickets and sit under "Not in the program".
+  Of the three: the Burj Khalifa VIP Experience (215139) earns the badge;
+  the Lake Ride (60095) misses on rating (4.66 against Dubai's 4.7 bar);
+  the Dubai Opera walking tour (458481) has 2 reviews and also fails the
+  24-hour cancellation policy, so it shows "Review count not met". Built
+  with the same method, cancellations included.
 - **GetYourGuide France (1263)**, added 14 Dec 2026 at Melanie's request,
   period **Jul 1 – Dec 13**: 11 Paris activities, 6 earn the badge. Built
   by the same method as Split (below), with one difference: pickup records

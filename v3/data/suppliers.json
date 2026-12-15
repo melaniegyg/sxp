@@ -25,6 +25,14 @@
       "activities": 4,
       "badges": 1,
       "_note": "Synthetic scenario: severe T&S case on 899804."
+    },
+    {
+      "id": "gyg-dubai",
+      "file": "supplier-12725-getyourguide-tours-tickets.json",
+      "supplierId": 12725,
+      "supplierName": "GetYourGuide Tours & Tickets GmbH",
+      "activities": 13,
+      "badges": 1
     }
   ]
 }
