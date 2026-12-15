@@ -985,24 +985,27 @@ a.p-button:hover { text-decoration: none; }
   background: #3e0a00;
   border-radius: 8px;
   padding: 24px;
-  padding-right: 200px;   /* keep the headline clear of the seal */
+  padding-right: 160px;   /* keep the headline clear of the seal */
 }
 /* Medium 500 rather than the node's Bold — white bold on maroon read too
    heavy (Melanie, 2026-12-15). Size stays Title 3, 20/24. */
 .sx-earned__h { font: 500 20px/24px var(--font-family); color: #fff; margin: 0; }
 .sx-earned__seal {
+  /* Smaller and tilted, as in the original design (Melanie, 2026-12-15),
+     and kept inside the banner's right edge so it never clips. */
   position: absolute;
-  right: -63px; top: -92px;
-  width: 219.5px; height: 187.7px;
+  right: 8px; top: -44px;
+  width: 140px; height: 120px;
   object-fit: cover;
+  transform: rotate(-12deg);
   pointer-events: none;
 }
 /* During the celebration the seal stamps in: drops from larger, tilted. */
 .sx-celebrate .sx-earned__seal { animation: sx-seal-stamp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both; }
 @keyframes sx-seal-stamp {
   0% { transform: scale(1.6) rotate(-18deg); opacity: 0; }
-  60% { transform: scale(0.94) rotate(4deg); opacity: 1; }
-  100% { transform: scale(1) rotate(0); opacity: 1; }
+  60% { transform: scale(0.94) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-12deg); opacity: 1; }
 }
 
 /* Status chips never wrap (Melanie, 2026-12-15): "Operational standards not

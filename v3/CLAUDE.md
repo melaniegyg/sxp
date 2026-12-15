@@ -79,8 +79,8 @@ burst. (It was briefly gold foil and sparkles the same day.) The cards' pop glow
 **The earned banner is 2848:133669** ("card-october"): maroon #3e0a00,
 radius 8, padding 24, a white Title 3 headline and no body line, with the
 Gold Standard seal (`assets/img/gold-standard-seal.png`, the node's image
-8829, downscaled to 600px) overlapping its top-right corner at the node's
-offset. In the celebration the seal stamps in. The node's copy still says
+8829, downscaled to 600px) overlapping its top-right corner — 140px wide, tilted −12°, kept inside
+the banner's right edge so it never clips (Melanie, 15 Dec). In the celebration the seal stamps in. The node's copy still says
 "Excellent Experience"; the page says Gold Standard. It still plays once per tab
 per activity (sessionStorage) and never under reduced motion — except via
 the **"✨ Replay celebration"** button, bottom right beside Help, shown on
