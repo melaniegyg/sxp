@@ -184,7 +184,6 @@ export const SupplierSwitcher = {
 export const AppShell = {
   components: { SupplierSwitcher, QuizDialog },
   props: { suppliers: Array, entry: Object, supplierName: String },
-  setup: () => ({ tsState: tsViewState }),
   emits: ["select", "lang"],
   data: () => ({
     // The G logo opens the design-team quiz (js/quiz.js) — never on
@@ -221,10 +220,6 @@ export const AppShell = {
     })(),
   }),
   computed: {
-    tsViews: () => [
-      { label: t("row.ts.view.chart"), value: "chart" },
-      { label: t("row.ts.view.table"), value: "table" },
-    ],
     // The language toggle shows only for suppliers offered Spanish.
     bilingual() { return supportsSpanish(this.entry); },
     langOptions() {
@@ -329,12 +324,6 @@ export const AppShell = {
 
     <QuizDialog v-if="quizEnabled" v-model:visible="quizOpen" />
 
-    <!-- T&S case-rate details, chart or table: a prototype control in the
-         old Help button's spot, shown only when the page has a case chart. -->
-    <div v-if="tsState.rows > 0" class="sx-tsview-float">
-      <SelectButton v-model="tsState.view" :options="tsViews" optionLabel="label" optionValue="value"
-                    :allowEmpty="false" class="sx-months sx-tsview" :aria-label="t('row.ts.view.label')" />
-    </div>
 
   `,
 };
@@ -634,44 +623,21 @@ export const DisruptionList = {
 };
 
 // ---------------------------------------------------------------
-// T&S case-rate details: chart or table (Melanie, 18 Dec 2026)
-// ---------------------------------------------------------------
-// Two options for what "See details" opens on a case-rate failure, switched
-// by a toggle at the top of the details: the Affected bookings chart
-// (2764:107822) or a bookings table (2803:112981). The choice is remembered
-// for the session, so it holds across tours. The table's Booking reference
-// column shows invented references (fakeRef in criteria-model.js): the
-// fixtures are public, so real ones stay out.
-const TS_VIEW_KEY = "sxp-ts-view";
-function tsViewInitial() {
-  try { return sessionStorage.getItem(TS_VIEW_KEY) === "table" ? "table" : "chart"; } catch (e) { return "chart"; }
-}
-// One shared choice, set from a floating control bottom-right where the Help
-// button used to be (Melanie, 18 Dec 2026) — not inside the details. `rows`
-// counts mounted rows that have a case chart, so the control shows only on
-// pages that have one.
-const tsViewState = window.Vue.reactive({ view: tsViewInitial(), rows: 0 });
-window.Vue.watch(() => tsViewState.view, (v) => { try { sessionStorage.setItem(TS_VIEW_KEY, v); } catch (e) {} });
-
-// ---------------------------------------------------------------
 // One criterion row
 // ---------------------------------------------------------------
 export const CriterionRow = {
-  components: { StatusIcon, DisruptionList, BookingChart },
+  components: { StatusIcon, DisruptionList },
   props: { row: Object, catalogue: Object },
   data: () => ({ showDetails: false }),
-  mounted() { if (this.row.caseChart) tsViewState.rows++; },
-  unmounted() { if (this.row.caseChart) tsViewState.rows--; },
   computed: {
-    tsView: () => tsViewState.view,
     failing() { return this.row.status === "not-met"; },
     // What "See details" opens: the complaint breakdown, or (cancellation
     // rate, 2827:129852) the cancelled bookings.
     cancellations() { return this.row.cancellations || []; },
-    // T&S case rate (2764:107822): Affected bookings by month. Only on a
+    // T&S case rate (3060:112311): the cases behind the rate. Only on a
     // failing row — a passing T&S row has no tile and no toggle.
-    caseChart() { return this.failing && this.row.caseChart ? this.row.caseChart : null; },
-    hasDetails() { return this.tags.length > 0 || this.cancellations.length > 0 || !!this.caseChart; },
+    tsCases() { return this.failing && this.row.tsCases ? this.row.tsCases : []; },
+    hasDetails() { return this.tags.length > 0 || this.cancellations.length > 0 || this.tsCases.length > 0; },
     // The failing variant REPLACES the description rather than appending to it
     // — the cancellation row's fail copy tells you what to do instead of
     // restating the rule.
@@ -749,16 +715,13 @@ export const CriterionRow = {
           <DisruptionList v-if="showDetails && tags.length"
                           :title="row.disruptionsTitle || t('row.complaints.top')"
                           :items="tags" :catalogue="catalogue" />
-          <template v-if="showDetails && caseChart">
-            <BookingChart v-if="tsView === 'chart'" class="sx-bc--ts"
-                          :months="caseChart.months" :total="caseChart.total" />
-            <div v-else class="sx-cxl sx-tstable">
-              <DataTable :value="caseChart.bookings" class="sx-cxl__table">
-                <Column field="travel" :header="t('row.cxl.date')" />
-                <Column field="ref" :header="t('row.ts.ref')" />
-              </DataTable>
-            </div>
-          </template>
+          <!-- 3060:112311: Case number, Activity date. -->
+          <div v-if="showDetails && tsCases.length" class="sx-cxl sx-tstable">
+            <DataTable :value="tsCases" class="sx-cxl__table">
+              <Column field="caseNumber" :header="t('row.ts.case')" />
+              <Column field="travel" :header="t('row.cxl.date')" />
+            </DataTable>
+          </div>
           <!-- 2827:129852: "Cancelled bookings". The node's Booking
                reference column is left out — the fixtures are public. -->
           <div v-if="showDetails && cancellations.length" class="sx-cxl">

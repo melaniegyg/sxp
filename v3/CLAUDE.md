@@ -249,48 +249,15 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   Aug/Sep/Oct) and is the page that shows the mock; **Niagara Falls now
   passes B** (its Jun 29 valid case drops out, 1.0 weighted) and fails on
   rule C alone. The T&S row then gets the metric tile (rate vs "0.03%
-  maximum") and "See details" opens Affected bookings by travel month,
-  reusing `BookingChart`. Only fixtures with a `ts_case_rate` block get it;
+  maximum") and "See details" opens the case table (below). Only fixtures with a `ts_case_rate` block get it;
   when B and C both fail, B's drawn state wins.
 
-  **Chart / Table toggle** (Melanie, 18 Dec 2026): a SelectButton floating
-  bottom-right, where the Help button used to be (Help is removed), switches
-  those details to option B, 2803:112981 — a table of the
-  affected bookings (Activity date, Booking reference). The choice is kept
-  in `sessionStorage` (`sxp-ts-view`), and the control shows only on pages
-  with a case chart (`tsViewState.rows` in `components.js`). The fixture holds travel dates only
-  (`ts_case_rate.bookings`); the reference column shows **invented**
-  references ("GYG" + 10 digits, seeded per row so they stay stable), since
-  the files are public.
-- **Crown Tours (30741)**, `#crown-tours`, added 18 Dec 2026 for the AM
-  interviews, period **Jul 1 – Dec 17**: 60 activities across Rome, Venice,
-  Florence, Milan, Barcelona, Seville, Granada, Paris, Lisbon and Krakow.
-  52 in scope (8 tickets), 26 clear the review gate, 5 earn the badge
-  (Louvre 989157, Sagrada Familia 668448, Doge's Palace & New Prisons
-  988229, Borghese 445677, Rome golf cart 1099971). Useful misses: Seville
-  Cathedral (800561) fails only the custom cancellation policy; Vatican
-  (429439), Pantheon (493734) and Bridge of Sighs (607331) only rating; the
-  Colosseum flagship (195566, 34k bookings) cancellation policy plus
-  complaints 1.62% vs 1.5%; three Venice St Mark's activities (776596,
-  617827, 776737) fail rule C. ~1.5 MB, the largest fixture. Built with the
-  same method. Against the Dec 1 table refresh (Jun 1 – Nov 30), Bridge of
-  Sighs earned and Last Supper (602513) cleared the gate; the Jul 1 recompute
-  flips both.
-- **Atlantis The Palm (361851)**, `#atlantis`, added 15 Dec 2026, period
-  **Jul 1 – Dec 14**: 10 Dubai activities, only 2 in scope (Lost World
-  Aquarium diving; Waterpark Day Pass & Dolphin Kayak), both "Review count
-  not met" (3 and 4 reviews). The other 8 are tickets. No badges. Its
-  Aquaventure Day Pass row (570397, ticketed) carries
-  `crit_ts_case_rate = false` while the supplier's other rows are true —
-  expected, since rule B is activity-level (see below); not visible on the
-  page because that activity is out of scope.
-- **GetYourGuide France (1263)**, added 14 Dec 2026 at Melanie's request,
-  period **Jul 1 – Dec 13**: 11 Paris activities, 6 earn the badge. Built
-  by the same method as Split (below), with one difference: pickup records
-  are filtered by tag name at source, so they hold only the two counted
-  tags. Its cards therefore say "– Dec 13" where Split's say "– Dec 3".
-  By 14 Dec `sxp_activity_criteria` windows end Nov 30 (they used to roll
-  to yesterday), so its bars and flags were read from that refresh.
+  **Case table, final** (Melanie, 18 Dec 2026, 3060:112311): "See details"
+  opens a table of the cases behind the rate — Case number, Activity date —
+  one row per case (`ts_case_rate.cases`; a case can span several tickets).
+  It replaces the Affected-bookings chart and the bookings table with
+  invented references, and the floating Chart / Table toggle is gone. Real
+  case numbers are in the fixture; booking ids are not.
 
 ### The period: July 1 to the latest data
 

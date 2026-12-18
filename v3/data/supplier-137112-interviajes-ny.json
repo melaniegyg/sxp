@@ -1575,41 +1575,18 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 3,
-        "bookings": [
+        "cases": [
           {
+            "case_number": "137112/3KMZR/26",
             "travel_date": "2026-08-08"
           },
           {
+            "case_number": "137112/BFL6Y/26",
             "travel_date": "2026-09-26"
           },
           {
+            "case_number": "137112/3VXRN/26",
             "travel_date": "2026-10-04"
-          }
-        ],
-        "monthly": [
-          {
-            "month": "2026-07",
-            "n": 0
-          },
-          {
-            "month": "2026-08",
-            "n": 1
-          },
-          {
-            "month": "2026-09",
-            "n": 1
-          },
-          {
-            "month": "2026-10",
-            "n": 1
-          },
-          {
-            "month": "2026-11",
-            "n": 0
-          },
-          {
-            "month": "2026-12",
-            "n": 0
           }
         ]
       }
@@ -2972,35 +2949,10 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 1,
-        "bookings": [
+        "cases": [
           {
+            "case_number": "137112/HR7HZ/26",
             "travel_date": "2026-08-15"
-          }
-        ],
-        "monthly": [
-          {
-            "month": "2026-07",
-            "n": 0
-          },
-          {
-            "month": "2026-08",
-            "n": 1
-          },
-          {
-            "month": "2026-09",
-            "n": 0
-          },
-          {
-            "month": "2026-10",
-            "n": 0
-          },
-          {
-            "month": "2026-11",
-            "n": 0
-          },
-          {
-            "month": "2026-12",
-            "n": 0
           }
         ]
       }
@@ -3806,38 +3758,14 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 2,
-        "bookings": [
+        "cases": [
           {
+            "case_number": "137112/G33RW/26",
             "travel_date": "2026-09-04"
           },
           {
+            "case_number": "137112/6Z6LW/26",
             "travel_date": "2026-09-18"
-          }
-        ],
-        "monthly": [
-          {
-            "month": "2026-07",
-            "n": 0
-          },
-          {
-            "month": "2026-08",
-            "n": 0
-          },
-          {
-            "month": "2026-09",
-            "n": 2
-          },
-          {
-            "month": "2026-10",
-            "n": 0
-          },
-          {
-            "month": "2026-11",
-            "n": 0
-          },
-          {
-            "month": "2026-12",
-            "n": 0
           }
         ]
       }
@@ -4066,33 +3994,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
-        "bookings": [],
-        "monthly": [
-          {
-            "month": "2026-07",
-            "n": 0
-          },
-          {
-            "month": "2026-08",
-            "n": 0
-          },
-          {
-            "month": "2026-09",
-            "n": 0
-          },
-          {
-            "month": "2026-10",
-            "n": 0
-          },
-          {
-            "month": "2026-11",
-            "n": 0
-          },
-          {
-            "month": "2026-12",
-            "n": 0
-          }
-        ]
+        "cases": []
       }
     },
     {
@@ -4285,33 +4187,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
-        "bookings": [],
-        "monthly": [
-          {
-            "month": "2026-07",
-            "n": 0
-          },
-          {
-            "month": "2026-08",
-            "n": 0
-          },
-          {
-            "month": "2026-09",
-            "n": 0
-          },
-          {
-            "month": "2026-10",
-            "n": 0
-          },
-          {
-            "month": "2026-11",
-            "n": 0
-          },
-          {
-            "month": "2026-12",
-            "n": 0
-          }
-        ]
+        "cases": []
       }
     },
     {
@@ -4496,33 +4372,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
-        "bookings": [],
-        "monthly": [
-          {
-            "month": "2026-07",
-            "n": 0
-          },
-          {
-            "month": "2026-08",
-            "n": 0
-          },
-          {
-            "month": "2026-09",
-            "n": 0
-          },
-          {
-            "month": "2026-10",
-            "n": 0
-          },
-          {
-            "month": "2026-11",
-            "n": 0
-          },
-          {
-            "month": "2026-12",
-            "n": 0
-          }
-        ]
+        "cases": []
       }
     },
     {
@@ -4666,33 +4516,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
-        "bookings": [],
-        "monthly": [
-          {
-            "month": "2026-07",
-            "n": 0
-          },
-          {
-            "month": "2026-08",
-            "n": 0
-          },
-          {
-            "month": "2026-09",
-            "n": 0
-          },
-          {
-            "month": "2026-10",
-            "n": 0
-          },
-          {
-            "month": "2026-11",
-            "n": 0
-          },
-          {
-            "month": "2026-12",
-            "n": 0
-          }
-        ]
+        "cases": []
       }
     },
     {
@@ -4828,33 +4652,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
-        "bookings": [],
-        "monthly": [
-          {
-            "month": "2026-07",
-            "n": 0
-          },
-          {
-            "month": "2026-08",
-            "n": 0
-          },
-          {
-            "month": "2026-09",
-            "n": 0
-          },
-          {
-            "month": "2026-10",
-            "n": 0
-          },
-          {
-            "month": "2026-11",
-            "n": 0
-          },
-          {
-            "month": "2026-12",
-            "n": 0
-          }
-        ]
+        "cases": []
       }
     },
     {
@@ -4961,33 +4759,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
-        "bookings": [],
-        "monthly": [
-          {
-            "month": "2026-07",
-            "n": 0
-          },
-          {
-            "month": "2026-08",
-            "n": 0
-          },
-          {
-            "month": "2026-09",
-            "n": 0
-          },
-          {
-            "month": "2026-10",
-            "n": 0
-          },
-          {
-            "month": "2026-11",
-            "n": 0
-          },
-          {
-            "month": "2026-12",
-            "n": 0
-          }
-        ]
+        "cases": []
       }
     },
     {
@@ -5084,33 +4856,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
-        "bookings": [],
-        "monthly": [
-          {
-            "month": "2026-07",
-            "n": 0
-          },
-          {
-            "month": "2026-08",
-            "n": 0
-          },
-          {
-            "month": "2026-09",
-            "n": 0
-          },
-          {
-            "month": "2026-10",
-            "n": 0
-          },
-          {
-            "month": "2026-11",
-            "n": 0
-          },
-          {
-            "month": "2026-12",
-            "n": 0
-          }
-        ]
+        "cases": []
       }
     },
     {
@@ -5207,33 +4953,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
-        "bookings": [],
-        "monthly": [
-          {
-            "month": "2026-07",
-            "n": 0
-          },
-          {
-            "month": "2026-08",
-            "n": 0
-          },
-          {
-            "month": "2026-09",
-            "n": 0
-          },
-          {
-            "month": "2026-10",
-            "n": 0
-          },
-          {
-            "month": "2026-11",
-            "n": 0
-          },
-          {
-            "month": "2026-12",
-            "n": 0
-          }
-        ]
+        "cases": []
       }
     },
     {
@@ -5330,33 +5050,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
-        "bookings": [],
-        "monthly": [
-          {
-            "month": "2026-07",
-            "n": 0
-          },
-          {
-            "month": "2026-08",
-            "n": 0
-          },
-          {
-            "month": "2026-09",
-            "n": 0
-          },
-          {
-            "month": "2026-10",
-            "n": 0
-          },
-          {
-            "month": "2026-11",
-            "n": 0
-          },
-          {
-            "month": "2026-12",
-            "n": 0
-          }
-        ]
+        "cases": []
       }
     }
   ],
@@ -5365,5 +5059,5 @@
     "end": "2026-12-17",
     "rule": "July 1 to the latest data date, never more than the award period"
   },
-  "_note_ts_case_rate": "Round 3 case-rate mock (18 Dec 2026): ts_case_rate and crit_ts_case_rate recomputed per activity for cases created 2026-07-01..2026-12-17 from testing.supply_analytics.sxp_ts_case. Weight per ticket: Valid 1, Uncertain but plausible 0.5, doubled for severity 1-2; fails when rate > 0.03% of the period's bookings AND weighted cases >= 2. This reproduces activity_weighted_cases for this supplier exactly on the table's Jun 1 - Nov 30 window, but only ~58% of non-zero rows warehouse-wide, so the rule is a best fit, not the confirmed formula. Affected bookings = distinct bookings with a weighted case, by travel month."
+  "_note_ts_case_rate": "Round 3 case-rate mock (18 Dec 2026): ts_case_rate and crit_ts_case_rate recomputed per activity for cases created 2026-07-01..2026-12-17 from testing.supply_analytics.sxp_ts_case. Weight per ticket: Valid 1, Uncertain but plausible 0.5, doubled for severity 1-2; fails when rate > 0.03% of the period's bookings AND weighted cases >= 2. This reproduces activity_weighted_cases for this supplier exactly on the table's Jun 1 - Nov 30 window, but only ~58% of non-zero rows warehouse-wide, so the rule is a best fit, not the confirmed formula. The page lists one row per case: case number and activity (travel) date."
 }

@@ -28,22 +28,7 @@
   // Activity - Case rate" (Melanie, 18 Dec 2026). Drawn only when the fixture
   // carries a recomputed `ts_case_rate` block — today only Interviajes NY.
   // A severe case (rule A) still takes precedence; when B and C both fail,
-  // B's drawn state wins because it has the metric and chart.
-  // Placeholder booking reference for the T&S bookings table (Melanie,
-  // 18 Dec 2026): "GYG" + 10 digits, INVENTED — the fixtures are public, so
-  // real references stay out. Seeded from the row, so it is stable across
-  // renders rather than reshuffling on every visit.
-  function fakeRef(seed) {
-    let h = 2166136261;
-    for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-    let out = "";
-    for (let k = 0; k < 10; k++) {
-      h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
-      out += (h % 10);
-    }
-    return "GYG" + out;
-  }
-
+  // B's drawn state wins because it has the metric and the case table.
   function tsCaseRateFail(a) {
     return !!a.ts_case_rate && a.crit_ts_case_rate === false && a.crit_ts_no_severe_case !== false;
   }
@@ -413,7 +398,7 @@
             // Round 3: rule C (tag rate) now has its own sentence, the body of
             // 2162:10512. A severe case (rule A) still takes precedence.
             // Case-rate failure: the metric tile (rate vs the 0.03% bar) and
-            // "See details" opening Affected bookings by travel month. The
+            // "See details" opening the case table. The
             // bar needs two decimals, which maxText() would round to 0.0%.
             ...(!exclusion && tsCaseRateFail(a)
               ? {
@@ -421,20 +406,13 @@
                     value: pct(a.ts_case_rate.rate),
                     sub: t("row.max", { v: I18N.num(a.ts_case_rate.bar * 100, 2, 2) + I18N.pctSuffix() }),
                   },
-                  caseChart: {
-                    total: a.ts_case_rate.affected_bookings,
-                    months: a.ts_case_rate.monthly.map((m) => ({
-                      key: m.month,
-                      label: fmtDate(m.month + "-01", { day: undefined, month: "short" }),
-                      full: fmtDate(m.month + "-01", { day: undefined, month: "short", year: "numeric" }),
-                      n: m.n,
-                    })),
-                    // Option B, 2803:112981: the same bookings as a table.
-                    bookings: (a.ts_case_rate.bookings || []).map((b, i) => ({
-                      travel: fmtDate(b.travel_date, { weekday: "long", month: "short", day: "numeric", year: "numeric" }),
-                      ref: fakeRef(a.tour_id + ":" + b.travel_date + ":" + i),
-                    })),
-                  },
+                  // 3060:112311 (Melanie, 18 Dec 2026, chosen over the chart
+                  // and the bookings table): one row per case — the case
+                  // number and the activity date of its booking.
+                  tsCases: (a.ts_case_rate.cases || []).map((c) => ({
+                    caseNumber: c.case_number,
+                    travel: fmtDate(c.travel_date, { weekday: "long", month: "short", day: "numeric", year: "numeric" }),
+                  })),
                 }
               : {}),
             ...(exclusion ? {} : { failDescription: tsCaseRateFail(a) || tsTagRateOnly(a)
