@@ -242,6 +242,14 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   maximum") and "See details" opens Affected bookings by travel month,
   reusing `BookingChart`. Only fixtures with a `ts_case_rate` block get it;
   when B and C both fail, B's drawn state wins.
+
+  **Chart / Table toggle** (Melanie, 18 Dec 2026): a SelectButton at the top
+  of those details switches to option B, 2803:112981 — a table of the
+  affected bookings (Activity date, Booking reference). The choice is kept
+  in `sessionStorage` (`sxp-ts-view`). The fixture holds travel dates only
+  (`ts_case_rate.bookings`); the reference column shows **invented**
+  references ("GYG" + 10 digits, seeded per row so they stay stable), since
+  the files are public.
 - **Crown Tours (30741)**, `#crown-tours`, added 18 Dec 2026 for the AM
   interviews, period **Jul 1 – Dec 17**: 60 activities across Rome, Venice,
   Florence, Milan, Barcelona, Seville, Granada, Paris, Lisbon and Krakow.

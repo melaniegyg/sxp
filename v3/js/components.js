@@ -630,13 +630,32 @@ export const DisruptionList = {
 };
 
 // ---------------------------------------------------------------
+// T&S case-rate details: chart or table (Melanie, 18 Dec 2026)
+// ---------------------------------------------------------------
+// Two options for what "See details" opens on a case-rate failure, switched
+// by a toggle at the top of the details: the Affected bookings chart
+// (2764:107822) or a bookings table (2803:112981). The choice is remembered
+// for the session, so it holds across tours. The table's Booking reference
+// column shows invented references (fakeRef in criteria-model.js): the
+// fixtures are public, so real ones stay out.
+const TS_VIEW_KEY = "sxp-ts-view";
+function tsViewInitial() {
+  try { return sessionStorage.getItem(TS_VIEW_KEY) === "table" ? "table" : "chart"; } catch (e) { return "chart"; }
+}
+
+// ---------------------------------------------------------------
 // One criterion row
 // ---------------------------------------------------------------
 export const CriterionRow = {
   components: { StatusIcon, DisruptionList, BookingChart },
   props: { row: Object, catalogue: Object },
-  data: () => ({ showDetails: false }),
+  data: () => ({ showDetails: false, tsView: tsViewInitial() }),
+  watch: { tsView(v) { try { sessionStorage.setItem(TS_VIEW_KEY, v); } catch (e) {} } },
   computed: {
+    tsViews: () => [
+      { label: t("row.ts.view.chart"), value: "chart" },
+      { label: t("row.ts.view.table"), value: "table" },
+    ],
     failing() { return this.row.status === "not-met"; },
     // What "See details" opens: the complaint breakdown, or (cancellation
     // rate, 2827:129852) the cancelled bookings.
@@ -722,8 +741,18 @@ export const CriterionRow = {
           <DisruptionList v-if="showDetails && tags.length"
                           :title="row.disruptionsTitle || t('row.complaints.top')"
                           :items="tags" :catalogue="catalogue" />
-          <BookingChart v-if="showDetails && caseChart" class="sx-bc--ts"
-                        :months="caseChart.months" :total="caseChart.total" />
+          <template v-if="showDetails && caseChart">
+            <SelectButton v-model="tsView" :options="tsViews" optionLabel="label" optionValue="value"
+                          :allowEmpty="false" class="sx-months sx-tsview" :aria-label="t('row.ts.view.label')" />
+            <BookingChart v-if="tsView === 'chart'" class="sx-bc--ts"
+                          :months="caseChart.months" :total="caseChart.total" />
+            <div v-else class="sx-cxl sx-tstable">
+              <DataTable :value="caseChart.bookings" class="sx-cxl__table">
+                <Column field="travel" :header="t('row.cxl.date')" />
+                <Column field="ref" :header="t('row.ts.ref')" />
+              </DataTable>
+            </div>
+          </template>
           <!-- 2827:129852: "Cancelled bookings". The node's Booking
                reference column is left out — the fixtures are public. -->
           <div v-if="showDetails && cancellations.length" class="sx-cxl">

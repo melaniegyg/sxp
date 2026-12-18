@@ -1575,6 +1575,17 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 3,
+        "bookings": [
+          {
+            "travel_date": "2026-08-08"
+          },
+          {
+            "travel_date": "2026-09-26"
+          },
+          {
+            "travel_date": "2026-10-04"
+          }
+        ],
         "monthly": [
           {
             "month": "2026-07",
@@ -2961,6 +2972,11 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 1,
+        "bookings": [
+          {
+            "travel_date": "2026-08-15"
+          }
+        ],
         "monthly": [
           {
             "month": "2026-07",
@@ -3790,6 +3806,14 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 2,
+        "bookings": [
+          {
+            "travel_date": "2026-09-04"
+          },
+          {
+            "travel_date": "2026-09-18"
+          }
+        ],
         "monthly": [
           {
             "month": "2026-07",
@@ -4042,6 +4066,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
+        "bookings": [],
         "monthly": [
           {
             "month": "2026-07",
@@ -4260,6 +4285,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
+        "bookings": [],
         "monthly": [
           {
             "month": "2026-07",
@@ -4470,6 +4496,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
+        "bookings": [],
         "monthly": [
           {
             "month": "2026-07",
@@ -4639,6 +4666,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
+        "bookings": [],
         "monthly": [
           {
             "month": "2026-07",
@@ -4800,6 +4828,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
+        "bookings": [],
         "monthly": [
           {
             "month": "2026-07",
@@ -4932,6 +4961,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
+        "bookings": [],
         "monthly": [
           {
             "month": "2026-07",
@@ -5054,6 +5084,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
+        "bookings": [],
         "monthly": [
           {
             "month": "2026-07",
@@ -5176,6 +5207,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
+        "bookings": [],
         "monthly": [
           {
             "month": "2026-07",
@@ -5298,6 +5330,7 @@
         "bar": 0.0003,
         "min_cases": 2,
         "affected_bookings": 0,
+        "bookings": [],
         "monthly": [
           {
             "month": "2026-07",

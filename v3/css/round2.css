@@ -796,6 +796,9 @@ a.p-button:hover { text-decoration: none; }
    node's #7c8db5 Label 12/16, recessive gridlines, a white popover tooltip.
    ============================================================ */
 .sx-bc { margin-top: 24px; }
+/* T&S case-rate details toggle, chart or table (Melanie, 18 Dec 2026). */
+.sx-tsview { align-self: flex-start; margin-top: 12px; }
+.sx-tstable { margin-top: 16px; }
 .sx-bc__h { margin: 0 0 8px; }
 .sx-bc__total { font: var(--font-title-3); color: var(--sx-ink); margin: 0 0 24px; }
 .sx-bc__chart {
