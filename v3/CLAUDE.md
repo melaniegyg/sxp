@@ -225,6 +225,18 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   Guided Tour, 1351865). The biggest fixture by far (~790 KB); several
   activities fail rule C (activity-level T&S tag rate) and Belem Tower
   (1375011) fails the cancellation policy.
+- **Circle Line Sightseeing (219)**, `#circle-line`, added 18 Dec 2026 for
+  the AM interviews, period **Jul 1 – Dec 17**: 11 New York boat activities,
+  all in scope, 1 badge — 90-min Landmarks & Statue of Liberty (681). The
+  near-misses are single-metric: The Beast speedboat (683) misses complaints
+  (2.0% vs 1.5%); Holiday Harbor Lights (108082, 4.61) and Best of NYC (679,
+  4.64) miss rating against New York's 4.7 bar while clearing the 4.6 global
+  minimum; the 60-min Statue cruise (684) now clears the review gate and
+  misses rating (4.59). Fall Foliage (1079752) and the July 4th party cruise
+  (616941) fail T&S tag rate, so they show T&S tag cards; 616941 also fails
+  the cancellation policy and has one case. The New Year's Eve cruise
+  (1084069) has no bookings in the period. Built with `add_case_rate.py` and
+  `add_ts_tags.py` on top of the build script, like Interviajes NY.
 - **Interviajes NY (137112)**, `#interviajes-ny`, added 18 Dec 2026 for the
   AM interviews, period **Jul 1 – Dec 17**: 12 New York guided tours, all in
   scope, standard cancellation policy, no badges. The four that clear the

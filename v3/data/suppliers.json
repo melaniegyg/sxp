@@ -65,6 +65,14 @@
       "supplierName": "Interviajes NY",
       "activities": 12,
       "badges": 0
+    },
+    {
+      "id": "circle-line",
+      "file": "supplier-219-circle-line-sightseeing.json",
+      "supplierId": 219,
+      "supplierName": "Circle Line Sightseeing",
+      "activities": 11,
+      "badges": 1
     }
   ]
 }
