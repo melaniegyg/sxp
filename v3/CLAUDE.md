@@ -29,7 +29,10 @@ overview:
   guiding-red Gold Standard chip, "Announcing the new Gold Standard badge",
   three "how the month works" cards. "See where your activities stand" goes
   on; "Skip" goes to the overview.
-- **Readiness** (2818:127029): per standard, how many in-scope activities
+- **Readiness** (2818:127029) — **hidden** (Melanie, 18 Dec 2026):
+  `SHOW_READINESS = false` in `onboarding.js` sends the takeover's CTA
+  straight to the overview, like Skip. Still built; what follows describes
+  it when shown. Per standard, how many in-scope activities
   meet it, with a bar; then "Where to start" (was "Closest to the badge";
   Melanie, 14 Dec), the activities missing
   exactly one standard, each with a "Missing: {standard}. {reason}" line and

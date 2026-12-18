@@ -25,6 +25,11 @@ const t = (key, vars) => window.SXP_I18N.t(key, vars);
 
 const DONE_KEY = "sxp-onboarding-done";
 
+// The readiness screen is hidden (Melanie, 18 Dec 2026): the takeover's
+// "See where your activities stand" goes straight to the overview, like
+// "Skip". Still built; set true to bring it back.
+const SHOW_READINESS = false;
+
 export function onboardingDone() {
   try { return sessionStorage.getItem(DONE_KEY) === "1"; } catch (e) { return false; }
 }
@@ -59,6 +64,7 @@ export const Onboarding = {
   emits: ["next", "done"],
   computed: {
     icons: () => ICONS,
+    ctaEvent: () => (SHOW_READINESS ? "next" : "done"),
     // One built activity per in-scope row, with each standard's pass/fail.
     built() {
       if (!this.sup) return [];
@@ -142,7 +148,7 @@ export const Onboarding = {
         </div>
       </div>
       <div class="sx-ob__actions">
-        <Button rounded @click="$emit('next')">
+        <Button rounded @click="$emit(ctaEvent)">
           <span class="p-button-label">{{ t('ob.cta') }}</span>
           <span class="sx-btn-icon" v-html="icons.arrowRight"></span>
         </Button>
