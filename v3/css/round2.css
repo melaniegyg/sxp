@@ -797,8 +797,12 @@ a.p-button:hover { text-decoration: none; }
    ============================================================ */
 .sx-bc { margin-top: 24px; }
 /* T&S case-rate details toggle, chart or table (Melanie, 18 Dec 2026). */
-.sx-tsview { align-self: flex-start; margin-top: 12px; }
-.sx-tstable { margin-top: 16px; }
+/* Floats where the Help button was (styles.css .help-btn: 30px in, z 200). */
+.sx-tsview-float { position: fixed; right: 30px; bottom: 30px; z-index: 200;
+  border-radius: 10px; box-shadow: 0 4px 16px rgba(26, 43, 73, 0.18); }
+.sx-tsview-float .sx-tsview { margin: 0; }
+/* 2803:112981: the table starts 4px under the See details button (y 52+44 -> 100), the row column's own gap. */
+.sx-tstable { margin-top: 0; }
 .sx-bc__h { margin: 0 0 8px; }
 .sx-bc__total { font: var(--font-title-3); color: var(--sx-ink); margin: 0 0 24px; }
 .sx-bc__chart {

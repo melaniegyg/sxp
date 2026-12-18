@@ -169,7 +169,7 @@ export const SupplierSwitcher = {
 };
 
 // ---------------------------------------------------------------
-// App shell — top nav, sidebar, help
+// App shell — top nav, sidebar (the Help button was removed, Melanie 18 Dec 2026)
 // ---------------------------------------------------------------
 // Both pages carried an identical copy of this markup. One component now, with
 // the page's own content in the default slot.
@@ -184,6 +184,7 @@ export const SupplierSwitcher = {
 export const AppShell = {
   components: { SupplierSwitcher, QuizDialog },
   props: { suppliers: Array, entry: Object, supplierName: String },
+  setup: () => ({ tsState: tsViewState }),
   emits: ["select", "lang"],
   data: () => ({
     // The G logo opens the design-team quiz (js/quiz.js) — never on
@@ -220,6 +221,10 @@ export const AppShell = {
     })(),
   }),
   computed: {
+    tsViews: () => [
+      { label: t("row.ts.view.chart"), value: "chart" },
+      { label: t("row.ts.view.table"), value: "table" },
+    ],
     // The language toggle shows only for suppliers offered Spanish.
     bilingual() { return supportsSpanish(this.entry); },
     langOptions() {
@@ -324,14 +329,13 @@ export const AppShell = {
 
     <QuizDialog v-if="quizEnabled" v-model:visible="quizOpen" />
 
-    <button class="help-btn" :aria-label="t('help')">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <circle cx="9" cy="9" r="7.5" stroke="white" stroke-width="1.5"/>
-        <path d="M7 7c0-1.1.9-2 2-2s2 .9 2 2c0 1.1-.9 1.7-1.5 2.2S9 10.2 9 11" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="9" cy="13.5" r=".75" fill="white"/>
-      </svg>
-      {{ t('help') }}
-    </button>
+    <!-- T&S case-rate details, chart or table: a prototype control in the
+         old Help button's spot, shown only when the page has a case chart. -->
+    <div v-if="tsState.rows > 0" class="sx-tsview-float">
+      <SelectButton v-model="tsState.view" :options="tsViews" optionLabel="label" optionValue="value"
+                    :allowEmpty="false" class="sx-months sx-tsview" :aria-label="t('row.ts.view.label')" />
+    </div>
+
   `,
 };
 
@@ -642,6 +646,12 @@ const TS_VIEW_KEY = "sxp-ts-view";
 function tsViewInitial() {
   try { return sessionStorage.getItem(TS_VIEW_KEY) === "table" ? "table" : "chart"; } catch (e) { return "chart"; }
 }
+// One shared choice, set from a floating control bottom-right where the Help
+// button used to be (Melanie, 18 Dec 2026) — not inside the details. `rows`
+// counts mounted rows that have a case chart, so the control shows only on
+// pages that have one.
+const tsViewState = window.Vue.reactive({ view: tsViewInitial(), rows: 0 });
+window.Vue.watch(() => tsViewState.view, (v) => { try { sessionStorage.setItem(TS_VIEW_KEY, v); } catch (e) {} });
 
 // ---------------------------------------------------------------
 // One criterion row
@@ -649,13 +659,11 @@ function tsViewInitial() {
 export const CriterionRow = {
   components: { StatusIcon, DisruptionList, BookingChart },
   props: { row: Object, catalogue: Object },
-  data: () => ({ showDetails: false, tsView: tsViewInitial() }),
-  watch: { tsView(v) { try { sessionStorage.setItem(TS_VIEW_KEY, v); } catch (e) {} } },
+  data: () => ({ showDetails: false }),
+  mounted() { if (this.row.caseChart) tsViewState.rows++; },
+  unmounted() { if (this.row.caseChart) tsViewState.rows--; },
   computed: {
-    tsViews: () => [
-      { label: t("row.ts.view.chart"), value: "chart" },
-      { label: t("row.ts.view.table"), value: "table" },
-    ],
+    tsView: () => tsViewState.view,
     failing() { return this.row.status === "not-met"; },
     // What "See details" opens: the complaint breakdown, or (cancellation
     // rate, 2827:129852) the cancelled bookings.
@@ -742,8 +750,6 @@ export const CriterionRow = {
                           :title="row.disruptionsTitle || t('row.complaints.top')"
                           :items="tags" :catalogue="catalogue" />
           <template v-if="showDetails && caseChart">
-            <SelectButton v-model="tsView" :options="tsViews" optionLabel="label" optionValue="value"
-                          :allowEmpty="false" class="sx-months sx-tsview" :aria-label="t('row.ts.view.label')" />
             <BookingChart v-if="tsView === 'chart'" class="sx-bc--ts"
                           :months="caseChart.months" :total="caseChart.total" />
             <div v-else class="sx-cxl sx-tstable">
