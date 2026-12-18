@@ -186,6 +186,9 @@
         "This activity is not eligible for the badge because it has a severe trust and safety case confirmed in the last 6 months. From {date} it will be eligible again.",
       "row.ts.failTagRate":
         "This activity is not eligible for the badge because it has a pattern of trust and safety investigations from the last 6 months.",
+      // Tag-rate failure, 2875:150879 (Melanie, 18 Dec 2026).
+      "row.ts.failTagFlags":
+        "This activity is not eligible for the badge because it has a pattern of trust and safety issues being flagged in reviews and customer care contacts.",
       "row.ts.reason": "a trust and safety issue",
       "row.rating.label": "Rating",
       "row.rating.desc":

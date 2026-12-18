@@ -499,7 +499,7 @@ export const DisruptionList = {
   },
   template: `
     <div class="sx-details">
-      <h4 class="sx-details__h">{{ title }}</h4>
+      <h4 v-if="title" class="sx-details__h">{{ title }}</h4>
       <Accordion v-model:value="open" class="sx-acc">
         <AccordionPanel v-for="(entry, i) in items" :key="entry.tag" :value="String(i)">
           <AccordionHeader>
@@ -637,7 +637,9 @@ export const CriterionRow = {
     // T&S case rate (3060:112311): the cases behind the rate. Only on a
     // failing row — a passing T&S row has no tile and no toggle.
     tsCases() { return this.failing && this.row.tsCases ? this.row.tsCases : []; },
-    hasDetails() { return this.tags.length > 0 || this.cancellations.length > 0 || this.tsCases.length > 0; },
+    // T&S tags behind a tag-rate failure (2875:150879), failing rows only.
+    tsTags() { return this.failing && this.row.tsTags ? this.row.tsTags : []; },
+    hasDetails() { return this.tags.length > 0 || this.cancellations.length > 0 || this.tsCases.length > 0 || this.tsTags.length > 0; },
     // The failing variant REPLACES the description rather than appending to it
     // — the cancellation row's fail copy tells you what to do instead of
     // restating the rule.
@@ -715,6 +717,8 @@ export const CriterionRow = {
           <DisruptionList v-if="showDetails && tags.length"
                           :title="row.disruptionsTitle || t('row.complaints.top')"
                           :items="tags" :catalogue="catalogue" />
+          <!-- 2875:150879: the flagged T&S tags, no heading, no counts. -->
+          <DisruptionList v-if="showDetails && tsTags.length" :items="tsTags" :catalogue="catalogue" />
           <!-- 3060:112311: Case number, Activity date. -->
           <div v-if="showDetails && tsCases.length" class="sx-cxl sx-tstable">
             <DataTable :value="tsCases" class="sx-cxl__table">

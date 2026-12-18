@@ -257,7 +257,25 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   one row per case (`ts_case_rate.cases`; a case can span several tickets).
   It replaces the Affected-bookings chart and the bookings table with
   invented references, and the floating Chart / Table toggle is gone. Real
-  case numbers are in the fixture; booking ids are not.
+  case numbers are in the fixture; booking ids are not. The table shows on
+  **every failing T&S row with cases**, not only case-rate failures:
+  Washington DC (3), Niagara Falls (2) and Harlem/Bronx/Queens (1). Dyker
+  Heights fails T&S on tag rate with no cases, so it has no table.
+
+  **Tag-rate failure shows the flagged T&S tags** (Melanie, 18 Dec 2026,
+  2875:150879): the sentence becomes "…a pattern of trust and safety issues
+  being flagged in reviews and customer care contacts" (`row.ts.failTagFlags`,
+  English only) and See details opens the tags as the same cards the
+  complaints use — no heading, no booking counts, no "Most common" chip.
+  Real data: `ts_tag_records` / `ts_breakdown` from `dim_booking_defect`
+  (the 13 T&S tags), reconciling exactly with `ts_tag_bookings` on every
+  tour. Supplier names, descriptions and advice for the 13 tags were added to
+  `defect-catalogue.json` from the SupEx Defects sheet (no FAQ links exist
+  for them). Dyker Heights: "Transportation was unclean or poor-quality" and
+  "Environment/setting was hazardous or unsafe". Niagara Falls and Harlem
+  also fail on tag rate, so they get the cards too, with their case table
+  below. Washington DC fails the case rate, which takes precedence: it keeps
+  the investigations sentence and the case table only.
 
 ### The period: July 1 to the latest data
 

@@ -1589,6 +1589,258 @@
             "travel_date": "2026-10-04"
           }
         ]
+      },
+      "ts_tag_records": [
+        {
+          "booking_id": 416253713,
+          "travel_date": "2026-07-02",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 416253713,
+          "travel_date": "2026-07-02",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 422257824,
+          "travel_date": "2026-07-22",
+          "defect_tag": "Accident Injury",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 422257824,
+          "travel_date": "2026-07-22",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 423072337,
+          "travel_date": "2026-07-24",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 421790030,
+          "travel_date": "2026-07-25",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 414494073,
+          "travel_date": "2026-07-27",
+          "defect_tag": "Damage To Belongings",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 414494073,
+          "travel_date": "2026-07-27",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 423620544,
+          "travel_date": "2026-07-28",
+          "defect_tag": "Accident Injury",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 423620544,
+          "travel_date": "2026-07-28",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 423620544,
+          "travel_date": "2026-07-28",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 417596701,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Accident Injury",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 382085123,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Damage To Belongings",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 417596701,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 382085123,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 417596701,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Unsafe Driving",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 424865362,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Unsafe Driving",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 425790738,
+          "travel_date": "2026-08-24",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 425790738,
+          "travel_date": "2026-08-24",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 425790738,
+          "travel_date": "2026-08-24",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 431689027,
+          "travel_date": "2026-08-25",
+          "defect_tag": "Unsafe Driving",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 432143905,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 432345386,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 432345386,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 436090721,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 439666731,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 436050529,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 437902931,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 438584207,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 437580650,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 442578421,
+          "travel_date": "2026-09-29",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 442578421,
+          "travel_date": "2026-09-29",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 442355213,
+          "travel_date": "2026-10-02",
+          "defect_tag": "Damage To Belongings",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 442355213,
+          "travel_date": "2026-10-02",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 442355213,
+          "travel_date": "2026-10-02",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 413781014,
+          "travel_date": "2026-10-07",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 450393622,
+          "travel_date": "2026-11-05",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 450393622,
+          "travel_date": "2026-11-05",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 450726451,
+          "travel_date": "2026-12-02",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 450726451,
+          "travel_date": "2026-12-02",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Transport Breakdown": 13,
+        "Transport Low Quality": 7,
+        "Unsafe Driving": 3,
+        "Damage To Belongings": 3,
+        "Accident Injury": 3,
+        "Aggressive Abusive Behaviour": 3,
+        "Discriminating Behavior": 2,
+        "Scam Fraud": 1
       }
     },
     {
@@ -2955,6 +3207,168 @@
             "travel_date": "2026-08-15"
           }
         ]
+      },
+      "ts_tag_records": [
+        {
+          "booking_id": 408313623,
+          "travel_date": "2026-07-18",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 408313623,
+          "travel_date": "2026-07-18",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 399222666,
+          "travel_date": "2026-08-06",
+          "defect_tag": "Accident Injury",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 427696986,
+          "travel_date": "2026-08-07",
+          "defect_tag": "Accident Injury",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 427696986,
+          "travel_date": "2026-08-07",
+          "defect_tag": "Unsafe Environment",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 426096900,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Accident Injury",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 428067709,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Accident Injury",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 428052690,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 426096900,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 418733194,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 393854329,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 425066589,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 427452959,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 428067709,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 437973954,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 439723576,
+          "travel_date": "2026-09-12",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 442060638,
+          "travel_date": "2026-09-21",
+          "defect_tag": "Unsafe Driving",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 429515905,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 438211925,
+          "travel_date": "2026-10-12",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 453400185,
+          "travel_date": "2026-11-24",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 451392389,
+          "travel_date": "2026-11-24",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 453400185,
+          "travel_date": "2026-11-24",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 451392389,
+          "travel_date": "2026-11-24",
+          "defect_tag": "Sexual Harassment Misconduct",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 439156183,
+          "travel_date": "2026-12-05",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 391396631,
+          "travel_date": "2026-12-05",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Transport Breakdown": 6,
+        "Aggressive Abusive Behaviour": 5,
+        "Discriminating Behavior": 4,
+        "Accident Injury": 4,
+        "Transport Low Quality": 3,
+        "Unsafe Environment": 1,
+        "Sexual Harassment Misconduct": 1,
+        "Unsafe Driving": 1
       }
     },
     {
@@ -3768,6 +4182,104 @@
             "travel_date": "2026-09-18"
           }
         ]
+      },
+      "ts_tag_records": [
+        {
+          "booking_id": 412762740,
+          "travel_date": "2026-07-03",
+          "defect_tag": "Damage To Belongings",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 412762740,
+          "travel_date": "2026-07-03",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 417797069,
+          "travel_date": "2026-08-09",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 405757682,
+          "travel_date": "2026-09-03",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 435483403,
+          "travel_date": "2026-09-04",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 436857084,
+          "travel_date": "2026-09-04",
+          "defect_tag": "Damage To Belongings",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 437318970,
+          "travel_date": "2026-09-05",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 437405350,
+          "travel_date": "2026-09-05",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 437318970,
+          "travel_date": "2026-09-05",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 417642064,
+          "travel_date": "2026-09-21",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 432450277,
+          "travel_date": "2026-09-22",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 427045790,
+          "travel_date": "2026-09-23",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 448885909,
+          "travel_date": "2026-10-21",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 447205578,
+          "travel_date": "2026-11-22",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 451636047,
+          "travel_date": "2026-12-09",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Transport Low Quality": 9,
+        "Transport Breakdown": 2,
+        "Damage To Belongings": 2,
+        "Aggressive Abusive Behaviour": 2
       }
     },
     {
@@ -3995,6 +4507,42 @@
         "min_cases": 2,
         "affected_bookings": 0,
         "cases": []
+      },
+      "ts_tag_records": [
+        {
+          "booking_id": 455989229,
+          "travel_date": "2026-12-05",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 456717306,
+          "travel_date": "2026-12-05",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 457635951,
+          "travel_date": "2026-12-05",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 457635951,
+          "travel_date": "2026-12-05",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 457635951,
+          "travel_date": "2026-12-05",
+          "defect_tag": "Unsafe Environment",
+          "defect_source": "relay"
+        }
+      ],
+      "ts_breakdown": {
+        "Transport Low Quality": 3,
+        "Unsafe Environment": 1
       }
     },
     {
@@ -4188,6 +4736,17 @@
         "min_cases": 2,
         "affected_bookings": 0,
         "cases": []
+      },
+      "ts_tag_records": [
+        {
+          "booking_id": 431315651,
+          "travel_date": "2026-09-15",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Aggressive Abusive Behaviour": 1
       }
     },
     {
@@ -4373,7 +4932,9 @@
         "min_cases": 2,
         "affected_bookings": 0,
         "cases": []
-      }
+      },
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 395396,
@@ -4517,7 +5078,9 @@
         "min_cases": 2,
         "affected_bookings": 0,
         "cases": []
-      }
+      },
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1197731,
@@ -4653,6 +5216,24 @@
         "min_cases": 2,
         "affected_bookings": 0,
         "cases": []
+      },
+      "ts_tag_records": [
+        {
+          "booking_id": 429919474,
+          "travel_date": "2026-08-31",
+          "defect_tag": "Accident Injury",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 429919474,
+          "travel_date": "2026-08-31",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Transport Low Quality": 1,
+        "Accident Injury": 1
       }
     },
     {
@@ -4760,7 +5341,9 @@
         "min_cases": 2,
         "affected_bookings": 0,
         "cases": []
-      }
+      },
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 808925,
@@ -4857,7 +5440,9 @@
         "min_cases": 2,
         "affected_bookings": 0,
         "cases": []
-      }
+      },
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 696109,
@@ -4954,7 +5539,9 @@
         "min_cases": 2,
         "affected_bookings": 0,
         "cases": []
-      }
+      },
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1364880,
@@ -5051,7 +5638,9 @@
         "min_cases": 2,
         "affected_bookings": 0,
         "cases": []
-      }
+      },
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     }
   ],
   "period": {
@@ -5059,5 +5648,6 @@
     "end": "2026-12-17",
     "rule": "July 1 to the latest data date, never more than the award period"
   },
-  "_note_ts_case_rate": "Round 3 case-rate mock (18 Dec 2026): ts_case_rate and crit_ts_case_rate recomputed per activity for cases created 2026-07-01..2026-12-17 from testing.supply_analytics.sxp_ts_case. Weight per ticket: Valid 1, Uncertain but plausible 0.5, doubled for severity 1-2; fails when rate > 0.03% of the period's bookings AND weighted cases >= 2. This reproduces activity_weighted_cases for this supplier exactly on the table's Jun 1 - Nov 30 window, but only ~58% of non-zero rows warehouse-wide, so the rule is a best fit, not the confirmed formula. The page lists one row per case: case number and activity (travel) date."
+  "_note_ts_case_rate": "Round 3 case-rate mock (18 Dec 2026): ts_case_rate and crit_ts_case_rate recomputed per activity for cases created 2026-07-01..2026-12-17 from testing.supply_analytics.sxp_ts_case. Weight per ticket: Valid 1, Uncertain but plausible 0.5, doubled for severity 1-2; fails when rate > 0.03% of the period's bookings AND weighted cases >= 2. This reproduces activity_weighted_cases for this supplier exactly on the table's Jun 1 - Nov 30 window, but only ~58% of non-zero rows warehouse-wide, so the rule is a best fit, not the confirmed formula. The page lists one row per case: case number and activity (travel) date.",
+  "_note_ts_tags": "T&S tag detail (18 Dec 2026): ts_tag_records / ts_breakdown from production.on_trip.dim_booking_defect for travel dates 2026-07-01..2026-12-17, tags in category 'Trust & Safety Problems' plus 'Scam Fraud' (the 13 T&S tags). ts_breakdown is distinct bookings per tag; shown under a failing T&S tag-rate row as cards, supplier copy from defect-catalogue.json."
 }

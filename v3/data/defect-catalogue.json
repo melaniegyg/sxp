@@ -198,6 +198,184 @@
       "relatedReviews": false,
       "recActionKey": null,
       "pageLink": "Review activity details"
+    },
+    "Accident Injury": {
+      "sxpCategory": "Trust and Safety",
+      "name": "Customer suffered accident or injury",
+      "description": "Customers suffered accidents or injuries during the activity.",
+      "whatYouCanDo": [
+        "Brief customers on safety at the start of every activity",
+        "Ensure guides and drivers are trained in first aid and know your emergency procedures",
+        "Check all required safety equipment before the activity starts",
+        "Report any serious incident to GetYourGuide as soon as possible"
+      ],
+      "resources": [],
+      "relatedReviews": false,
+      "recActionKey": null,
+      "pageLink": null
+    },
+    "Aggressive Abusive Behaviour": {
+      "sxpCategory": "Trust and Safety",
+      "name": "Customer faced aggressive or abusive behavior",
+      "description": "Customers faced aggressive or abusive behavior from staff or other participants.",
+      "whatYouCanDo": [
+        "Train all staff on respectful customer conduct and enforce it as a formal standard with clear consequences",
+        "Investigate complaints immediately and take action on the staff involved"
+      ],
+      "resources": [],
+      "relatedReviews": false,
+      "recActionKey": null,
+      "pageLink": null
+    },
+    "Assault Robbery": {
+      "sxpCategory": "Trust and Safety",
+      "name": "Customer was assaulted or robbed",
+      "description": "Customers were subjected to assault or robbery during the activity.",
+      "whatYouCanDo": [
+        "Vet all guides, drivers, and staff carefully before hiring, including background checks",
+        "Do not take customers to locations with known safety risks and report any incident to local authorities and GetYourGuide immediately"
+      ],
+      "resources": [],
+      "relatedReviews": false,
+      "recActionKey": null,
+      "pageLink": null
+    },
+    "Damage To Belongings": {
+      "sxpCategory": "Trust and Safety",
+      "name": "Customer's belongings were damaged",
+      "description": "Customers' belongings were damaged during the activity due to poor handling or negligence.",
+      "whatYouCanDo": [
+        "Provide secure, labeled storage for customer items, especially during transfers or water activities",
+        "If damage occurs, acknowledge it promptly and agree a resolution before a formal complaint is raised"
+      ],
+      "resources": [],
+      "relatedReviews": false,
+      "recActionKey": null,
+      "pageLink": null
+    },
+    "Discriminating Behavior": {
+      "sxpCategory": "Trust and Safety",
+      "name": "Customer faced discriminatory behavior",
+      "description": "Customers experienced discriminatory behavior during the activity.",
+      "whatYouCanDo": [
+        "Enforce a clear equal-treatment policy for all customers regardless of nationality, ethnicity, religion, gender, age, disability, or sexual orientation",
+        "Train all staff on inclusive conduct before they start customer-facing roles and report any complaint to GetYourGuide immediately",
+        "Take complaints seriously: investigate immediately and act on them with the staff involved"
+      ],
+      "resources": [],
+      "relatedReviews": false,
+      "recActionKey": null,
+      "pageLink": null
+    },
+    "Reckless Behavior": {
+      "sxpCategory": "Trust and Safety",
+      "name": "Customer faced reckless behavior",
+      "description": "Reckless behavior by staff or participants compromised the safety of the activity.",
+      "whatYouCanDo": [
+        "Ensure guides and drivers always follow safety procedures and local regulations",
+        "Never let time pressure lead to shortcuts that put customers at risk",
+        "Address any reckless behavior from staff immediately"
+      ],
+      "resources": [],
+      "relatedReviews": false,
+      "recActionKey": null,
+      "pageLink": null
+    },
+    "Safety Equipment Not Available": {
+      "sxpCategory": "Trust and Safety",
+      "name": "Safety equipment was not provided",
+      "description": "Necessary safety equipment was not provided, putting participants at risk.",
+      "whatYouCanDo": [
+        "Provide all safety equipment required for your activity (e.g. helmets, life jackets, harnesses) in a full range of sizes",
+        "Check equipment condition regularly and replace worn items",
+        "Mention the safety equipment you provide in your activity description so customers know what to expect"
+      ],
+      "resources": [],
+      "relatedReviews": false,
+      "recActionKey": null,
+      "pageLink": null
+    },
+    "Sexual Harassment Misconduct": {
+      "sxpCategory": "Trust and Safety",
+      "name": "Customer experienced sexual harassment or misconduct",
+      "description": "Customers experienced sexual harassment or misconduct during the activity.",
+      "whatYouCanDo": [
+        "Enforce a zero-tolerance policy for harassment or misconduct by staff",
+        "Vet all guides, drivers, and staff carefully before hiring",
+        "Take every complaint seriously: investigate immediately, remove the staff involved from customer-facing roles, and inform GetYourGuide"
+      ],
+      "resources": [],
+      "relatedReviews": false,
+      "recActionKey": null,
+      "pageLink": null
+    },
+    "Unsafe Driving": {
+      "sxpCategory": "Trust and Safety",
+      "name": "Driving was reckless and unsafe",
+      "description": "The driving during the activity was reckless and felt unsafe.",
+      "whatYouCanDo": [
+        "Ensure all drivers hold valid licenses for their vehicle type and enforce clear conduct rules (no speeding, no phone use, no unsafe overtaking)",
+        "Replace any driver immediately when unsafe conduct is confirmed"
+      ],
+      "resources": [],
+      "relatedReviews": false,
+      "recActionKey": null,
+      "pageLink": null
+    },
+    "Unsafe Environment": {
+      "sxpCategory": "Trust and Safety",
+      "name": "Environment/setting was hazardous or unsafe",
+      "description": "The environment during the activity felt unsafe or hazardous.",
+      "whatYouCanDo": [
+        "Regularly assess the safety of all locations on your route and adjust the itinerary where needed",
+        "Avoid areas with known safety risks, especially after dark",
+        "Brief customers on how to stay safe throughout the activity"
+      ],
+      "resources": [],
+      "relatedReviews": false,
+      "recActionKey": null,
+      "pageLink": null
+    },
+    "Transport Breakdown": {
+      "sxpCategory": "Trust and Safety",
+      "name": "Transportation broke down",
+      "description": "The transportation used during the activity broke down.",
+      "whatYouCanDo": [
+        "Service and maintain vehicles regularly to minimize breakdowns",
+        "Have a backup plan (e.g. a replacement vehicle) so the activity can continue if a vehicle fails",
+        "If a breakdown causes delays, keep customers informed and notify GetYourGuide of major disruption"
+      ],
+      "resources": [],
+      "relatedReviews": true,
+      "recActionKey": null,
+      "pageLink": null
+    },
+    "Transport Low Quality": {
+      "sxpCategory": "Trust and Safety",
+      "name": "Transportation was unclean or poor-quality",
+      "description": "The transportation provided was unclean and poorly maintained.",
+      "whatYouCanDo": [
+        "Ensure vehicles are clean, comfortable, and match what is shown in your activity description and photos",
+        "Do not advertise a vehicle class or amenities (e.g. air conditioning, WiFi) you cannot consistently provide"
+      ],
+      "resources": [],
+      "relatedReviews": false,
+      "recActionKey": null,
+      "pageLink": null
+    },
+    "Scam Fraud": {
+      "sxpCategory": "Trust and Safety",
+      "name": "Customers scammed or perceived the activity as fraudulent",
+      "description": "Customers were deceived by fraudulent activities, or perceived the experience as fraudulent.",
+      "whatYouCanDo": [
+        "Deliver exactly what is described and included in your activity description",
+        "Never ask customers to pay extra for anything already included in the price paid on GetYourGuide",
+        "Ensure any third parties or resellers you work with meet the same standards"
+      ],
+      "resources": [],
+      "relatedReviews": false,
+      "recActionKey": null,
+      "pageLink": null
     }
   },
   "_note_recaction": "recActionKey is the sheet's REC ACTION (SUPER) value, which is a KEY into DEFAULT_RA_COPY in js/defect-cards.js — that module supplies the title (which may contain {count}), description, button label and icon. The sheet has no such copy; do not look for it there. Only 4 of the 11 tags carry a key, and 3 of those appear in the round-2 data.",
@@ -224,5 +402,6 @@
       "buttonLabel": "Take action"
     }
   },
-  "_note_recactions_copy": "recActions is lifted verbatim from DEFAULT_RA_COPY in js/defect-cards.js, so round 2 renders the breakdown without loading that module — its DBR-portal layout (category card with a left defect nav) is not what 2423:103908 draws. defect-cards.js is unchanged and still shared; round 2 simply does not use it. {count} is filled with the tag's distinct booking count."
+  "_note_recactions_copy": "recActions is lifted verbatim from DEFAULT_RA_COPY in js/defect-cards.js, so round 2 renders the breakdown without loading that module — its DBR-portal layout (category card with a left defect nav) is not what 2423:103908 draws. defect-cards.js is unchanged and still shared; round 2 simply does not use it. {count} is filled with the tag's distinct booking count.",
+  "_note_ts": "The 13 Trust and Safety rows added 18 Dec 2026 from the same sheet (SupEx Defects): no FAQ links, REC ACTION or PAGE LINK in the sheet for these, so resources is empty. English only; Spanish falls back."
 }

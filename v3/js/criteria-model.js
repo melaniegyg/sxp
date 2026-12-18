@@ -320,6 +320,9 @@
     const belowReviewGate = !s.review;
 
     const qualityTags = breakdown(a.quality_breakdown, a.dbr_tags, a);
+    // T&S tags behind a tag-rate failure, 2875:150879. The cards carry no
+    // booking count and no "Most common" chip — the node draws neither.
+    const tsTags = breakdown(a.ts_breakdown, a.ts_tag_records, a).map((e) => ({ ...e, count: null }));
     const pickupTags = breakdown(
       a.pickup_breakdown,
       a.pickup_problem_rate && a.pickup_problem_rate.applicable_records,
@@ -406,16 +409,34 @@
                     value: pct(a.ts_case_rate.rate),
                     sub: t("row.max", { v: I18N.num(a.ts_case_rate.bar * 100, 2, 2) + I18N.pctSuffix() }),
                   },
-                  // 3060:112311 (Melanie, 18 Dec 2026, chosen over the chart
-                  // and the bookings table): one row per case — the case
-                  // number and the activity date of its booking.
-                  tsCases: (a.ts_case_rate.cases || []).map((c) => ({
+                }
+              : {}),
+            // 3060:112311 (Melanie, 18 Dec 2026, chosen over the chart and
+            // the bookings table): one row per case — the case number and the
+            // activity date of its booking. Shown on ANY failing T&S row that
+            // has cases behind it, not just a case-rate failure (Melanie: "all
+            // the activities … if applicable") — e.g. Niagara Falls fails on
+            // tag rate but has two investigated cases. The rate tile above
+            // stays case-rate-only. The row renders the table only when failing.
+            ...(!exclusion && a.ts_case_rate && (a.ts_case_rate.cases || []).length
+              ? {
+                  tsCases: a.ts_case_rate.cases.map((c) => ({
                     caseNumber: c.case_number,
                     travel: fmtDate(c.travel_date, { weekday: "long", month: "short", day: "numeric", year: "numeric" }),
                   })),
                 }
               : {}),
-            ...(exclusion ? {} : { failDescription: tsCaseRateFail(a) || tsTagRateOnly(a)
+            // Tag-rate failure (rule C, case rate passing): the flagged T&S
+            // tags as cards, 2875:150879, with its own sentence. Only when
+            // the fixture carries tag detail (`ts_breakdown`).
+            ...(!exclusion && tsTagRateOnly(a) && !tsCaseRateFail(a) && tsTags.length
+              ? { tsTags }
+              : {}),
+            ...(exclusion ? {} : { failDescription: tsCaseRateFail(a)
+              ? t("row.ts.failTagRate")
+              : tsTagRateOnly(a) && a.ts_breakdown
+              ? t("row.ts.failTagFlags")
+              : tsTagRateOnly(a)
               ? t("row.ts.failTagRate")
               : a.ts_excluded_until
               ? t("row.ts.failSevereUntil", { date: fmtLong(a.ts_excluded_until) })
