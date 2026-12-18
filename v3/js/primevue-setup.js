@@ -34,7 +34,7 @@ export const SxpPreset = PV.definePreset(window.PrimeUIX.Themes.Lara, gygPreset)
 // underlined bar, which is what the page-level Performance tabs are.
 const COMPONENTS = [
   "Accordion", "AccordionPanel", "AccordionHeader", "AccordionContent",
-  "Button", "Card", "Column", "DataTable", "Dialog", "Menu", "Message", "Rating",
+  "Button", "Card", "Column", "DataTable", "Dialog", "Drawer", "Menu", "Message", "Rating",
   "Select", "SelectButton", "Tab", "TabList", "Tabs", "Tag",
 ];
 

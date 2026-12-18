@@ -7,27 +7,44 @@ import { createSupplierState, pageHref, initialMonth } from "./supplier-data.js"
 import { Onboarding, onboardingDone, markOnboardingDone } from "./onboarding.js";
 
 const { reactive } = window.Vue;
+const t = (key, vars) => window.SXP_I18N.t(key, vars);
 
 // The three cards name the same three sections the criteria page shows and the
 // same three chips the table uses. Names agree across all three as of
 // 2423:105656 / 2423:106930.
 // [icon, title key, description key] — copy is in js/i18n.js.
+// Banner opt 11, 3060:110477 (Melanie, 18 Dec 2026): a clean white card, the
+// three standards in a row with blue Compass icons (star, features /
+// certifications / shield-check, features / magnifier-bar-chart) exported
+// from that node. "Volume standards" replaces "Review count" here.
 const CRITERIA = [
-  ["star", "sec.review-count",
-   // NOTE(copy): this node keeps "new"; 2423:106930 and 2241:42264 drop it.
-   // Unresolved — see CLAUDE.md.
-   "ov.crit.reviews.d"],
-  ["shield-check", "sec.operational", "ov.crit.operational.d"],
-  // magnifier-bar-chart, not compass-magnifier: it is the sidebar's
-  // Performance icon, which is where this criterion's numbers come from.
-  // Settled by Melanie 2026-11-20.
-  //
-  // It is drawn on a 16px grid where the two compass icons beside it are
-  // 24px, which normally means mismatched weight. It happens not to here:
-  // the compass ring is 2 units of 24 and these bars are 1.333 of 16, so at
-  // the 20px both render at each comes to 1.667px. Re-check that if either
-  // icon is re-exported at a different size.
-  ["magnifier-bar-chart-ink", "sec.quality", "ov.crit.quality.d"],
+  ["star-blue", "sec.volume", "ov.crit.reviews.d"],
+  ["shield-check-blue", "sec.operational", "ov.crit.operational.d"],
+  ["magnifier-bar-chart-blue", "sec.quality", "ov.crit.quality.d"],
+];
+
+// What the standards drawer lists, per section: [label key, requirement].
+// Bars are the global ones from the criteria deck; destinations can only be
+// stricter, which the drawer's footnote says. The activity page binds each
+// row to that activity's own bar.
+const pctBar = (n) => window.SXP_I18N.num(n * 100, 1, 1) + window.SXP_I18N.pctSuffix();
+const STANDARDS = () => [
+  { icon: "star-blue", title: "sec.volume", rows: [
+    { label: t("row.reviews.label"), req: t("std.reviews"), desc: t("row.reviews.desc") },
+  ] },
+  { icon: "shield-check-blue", title: "sec.operational", rows: [
+    { label: t("row.cancel.label", { h: 24 }), req: t("std.cancel"), desc: t("row.cancel.desc") },
+    { label: t("row.ts.label"), req: t("std.ts"), desc: t("row.ts.desc") },
+  ] },
+  { icon: "magnifier-bar-chart-blue", title: "sec.quality", rows: [
+    { label: t("row.rating.label"), req: t("std.rating", { v: window.SXP_I18N.num(4.6, 2, 2) }), desc: t("row.rating.desc"),
+      // The destination note sits under Rating (Melanie, 18 Dec 2026), not
+      // at the foot of the drawer.
+      note: t("std.note") },
+    { label: t("row.complaints.label"), req: t("std.max", { v: pctBar(0.02) }), desc: t("row.complaints.desc") },
+    { label: t("row.pickup.label"), req: t("std.pickup", { v: pctBar(0.02) }), desc: t("row.pickup.desc") },
+    { label: t("row.cxl.label"), req: t("std.max", { v: pctBar(0.01) }), desc: t("row.cxl.desc") },
+  ] },
 ];
 
 // Badge status sorts by outcome, not by label (Melanie, 2026-12-14; both
@@ -61,9 +78,14 @@ const App = {
     // Shown on landing until finished or skipped once this session.
     onboarding: onboardingDone() ? null : "intro",
     obExiting: false,
+    // Learn more opens the standards drawer (PrimeVue Drawer, right). It used
+    // to reopen the onboarding takeover, which still shows on first visit.
+    standardsOpen: false,
   }),
   computed: {
     icons: () => ICONS,
+    // Resolved on render so it follows the language switch.
+    standards: () => STANDARDS(),
     preLaunch() { return this.month === "this"; },
     sup() { return this.model.sup; },
     months() {
@@ -162,25 +184,57 @@ const App = {
             <!-- Primary outlined: 2423:103426 gives border AND label as
                  #0071eb. Not the contrast severity, which is the navy pair.
                  (No backticks in here: the template is a backtick string.) -->
-            <!-- Reopens the onboarding at the takeover (2818:128084). -->
-            <Button outlined rounded @click="startOnboarding">
+            <!-- Opens the standards drawer (Melanie, 18 Dec 2026); it used to
+                 reopen the onboarding takeover (2818:128084). -->
+            <Button outlined rounded @click="standardsOpen = true">
               <span class="p-button-label">{{ t('ov.learnMore') }}</span>
               <span class="sx-btn-icon" v-html="icons.arrowRight"></span>
             </Button>
           </div>
-          <div class="sx-crit__cards">
-            <Card v-for="[icon, title, desc] in criteria" :key="title" class="sx-crit__card">
-              <template #content>
-                <img :src="'assets/icons/' + icon + '.svg'" alt="" width="20" height="20">
-                <div>
-                  <p class="sx-crit__card-t">{{ t(title) }}</p>
-                  <p class="sx-crit__card-d">{{ t(desc) }}</p>
-                </div>
-              </template>
-            </Card>
-          </div>
+          <!-- 3060:110486 "Key criteria banner / Clean card": plain items in
+               a row, no inner cards. -->
+          <ul class="sx-crit__list">
+            <li v-for="[icon, title, desc] in criteria" :key="title" class="sx-crit__item">
+              <img :src="'assets/icons/' + icon + '.svg'" alt="" width="20" height="20">
+              <div>
+                <p class="sx-crit__card-t">{{ t(title) }}</p>
+                <p class="sx-crit__card-d">{{ t(desc) }}</p>
+              </div>
+            </li>
+          </ul>
         </template>
       </Card>
+
+      <!-- The standards in detail. PrimeVue Drawer, right; header and close
+           button are ours (same xmark as the reviews dialog), not PrimeVue's
+           built-in header and PrimeIcons close. -->
+      <Drawer v-model:visible="standardsOpen" position="right" :show-close-icon="false"
+              class="sx-std" :style="{ width: '520px', maxWidth: '100vw' }">
+        <template #header>
+          <div class="sx-std__head">
+            <div>
+              <h2 class="sx-std__title">{{ t('ov.crit.title') }}</h2>
+              <p class="sx-std__sub">{{ t('ov.crit.sub') }}</p>
+            </div>
+            <button type="button" class="sx-rv__close" :aria-label="t('std.close')" @click="standardsOpen = false">
+              <img src="assets/icons/xmark-compact.svg" alt="" width="24" height="24">
+            </button>
+          </div>
+        </template>
+        <p class="sx-std__intro">{{ t('std.intro') }}</p>
+        <section v-for="sec in standards" :key="sec.title" class="sx-std__sec">
+          <h3 class="sx-std__h">
+            <img :src="'assets/icons/' + sec.icon + '.svg'" alt="" width="20" height="20">
+            {{ t(sec.title) }}
+          </h3>
+          <div v-for="r in sec.rows" :key="r.label" class="sx-std__row">
+            <p class="sx-std__label">{{ r.label }}</p>
+            <p class="sx-std__req">{{ r.req }}</p>
+            <p class="sx-std__desc">{{ r.desc }}</p>
+            <p v-if="r.note" class="sx-std__note">{{ r.note }}</p>
+          </div>
+        </section>
+      </Drawer>
 
       <p v-if="state.error" class="sx-lede">{{ state.error }}</p>
 

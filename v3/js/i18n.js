@@ -60,9 +60,21 @@
       "ov.crit.title": "Program criteria",
       "ov.crit.sub": "Calculated every month based on the last 6 months",
       "ov.learnMore": "Learn more",
-      "ov.crit.reviews.d": "At least 50 new reviews in this period",
+      "ov.crit.reviews.d": "At least 50 reviews",
       "ov.crit.operational.d": "24-hour cancellation and no safety issues",
-      "ov.crit.quality.d": "High customer rating and few complaints",
+      "ov.crit.quality.d": "Rating and complaint rates within range",
+      // Standards drawer, opened by Learn more (Melanie, 18 Dec 2026).
+      // Copy reviewed with the ui-copy skill; title, T&S line and footnote
+      // were Melanie's picks.
+      "std.intro": "On the 1st of every month, we check each activity against 3 standards, based on its last 6 months. Activities that meet all 3 get the badge for that month.",
+      "std.reviews": "At least 50 new reviews",
+      "std.cancel": "Required",
+      "std.ts": "No severe cases and no repeated investigations",
+      "std.rating": "{v} or higher",
+      "std.max": "{v} or lower",
+      "std.pickup": "{v} or lower, if your activity includes pickup",
+      "std.note": "The minimum rating can be higher, depending on your activity’s destination.",
+      "std.close": "Close",
       "ov.badgeStatus": "Badge status",
       "ov.filter.status": "Filter by badge status",
       "ov.filter.statusPh": "Select status",

@@ -27,6 +27,16 @@ earned and per-standard failure banners. The banner data
 (`badge.failBanners`, `sup.exclusion`) is still computed; flip the flag to
 bring them back.
 
+**Program criteria banner and standards drawer** (Melanie, 18 Dec 2026,
+3060:110477 "Banner opt -- 11"): the overview's criteria banner is now a
+clean white card with the three standards in a row and blue Compass icons
+(`*-blue.svg`, exported from that node). **Learn more opens a PrimeVue
+Drawer on the right** listing each standard's requirements — it no longer
+reopens the onboarding takeover, which still shows on first visit. The
+drawer's bars are the global ones (4.60 rating, 2.0% complaints and pickup,
+1.0% cancellation rate); a note under Rating says destinations can be stricter. New
+copy (`std.*` in `i18n.js`, English only) went through the ui-copy skill.
+
 **Onboarding** — `js/onboarding.js`, shown on `index.html` before the
 overview:
 
