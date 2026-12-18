@@ -49,6 +49,14 @@
       "supplierName": "Cosmic Attraction Tickets",
       "activities": 55,
       "badges": 1
+    },
+    {
+      "id": "crown-tours",
+      "file": "supplier-30741-crown-tours.json",
+      "supplierId": 30741,
+      "supplierName": "Crown Tours",
+      "activities": 60,
+      "badges": 5
     }
   ]
 }

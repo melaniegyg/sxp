@@ -205,6 +205,20 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   Guided Tour, 1351865). The biggest fixture by far (~790 KB); several
   activities fail rule C (activity-level T&S tag rate) and Belem Tower
   (1375011) fails the cancellation policy.
+- **Crown Tours (30741)**, `#crown-tours`, added 18 Dec 2026 for the AM
+  interviews, period **Jul 1 – Dec 17**: 60 activities across Rome, Venice,
+  Florence, Milan, Barcelona, Seville, Granada, Paris, Lisbon and Krakow.
+  52 in scope (8 tickets), 26 clear the review gate, 5 earn the badge
+  (Louvre 989157, Sagrada Familia 668448, Doge's Palace & New Prisons
+  988229, Borghese 445677, Rome golf cart 1099971). Useful misses: Seville
+  Cathedral (800561) fails only the custom cancellation policy; Vatican
+  (429439), Pantheon (493734) and Bridge of Sighs (607331) only rating; the
+  Colosseum flagship (195566, 34k bookings) cancellation policy plus
+  complaints 1.62% vs 1.5%; three Venice St Mark's activities (776596,
+  617827, 776737) fail rule C. ~1.5 MB, the largest fixture. Built with the
+  same method. Against the Dec 1 table refresh (Jun 1 – Nov 30), Bridge of
+  Sighs earned and Last Supper (602513) cleared the gate; the Jul 1 recompute
+  flips both.
 - **Atlantis The Palm (361851)**, `#atlantis`, added 15 Dec 2026, period
   **Jul 1 – Dec 14**: 10 Dubai activities, only 2 in scope (Lost World
   Aquarium diving; Waterpark Day Pass & Dolphin Kayak), both "Review count
