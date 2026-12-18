@@ -20,6 +20,13 @@ brand name in English ("Programa Gold Standard"). i18n keys and CSS classes
 still say `excellence`. The brand chip above the overview title is gone: the
 return-visit node (2818:127502) hides it.
 
+**All banners are hidden** (Melanie, 18 Dec 2026), to test whether the
+pages work without them: `SHOW_BANNERS = false` in `js/components.js`
+suppresses the overview's supplier exclusion banner and the activity page's
+earned and per-standard failure banners. The banner data
+(`badge.failBanners`, `sup.exclusion`) is still computed; flip the flag to
+bring them back.
+
 **Onboarding** — `js/onboarding.js`, shown on `index.html` before the
 overview:
 
@@ -208,6 +215,17 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   Guided Tour, 1351865). The biggest fixture by far (~790 KB); several
   activities fail rule C (activity-level T&S tag rate) and Belem Tower
   (1375011) fails the cancellation policy.
+- **Interviajes NY (137112)**, `#interviajes-ny`, added 18 Dec 2026 for the
+  AM interviews, period **Jul 1 – Dec 17**: 12 New York guided tours, all in
+  scope, standard cancellation policy, no badges. The four that clear the
+  review gate each fail on their own record: Washington DC (281597) misses
+  rating and complaints and fails T&S rules B and C; Harlem/Bronx/Queens
+  contrasts (281607) misses rating and complaints and fails rule C only;
+  Niagara Falls (280732) clears rating and complaints and fails only B and C
+  (its 2.56% pickup is ignored, `has_pickup` false); Dyker Heights (304118)
+  misses rating and fails rule C. The other 8 are under 50 reviews. The
+  clearest case of rule B being activity-level: the supplier's own figures
+  would fail B on every tour, but only 281597 and 280732 do.
 - **Crown Tours (30741)**, `#crown-tours`, added 18 Dec 2026 for the AM
   interviews, period **Jul 1 – Dec 17**: 60 activities across Rome, Venice,
   Florence, Milan, Barcelona, Seville, Granada, Paris, Lisbon and Krakow.
@@ -227,9 +245,9 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   Aquarium diving; Waterpark Day Pass & Dolphin Kayak), both "Review count
   not met" (3 and 4 reviews). The other 8 are tickets. No badges. Its
   Aquaventure Day Pass row (570397, ticketed) carries
-  `crit_ts_case_rate = false` while the supplier's other rows are true — at
-  odds with rule B being supplier-level; not visible on the page because
-  that activity is out of scope.
+  `crit_ts_case_rate = false` while the supplier's other rows are true —
+  expected, since rule B is activity-level (see below); not visible on the
+  page because that activity is out of scope.
 - **GetYourGuide France (1263)**, added 14 Dec 2026 at Melanie's request,
   period **Jul 1 – Dec 13**: 11 Paris activities, 6 earn the badge. Built
   by the same method as Split (below), with one difference: pickup records
@@ -311,7 +329,12 @@ Two separate issues:
    only 893244 is flagged. **Verified 4 Dec 2026 across the whole table:**
    `crit_ts_tag_rate = NOT (ts_tag_rate > 0.005 AND ts_tag_bookings >= 2)`
    holds on 201,310 / 201,310 rows; the supplier formula on only 170,017. Rule
-   C is now per activity. Rules A and B were not re-checked.
+   C is now per activity. **Rule B is activity-level too** (verified 18 Dec
+   2026): `crit_ts_case_rate = NOT (activity_weighted_case_rate > 0.0003 AND
+   activity_weighted_cases >= 2)` holds on 223,217 / 223,217 rows; the
+   supplier formula on only 211,062. So the build script's practice of taking
+   B straight from the table is right — tours of one supplier can differ on
+   it. Rule A was not re-checked.
 2. **Rule C's failure state is built, from 2162:10512** (4 Dec 2026). Until
    then the page fell back to the severe-case sentence and told this supplier
    it had *"a severe trust and safety case confirmed"* — false.

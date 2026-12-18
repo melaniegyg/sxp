@@ -39,13 +39,19 @@ export const ICONS = {
   // chip both in the page header (2423:103415) and in the table.
   compactBadge:
     '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10.8474 6.90216L7.4822 10.492L5.21267 8.55548L6.1863 7.41388L7.36696 8.42169L9.75271 5.87677L10.8474 6.90216Z" fill="currentColor"/><path d="M6.33474 1.65313C7.24797 0.717939 8.75258 0.717902 9.66579 1.65313L10.072 2.07012C10.2301 2.2318 10.4475 2.32177 10.6736 2.31915L11.2556 2.31231C12.5626 2.29674 13.6265 3.35988 13.6111 4.6668L13.6043 5.24884C13.6016 5.47513 13.6914 5.69326 13.8533 5.85138L14.2693 6.25763C15.2046 7.17086 15.2046 8.67545 14.2693 9.58868L13.8533 9.99493C13.6915 10.153 13.6017 10.3703 13.6043 10.5965L13.6111 11.1785C13.6267 12.4856 12.5627 13.5496 11.2556 13.534L10.6736 13.5272C10.4475 13.5245 10.2301 13.6144 10.072 13.7762L9.66579 14.1932C8.75263 15.1283 7.24799 15.1282 6.33474 14.1932L5.92849 13.7762C5.77038 13.6143 5.55225 13.5245 5.32595 13.5272L4.74392 13.534C3.43696 13.5494 2.37386 12.4855 2.38942 11.1785L2.39626 10.5965C2.39886 10.3703 2.3081 10.153 2.14626 9.99493L1.73024 9.58868C0.794995 8.67545 0.794995 7.17086 1.73024 6.25763L2.14626 5.85138C2.30818 5.69326 2.39896 5.47513 2.39626 5.24884L2.38942 4.6668C2.37404 3.35996 3.43706 2.29688 4.74392 2.31231L5.32595 2.31915C5.55223 2.32184 5.77038 2.23202 5.92849 2.07012L6.33474 1.65313ZM8.59255 2.70098C8.2679 2.36851 7.73268 2.36859 7.40798 2.70098L7.00173 3.11798C6.55704 3.57338 5.94483 3.82671 5.30837 3.81915L4.72634 3.81231C4.26163 3.80678 3.88391 4.18453 3.88942 4.64923L3.89626 5.23126C3.90384 5.86772 3.65047 6.47992 3.19509 6.92462L2.7781 7.33087C2.44561 7.65556 2.44559 8.19076 2.7781 8.51544L3.19509 8.92169C3.65037 9.36637 3.90384 9.97866 3.89626 10.615L3.88942 11.1971C3.88409 11.6616 4.26175 12.0395 4.72634 12.034L5.30837 12.0272C5.94483 12.0196 6.55704 12.2729 7.00173 12.7283L7.40798 13.1443C7.73267 13.4769 8.26786 13.4769 8.59255 13.1443L8.9988 12.7283C9.4435 12.2729 10.0557 12.0196 10.6922 12.0272L11.2742 12.034C11.7386 12.0393 12.1164 11.6615 12.1111 11.1971L12.1043 10.615C12.0967 9.97856 12.35 9.36639 12.8054 8.92169L13.2215 8.51544C13.554 8.19075 13.554 7.65556 13.2215 7.33087L12.8054 6.92462C12.35 6.47991 12.0967 5.86775 12.1043 5.23126L12.1111 4.64923C12.1166 4.18468 11.7387 3.80703 11.2742 3.81231L10.6922 3.81915C10.0558 3.82673 9.44349 3.57326 8.9988 3.11798L8.59255 2.70098Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>',
+  // Status icons, Figma 2827:129658 "Components -- Dec 14" (Melanie,
+  // 18 Dec 2026): Compass "status / circle-checkmark" and "control /
+  // circle-xmark-fill", both 24px instances with a 20px glyph inset 2px —
+  // hence viewBox -2 -2 24 24. currentColor: ink on passing rows, critical
+  // red on failing ones (round2.css .sx-row__icon), the same #1A2B49 and
+  // #C72A3D the export bakes in. The xmark is Figma's own path. The check
+  // is redrawn as strokes on the export's exact geometry (ring r9 w2, tick
+  // centreline w2) so the celebration can still draw the tick in.
+  // .sx-chk / .sx-tick are hooks for that animation (round2.css).
   met:
-    // .sx-chk / .sx-tick are hooks for the earned-badge celebration (round2.css).
-    '<svg class="sx-chk" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path class="sx-tick" d="M6.5 12.2l3.6 3.6 7.2-7.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    '<svg class="sx-chk" viewBox="-2 -2 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path class="sx-tick" d="M5.75 9.75l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
   notMet:
-    // x-square (Figma 2405:10): a 20px rounded square inside the 24 box,
-    // knocked-out x. Red via currentColor on failing rows (2827:129658).
-    '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="1.9" y="1.7" width="20.4" height="20.4" rx="2.9" fill="currentColor"/><path d="M9.4 9.2l5.4 5.4M14.8 9.2l-5.4 5.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>',
+    '<svg viewBox="-2 -2 24 24" width="24" height="24" aria-hidden="true"><path d="M10 0C15.5228 0 20 4.47715 20 10C20 15.5228 15.5228 20 10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0ZM10 8.5859L7.20703 5.79297L5.79297 7.20703L8.5859 10L5.79297 12.793L7.20703 14.207L10 11.4141L12.793 14.207L14.207 12.793L11.4141 10L14.207 7.20703L12.793 5.79297L10 8.5859Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>',
   external:
     '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 2h8v8M14 2L6.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11 10.5V14H2V5h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   // everyday-objects / sparks, from Figma 2588:100101; currentColor so it
@@ -796,14 +802,21 @@ export const SectionCard = {
   `,
 };
 
+// Banner test (Melanie, 18 Dec 2026): every banner hidden, to see whether
+// the pages work without them. Covers the overview's supplier exclusion
+// banner and the activity page's earned and failure banners. Set to true
+// to bring them all back.
+const SHOW_BANNERS = false;
+
 // ---------------------------------------------------------------
 // Supplier-level exclusion banner (overview), 2241:42264
 // ---------------------------------------------------------------
 // Red, no icon, Title 3 headline with the until-date, Body underneath.
 export const ExclusionBanner = {
   props: { exclusion: Object },
+  data: () => ({ show: SHOW_BANNERS }),
   template: `
-    <Message severity="error" :closable="false" class="sx-banner sx-banner--fail sx-banner--critical">
+    <Message v-if="show" severity="error" :closable="false" class="sx-banner sx-banner--fail sx-banner--critical">
       <p class="sx-banner__h">{{ exclusion.headline }}</p>
       <p class="sx-banner__b">{{ exclusion.body }}</p>
     </Message>
@@ -815,7 +828,9 @@ export const ExclusionBanner = {
 // ---------------------------------------------------------------
 export const BadgeBanner = {
   props: { badge: Object, tsExclusion: Boolean },
+  data: () => ({ show: SHOW_BANNERS }),
   template: `
+    <template v-if="show">
     <!-- 2848:133669 "card-october" (Melanie, 2026-12-15): maroon, a white
          Title 3 headline only, and the Gold Standard seal (image 8829)
          overlapping the top-right corner. The body line is gone. -->
@@ -836,5 +851,6 @@ export const BadgeBanner = {
         <p v-if="b.body" class="sx-banner__b">{{ b.body }}</p>
       </Message>
     </div>
+    </template>
   `,
 };

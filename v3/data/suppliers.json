@@ -57,6 +57,14 @@
       "supplierName": "Crown Tours",
       "activities": 60,
       "badges": 5
+    },
+    {
+      "id": "interviajes-ny",
+      "file": "supplier-137112-interviajes-ny.json",
+      "supplierId": 137112,
+      "supplierName": "Interviajes NY",
+      "activities": 12,
+      "badges": 0
     }
   ]
 }
