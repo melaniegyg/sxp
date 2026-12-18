@@ -633,7 +633,7 @@ export const DisruptionList = {
 // One criterion row
 // ---------------------------------------------------------------
 export const CriterionRow = {
-  components: { StatusIcon, DisruptionList },
+  components: { StatusIcon, DisruptionList, BookingChart },
   props: { row: Object, catalogue: Object },
   data: () => ({ showDetails: false }),
   computed: {
@@ -641,7 +641,10 @@ export const CriterionRow = {
     // What "See details" opens: the complaint breakdown, or (cancellation
     // rate, 2827:129852) the cancelled bookings.
     cancellations() { return this.row.cancellations || []; },
-    hasDetails() { return this.tags.length > 0 || this.cancellations.length > 0; },
+    // T&S case rate (2764:107822): Affected bookings by month. Only on a
+    // failing row — a passing T&S row has no tile and no toggle.
+    caseChart() { return this.failing && this.row.caseChart ? this.row.caseChart : null; },
+    hasDetails() { return this.tags.length > 0 || this.cancellations.length > 0 || !!this.caseChart; },
     // The failing variant REPLACES the description rather than appending to it
     // — the cancellation row's fail copy tells you what to do instead of
     // restating the rule.
@@ -719,6 +722,8 @@ export const CriterionRow = {
           <DisruptionList v-if="showDetails && tags.length"
                           :title="row.disruptionsTitle || t('row.complaints.top')"
                           :items="tags" :catalogue="catalogue" />
+          <BookingChart v-if="showDetails && caseChart" class="sx-bc--ts"
+                        :months="caseChart.months" :total="caseChart.total" />
           <!-- 2827:129852: "Cancelled bookings". The node's Booking
                reference column is left out — the fixtures are public. -->
           <div v-if="showDetails && cancellations.length" class="sx-cxl">

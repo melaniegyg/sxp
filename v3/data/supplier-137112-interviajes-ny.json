@@ -84,8 +84,8 @@
       "supplier_ts_tag_bookings": 61,
       "supplier_ts_tag_rate": 0.007654661814531309,
       "activity_valid_sev12_cases": 0,
-      "activity_weighted_cases": 4.0,
-      "activity_weighted_case_rate": 0.0012606366214939,
+      "activity_weighted_cases": 3.0,
+      "activity_weighted_case_rate": 0.0010084033613445378,
       "crit_in_scope": true,
       "crit_min_reviews": true,
       "crit_flexible_cancellation": true,
@@ -1568,7 +1568,40 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 3.0,
+        "rate": 0.0010084033613445378,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 3,
+        "monthly": [
+          {
+            "month": "2026-07",
+            "n": 0
+          },
+          {
+            "month": "2026-08",
+            "n": 1
+          },
+          {
+            "month": "2026-09",
+            "n": 1
+          },
+          {
+            "month": "2026-10",
+            "n": 1
+          },
+          {
+            "month": "2026-11",
+            "n": 0
+          },
+          {
+            "month": "2026-12",
+            "n": 0
+          }
+        ]
+      }
     },
     {
       "tour_id": 281607,
@@ -1616,7 +1649,7 @@
       "supplier_ts_tag_rate": 0.007654661814531309,
       "activity_valid_sev12_cases": 0,
       "activity_weighted_cases": 0.5,
-      "activity_weighted_case_rate": 0.0001994415636219,
+      "activity_weighted_case_rate": 0.00019809825673534074,
       "crit_in_scope": true,
       "crit_min_reviews": true,
       "crit_flexible_cancellation": true,
@@ -2921,7 +2954,40 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0.5,
+        "rate": 0.00019809825673534074,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 1,
+        "monthly": [
+          {
+            "month": "2026-07",
+            "n": 0
+          },
+          {
+            "month": "2026-08",
+            "n": 1
+          },
+          {
+            "month": "2026-09",
+            "n": 0
+          },
+          {
+            "month": "2026-10",
+            "n": 0
+          },
+          {
+            "month": "2026-11",
+            "n": 0
+          },
+          {
+            "month": "2026-12",
+            "n": 0
+          }
+        ]
+      }
     },
     {
       "tour_id": 280732,
@@ -2968,13 +3034,13 @@
       "supplier_ts_tag_bookings": 61,
       "supplier_ts_tag_rate": 0.007654661814531309,
       "activity_valid_sev12_cases": 0,
-      "activity_weighted_cases": 2.0,
-      "activity_weighted_case_rate": 0.0010917030567686,
+      "activity_weighted_cases": 1.0,
+      "activity_weighted_case_rate": 0.0006093845216331506,
       "crit_in_scope": true,
       "crit_min_reviews": true,
       "crit_flexible_cancellation": true,
       "crit_ts_no_severe_case": true,
-      "crit_ts_case_rate": false,
+      "crit_ts_case_rate": true,
       "crit_ts_tag_rate": false,
       "crit_defect_rate": true,
       "crit_pickup_rate": false,
@@ -3717,7 +3783,40 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 1.0,
+        "rate": 0.0006093845216331506,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 2,
+        "monthly": [
+          {
+            "month": "2026-07",
+            "n": 0
+          },
+          {
+            "month": "2026-08",
+            "n": 0
+          },
+          {
+            "month": "2026-09",
+            "n": 2
+          },
+          {
+            "month": "2026-10",
+            "n": 0
+          },
+          {
+            "month": "2026-11",
+            "n": 0
+          },
+          {
+            "month": "2026-12",
+            "n": 0
+          }
+        ]
+      }
     },
     {
       "tour_id": 304118,
@@ -3764,7 +3863,7 @@
       "supplier_ts_tag_bookings": 61,
       "supplier_ts_tag_rate": 0.007654661814531309,
       "activity_valid_sev12_cases": 0,
-      "activity_weighted_cases": 0.0,
+      "activity_weighted_cases": 0,
       "activity_weighted_case_rate": 0.0,
       "crit_in_scope": true,
       "crit_min_reviews": true,
@@ -3936,7 +4035,40 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "monthly": [
+          {
+            "month": "2026-07",
+            "n": 0
+          },
+          {
+            "month": "2026-08",
+            "n": 0
+          },
+          {
+            "month": "2026-09",
+            "n": 0
+          },
+          {
+            "month": "2026-10",
+            "n": 0
+          },
+          {
+            "month": "2026-11",
+            "n": 0
+          },
+          {
+            "month": "2026-12",
+            "n": 0
+          }
+        ]
+      }
     },
     {
       "tour_id": 287535,
@@ -3983,7 +4115,7 @@
       "supplier_ts_tag_bookings": 61,
       "supplier_ts_tag_rate": 0.007654661814531309,
       "activity_valid_sev12_cases": 0,
-      "activity_weighted_cases": 0.0,
+      "activity_weighted_cases": 0,
       "activity_weighted_case_rate": 0.0,
       "crit_in_scope": true,
       "crit_min_reviews": false,
@@ -4121,7 +4253,40 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "monthly": [
+          {
+            "month": "2026-07",
+            "n": 0
+          },
+          {
+            "month": "2026-08",
+            "n": 0
+          },
+          {
+            "month": "2026-09",
+            "n": 0
+          },
+          {
+            "month": "2026-10",
+            "n": 0
+          },
+          {
+            "month": "2026-11",
+            "n": 0
+          },
+          {
+            "month": "2026-12",
+            "n": 0
+          }
+        ]
+      }
     },
     {
       "tour_id": 818742,
@@ -4168,7 +4333,7 @@
       "supplier_ts_tag_bookings": 61,
       "supplier_ts_tag_rate": 0.007654661814531309,
       "activity_valid_sev12_cases": 0,
-      "activity_weighted_cases": 0.0,
+      "activity_weighted_cases": 0,
       "activity_weighted_case_rate": 0.0,
       "crit_in_scope": true,
       "crit_min_reviews": false,
@@ -4298,7 +4463,40 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "monthly": [
+          {
+            "month": "2026-07",
+            "n": 0
+          },
+          {
+            "month": "2026-08",
+            "n": 0
+          },
+          {
+            "month": "2026-09",
+            "n": 0
+          },
+          {
+            "month": "2026-10",
+            "n": 0
+          },
+          {
+            "month": "2026-11",
+            "n": 0
+          },
+          {
+            "month": "2026-12",
+            "n": 0
+          }
+        ]
+      }
     },
     {
       "tour_id": 395396,
@@ -4345,7 +4543,7 @@
       "supplier_ts_tag_bookings": 61,
       "supplier_ts_tag_rate": 0.007654661814531309,
       "activity_valid_sev12_cases": 0,
-      "activity_weighted_cases": 0.0,
+      "activity_weighted_cases": 0,
       "activity_weighted_case_rate": 0.0,
       "crit_in_scope": true,
       "crit_min_reviews": false,
@@ -4434,7 +4632,40 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "monthly": [
+          {
+            "month": "2026-07",
+            "n": 0
+          },
+          {
+            "month": "2026-08",
+            "n": 0
+          },
+          {
+            "month": "2026-09",
+            "n": 0
+          },
+          {
+            "month": "2026-10",
+            "n": 0
+          },
+          {
+            "month": "2026-11",
+            "n": 0
+          },
+          {
+            "month": "2026-12",
+            "n": 0
+          }
+        ]
+      }
     },
     {
       "tour_id": 1197731,
@@ -4481,7 +4712,7 @@
       "supplier_ts_tag_bookings": 61,
       "supplier_ts_tag_rate": 0.007654661814531309,
       "activity_valid_sev12_cases": 0,
-      "activity_weighted_cases": 0.0,
+      "activity_weighted_cases": 0,
       "activity_weighted_case_rate": 0.0,
       "crit_in_scope": true,
       "crit_min_reviews": false,
@@ -4562,7 +4793,40 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "monthly": [
+          {
+            "month": "2026-07",
+            "n": 0
+          },
+          {
+            "month": "2026-08",
+            "n": 0
+          },
+          {
+            "month": "2026-09",
+            "n": 0
+          },
+          {
+            "month": "2026-10",
+            "n": 0
+          },
+          {
+            "month": "2026-11",
+            "n": 0
+          },
+          {
+            "month": "2026-12",
+            "n": 0
+          }
+        ]
+      }
     },
     {
       "tour_id": 1366154,
@@ -4609,7 +4873,7 @@
       "supplier_ts_tag_bookings": 61,
       "supplier_ts_tag_rate": 0.007654661814531309,
       "activity_valid_sev12_cases": 0,
-      "activity_weighted_cases": 0.0,
+      "activity_weighted_cases": 0,
       "activity_weighted_case_rate": 0.0,
       "crit_in_scope": true,
       "crit_min_reviews": false,
@@ -4661,7 +4925,40 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "monthly": [
+          {
+            "month": "2026-07",
+            "n": 0
+          },
+          {
+            "month": "2026-08",
+            "n": 0
+          },
+          {
+            "month": "2026-09",
+            "n": 0
+          },
+          {
+            "month": "2026-10",
+            "n": 0
+          },
+          {
+            "month": "2026-11",
+            "n": 0
+          },
+          {
+            "month": "2026-12",
+            "n": 0
+          }
+        ]
+      }
     },
     {
       "tour_id": 808925,
@@ -4708,7 +5005,7 @@
       "supplier_ts_tag_bookings": 61,
       "supplier_ts_tag_rate": 0.007654661814531309,
       "activity_valid_sev12_cases": 0,
-      "activity_weighted_cases": 0.0,
+      "activity_weighted_cases": 0,
       "activity_weighted_case_rate": 0.0,
       "crit_in_scope": true,
       "crit_min_reviews": false,
@@ -4750,7 +5047,40 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "monthly": [
+          {
+            "month": "2026-07",
+            "n": 0
+          },
+          {
+            "month": "2026-08",
+            "n": 0
+          },
+          {
+            "month": "2026-09",
+            "n": 0
+          },
+          {
+            "month": "2026-10",
+            "n": 0
+          },
+          {
+            "month": "2026-11",
+            "n": 0
+          },
+          {
+            "month": "2026-12",
+            "n": 0
+          }
+        ]
+      }
     },
     {
       "tour_id": 696109,
@@ -4797,7 +5127,7 @@
       "supplier_ts_tag_bookings": 61,
       "supplier_ts_tag_rate": 0.007654661814531309,
       "activity_valid_sev12_cases": 0,
-      "activity_weighted_cases": 0.0,
+      "activity_weighted_cases": 0,
       "activity_weighted_case_rate": 0.0,
       "crit_in_scope": true,
       "crit_min_reviews": false,
@@ -4839,7 +5169,40 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "monthly": [
+          {
+            "month": "2026-07",
+            "n": 0
+          },
+          {
+            "month": "2026-08",
+            "n": 0
+          },
+          {
+            "month": "2026-09",
+            "n": 0
+          },
+          {
+            "month": "2026-10",
+            "n": 0
+          },
+          {
+            "month": "2026-11",
+            "n": 0
+          },
+          {
+            "month": "2026-12",
+            "n": 0
+          }
+        ]
+      }
     },
     {
       "tour_id": 1364880,
@@ -4886,7 +5249,7 @@
       "supplier_ts_tag_bookings": 61,
       "supplier_ts_tag_rate": 0.007654661814531309,
       "activity_valid_sev12_cases": 0,
-      "activity_weighted_cases": 0.0,
+      "activity_weighted_cases": 0,
       "activity_weighted_case_rate": 0.0,
       "crit_in_scope": true,
       "crit_min_reviews": false,
@@ -4928,12 +5291,46 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "monthly": [
+          {
+            "month": "2026-07",
+            "n": 0
+          },
+          {
+            "month": "2026-08",
+            "n": 0
+          },
+          {
+            "month": "2026-09",
+            "n": 0
+          },
+          {
+            "month": "2026-10",
+            "n": 0
+          },
+          {
+            "month": "2026-11",
+            "n": 0
+          },
+          {
+            "month": "2026-12",
+            "n": 0
+          }
+        ]
+      }
     }
   ],
   "period": {
     "start": "2026-07-01",
     "end": "2026-12-17",
     "rule": "July 1 to the latest data date, never more than the award period"
-  }
+  },
+  "_note_ts_case_rate": "Round 3 case-rate mock (18 Dec 2026): ts_case_rate and crit_ts_case_rate recomputed per activity for cases created 2026-07-01..2026-12-17 from testing.supply_analytics.sxp_ts_case. Weight per ticket: Valid 1, Uncertain but plausible 0.5, doubled for severity 1-2; fails when rate > 0.03% of the period's bookings AND weighted cases >= 2. This reproduces activity_weighted_cases for this supplier exactly on the table's Jun 1 - Nov 30 window, but only ~58% of non-zero rows warehouse-wide, so the rule is a best fit, not the confirmed formula. Affected bookings = distinct bookings with a weighted case, by travel month."
 }

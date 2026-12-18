@@ -225,7 +225,23 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   (its 2.56% pickup is ignored, `has_pickup` false); Dyker Heights (304118)
   misses rating and fails rule C. The other 8 are under 50 reviews. The
   clearest case of rule B being activity-level: the supplier's own figures
-  would fail B on every tour, but only 281597 and 280732 do.
+  would fail B on every tour, but only 281597 and 280732 do in the table.
+
+  **Case-rate failure mock** (Melanie, 18 Dec 2026, 2764:107822): rule B is
+  recomputed in the fixture (`ts_case_rate`, `_note_ts_case_rate`) for cases
+  created Jul 1 – Dec 17, from `testing.supply_analytics.sxp_ts_case`. Weight
+  per ticket: Valid 1, Uncertain but plausible 0.5, doubled for severity 1–2;
+  fails when the rate is over 0.03% of the period's bookings and weighted
+  cases ≥ 2. That rule reproduces this supplier's `activity_weighted_cases`
+  exactly (4.0 / 2.0 / 0.5 on Jun 1 – Nov 30) but only ~58% of non-zero rows
+  warehouse-wide — a best fit, not the confirmed formula. On Jul 1 – Dec 17
+  **Washington DC still fails** (3.0 weighted, 0.10%, 3 affected bookings
+  Aug/Sep/Oct) and is the page that shows the mock; **Niagara Falls now
+  passes B** (its Jun 29 valid case drops out, 1.0 weighted) and fails on
+  rule C alone. The T&S row then gets the metric tile (rate vs "0.03%
+  maximum") and "See details" opens Affected bookings by travel month,
+  reusing `BookingChart`. Only fixtures with a `ts_case_rate` block get it;
+  when B and C both fail, B's drawn state wins.
 - **Crown Tours (30741)**, `#crown-tours`, added 18 Dec 2026 for the AM
   interviews, period **Jul 1 – Dec 17**: 60 activities across Rome, Venice,
   Florence, Milan, Barcelona, Seville, Granada, Paris, Lisbon and Krakow.

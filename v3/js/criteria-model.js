@@ -24,6 +24,15 @@
     return a.crit_ts_tag_rate === false && a.crit_ts_no_severe_case !== false;
   }
 
+  // Rule B (investigated case rate) failure, 2764:107822 "Product -- T&S
+  // Activity - Case rate" (Melanie, 18 Dec 2026). Drawn only when the fixture
+  // carries a recomputed `ts_case_rate` block — today only Interviajes NY.
+  // A severe case (rule A) still takes precedence; when B and C both fail,
+  // B's drawn state wins because it has the metric and chart.
+  function tsCaseRateFail(a) {
+    return !!a.ts_case_rate && a.crit_ts_case_rate === false && a.crit_ts_no_severe_case !== false;
+  }
+
   // Every supplier-facing string comes from js/i18n.js. Strings are resolved
   // when build() / buildSupplier() run, so a page rebuilds the model after
   // switching language.
@@ -85,6 +94,10 @@
   // nothing in sxp_activity_criteria carries this bar or a flag for it.
   const CANCEL_RATE_BAR = 0.01;
   const cancelRateOk = (a) => (a.non_fm_cxl_rate || 0) <= CANCEL_RATE_BAR;
+  const cxlRateText = (n) => {
+    const s = pct(n);
+    return /^0([.,]0+)?\D*$/.test(s) ? pct(0) : s.replace(/^0(?=[.,]\d)/, "");
+  };
 
   const fmtDate = (iso, opts) =>
     new Date(iso + "T00:00:00Z").toLocaleDateString(I18N.locale(), {
@@ -384,7 +397,27 @@
             //
             // Round 3: rule C (tag rate) now has its own sentence, the body of
             // 2162:10512. A severe case (rule A) still takes precedence.
-            ...(exclusion ? {} : { failDescription: tsTagRateOnly(a)
+            // Case-rate failure: the metric tile (rate vs the 0.03% bar) and
+            // "See details" opening Affected bookings by travel month. The
+            // bar needs two decimals, which maxText() would round to 0.0%.
+            ...(!exclusion && tsCaseRateFail(a)
+              ? {
+                  metric: {
+                    value: pct(a.ts_case_rate.rate),
+                    sub: t("row.max", { v: I18N.num(a.ts_case_rate.bar * 100, 2, 2) + I18N.pctSuffix() }),
+                  },
+                  caseChart: {
+                    total: a.ts_case_rate.affected_bookings,
+                    months: a.ts_case_rate.monthly.map((m) => ({
+                      key: m.month,
+                      label: fmtDate(m.month + "-01", { day: undefined, month: "short" }),
+                      full: fmtDate(m.month + "-01", { day: undefined, month: "short", year: "numeric" }),
+                      n: m.n,
+                    })),
+                  },
+                }
+              : {}),
+            ...(exclusion ? {} : { failDescription: tsCaseRateFail(a) || tsTagRateOnly(a)
               ? t("row.ts.failTagRate")
               : a.ts_excluded_until
               ? t("row.ts.failSevereUntil", { date: fmtLong(a.ts_excluded_until) })
@@ -458,7 +491,9 @@
             status: status(cancelRateOk(a)),
             // Under 1% it drops the leading zero: ".05%", not "0.05%"
             // (Melanie, 2026-12-14). This row only.
-            metric: { value: pct(a.non_fm_cxl_rate).replace(/^0(?=[.,]\d)/, ""), sub: maxText(CANCEL_RATE_BAR) },
+            // A rate that rounds to zero reads "0%", never ".00%" (Melanie,
+            // 2026-12-18) — e.g. 1 cancellation on several thousand bookings.
+            metric: { value: cxlRateText(a.non_fm_cxl_rate), sub: maxText(CANCEL_RATE_BAR) },
             bannerReason: t("row.cxl.reason"),
             cancellations: (a.cancellations || []).map((c) => ({
               ...c,
