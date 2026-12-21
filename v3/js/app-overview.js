@@ -74,6 +74,11 @@ const App = {
     criteria: CRITERIA,
     filterStatus: null,
     filterProduct: null,
+    filterMonthStatus: null,
+    // Prototype-only A/B toggle for the two-month table. A = 3125:44354
+    // (T&S and the policy separate), B = 3125:52471 (both merged into a red
+    // "Operations not passing", quality amber in both columns).
+    monthVariant: (() => { try { return sessionStorage.getItem("sxp-months-variant") || "a"; } catch (e) { return "a"; } })(),
     // Onboarding (2818:126085): "intro" → "ready" → null (the overview).
     // Shown on landing until finished or skipped once this session.
     onboarding: onboardingDone() ? null : "intro",
@@ -88,14 +93,43 @@ const App = {
     standards: () => STANDARDS(),
     preLaunch() { return this.month === "this"; },
     sup() { return this.model.sup; },
-    // Two-month layout (3060:110882): This month and Next month side by side
-    // replace the month toggle, and the status filter goes — the one select
-    // left narrows by product.
+    // Two-month layout (3060:110882, revised 3125:44354): This month and Next
+    // month side by side replace the month toggle. The badge-status filter
+    // matches a row when EITHER month has that status.
     twoMonths() { return !!(this.sup && this.sup.layout === "months"); },
+    // Version B folds Trust & safety and the policy into one "ops" status,
+    // re-ranked so the column still sorts badge outward.
+    variantRows() {
+      const rows = this.sup ? this.sup.eligible : [];
+      if (this.monthVariant !== "b") return rows.map((r) => ({ ...r }));
+      const ops = { id: "ops", label: this.t("mchip.ops") };
+      const map = (c) => (c && (c.id === "ts" || c.id === "operations") ? ops : c);
+      const RANK = { excellence: 0, quality: 1, ops: 2, excluded: 2, reviews: 3 };
+      const rank = (c) => (c ? RANK[c.id] : 9);
+      return rows.map((r) => {
+        const thisChip = map(r.thisChip), nextChip = map(r.nextChip);
+        return { ...r, thisChip, nextChip, thisRank: rank(thisChip), nextRank: rank(nextChip) };
+      });
+    },
     monthRows() {
-      return (this.sup ? this.sup.eligible : []).filter(
-        (r) => !this.filterProduct || r.tourId === this.filterProduct
-      ).map((r) => ({ ...r }));
+      const st = this.filterMonthStatus;
+      return this.variantRows.filter(
+        (r) => (!this.filterProduct || r.tourId === this.filterProduct) &&
+          (!st || (r.thisChip && r.thisChip.id === st) || (r.nextChip && r.nextChip.id === st))
+      );
+    },
+    // Only statuses this supplier has in either month, badge outward.
+    monthStatusOptions() {
+      const seen = new Map();
+      this.variantRows.forEach((r) => {
+        [r.thisChip, r.nextChip].forEach((c) => { if (c && !seen.has(c.id)) seen.set(c.id, c.label); });
+      });
+      const ORDER = ["excellence", "quality", "operations", "ops", "excluded", "ts", "reviews"];
+      return [...seen].sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]))
+        .map(([value, label]) => ({ value, label }));
+    },
+    monthVariants() {
+      return [{ label: "Version A", value: "a" }, { label: "Version B", value: "b" }];
     },
     months() {
       return [
@@ -141,6 +175,10 @@ const App = {
     // The select is disabled then; clear any choice carried in from Next month
     // so the table is not silently filtered by an invisible control.
     preLaunch(v) { if (v) this.filterStatus = null; },
+    monthVariant(v) {
+      this.filterMonthStatus = null;
+      try { sessionStorage.setItem("sxp-months-variant", v); } catch (e) {}
+    },
   },
   methods: {
     startOnboarding() { this.onboarding = "intro"; window.scrollTo(0, 0); },
@@ -254,11 +292,24 @@ const App = {
         <ExclusionBanner v-if="sup.exclusion" :exclusion="sup.exclusion" />
         <h2 class="sx-h2">{{ t('ov.badgeStatus') }}</h2>
         <template v-if="twoMonths">
+          <!-- Prototype-only: compare the two table versions. Not a product control. -->
+          <div class="sx-proto-toggle">
+            <span class="sx-proto-toggle__label">Prototype</span>
+            <SelectButton v-model="monthVariant" :options="monthVariants" optionLabel="label"
+                          optionValue="value" :allowEmpty="false" class="sx-months" />
+          </div>
           <div class="sx-filters">
             <div class="sx-filters__controls">
-              <Select v-model="filterProduct" :options="productOptions" optionLabel="label"
-                      optionValue="value" :placeholder="t('ov.filter.productPh')" showClear
-                      :aria-label="t('ov.filter.product')" class="sx-mselect" />
+              <label class="sx-select">
+                <span class="sx-select__label">{{ t('ov.filter.product') }}</span>
+                <Select v-model="filterProduct" :options="productOptions" optionLabel="label"
+                        optionValue="value" :placeholder="t('ov.filter.productPh')" showClear fluid />
+              </label>
+              <label class="sx-select">
+                <span class="sx-select__label">{{ t('ov.filter.badge') }}</span>
+                <Select v-model="filterMonthStatus" :options="monthStatusOptions" optionLabel="label"
+                        optionValue="value" :placeholder="t('ov.filter.badgePh')" showClear fluid />
+              </label>
             </div>
           </div>
           <!-- View details opens the activity page on Next month, the
@@ -269,13 +320,13 @@ const App = {
               <template #header>
                 <span class="sx-mhead">{{ t('months.this') }}<span class="sx-mhead__range">{{ sup.ranges && sup.ranges.this }}</span></span>
               </template>
-              <template #body="{ data }"><MonthTag :chip="data.thisChip" :tip="data.thisTip" /></template>
+              <template #body="{ data }"><MonthTag :chip="data.thisChip" :tip="data.thisTip" :plain="monthVariant === 'a'" /></template>
             </Column>
             <Column sortField="nextRank" sortable style="width:180px">
               <template #header>
                 <span class="sx-mhead">{{ t('months.next') }}<span class="sx-mhead__range">{{ sup.ranges && sup.ranges.next }}</span></span>
               </template>
-              <template #body="{ data }"><MonthTag :chip="data.nextChip" :tip="data.nextTip" /></template>
+              <template #body="{ data }"><MonthTag :chip="data.nextChip" :tip="data.nextTip" :plain="monthVariant === 'a'" /></template>
             </Column>
             <Column style="width:134px" bodyClass="sx-t__act">
               <template #body="{ data }">

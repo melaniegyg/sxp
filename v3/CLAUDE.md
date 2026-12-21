@@ -241,21 +241,42 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   the **two-month overview** experiment, Figma 3060:110882. Its file
   (`supplier-219-circle-line-months.json`) is the `#circle-line` data with
   `layout: "months"` and a `this_month` block. That layout swaps the month
-  toggle and status filter for one product select and a table with **This
-  month** and **Next month** columns side by side:
+  toggle for a table with **This month** and **Next month** columns side by
+  side, under two labelled selects, "Filter by product" and "Badge status"
+  (revised to 3125:44354 on 21 Dec):
   - **This month** = the **December** award, recomputed by the same method
     over **Jun 1 – Nov 30** (`this_month.activities`, full rows, with
     `award_date` 2026-12-01).
   - **Next month** = the **January** award previewed on Jul 1 – Dec 17, and
     it drives every activity page ("View details" opens Next month).
   - **Status cascade is most severe first** (Melanie, 18 Dec), so it differs
-    from `chipFor`: Trust & safety issue → Operations not passing (the
-    policy) → Not enough reviews → Quality not passing. Reviews still beats
+    from `chipFor`: Trust & safety issue → Cancellation policy not passing
+    (was "Operations not passing" until 3125:44354) → Not enough reviews →
+    Quality not passing. A supplier-level exclusion (review manipulation)
+    keeps the generic "Operational standards not met" label instead, as id
+    `excluded`; no fixture has one. Reviews still beats
     quality, because the activity page withholds quality below the gate.
   - **Sorting** goes from the badge outward: Gold Standard, quality,
     operations, T&S, reviews.
-  - **Styling:** "Not enough reviews" is plain text, T&S is the red tag with
-    the triangle icon, and quality and operations are amber. The headers
+  - **Styling (3125:44354):** This month: "Not enough reviews" is plain
+    text and T&S is the red tag with the triangle icon. **Version A has no
+    amber tags at all** (Melanie, 21 Dec): quality and "Cancellation policy
+    not passing" are plain text in both columns, so only Gold Standard and
+    T&S are tags (`MonthTag`'s `plain` prop on both columns).
+  - **Version A / Version B toggle** (prototype-only, dashed box above the
+    filters, remembered in sessionStorage `sxp-months-variant`, default A).
+    A is everything above (3125:44354). **B is 3125:52471:** Trust & safety
+    and the cancellation policy merge into one red **"Operations not
+    passing"** tag (id `ops`, no icon); quality is an amber tag in **both**
+    columns; "Not enough reviews" stays plain; Gold Standard unchanged. B
+    re-ranks the sort (Gold, quality, operations, reviews) and the filter
+    offers the merged status. Switching resets the status filter. Tooltips
+    are the same in both, so B's tooltip still says which of T&S or the
+    policy failed. The design's Portuguese/German cells are length tests;
+    copy stays English.
+  - **Badge status filter** lists only statuses the supplier has in either
+    month, badge outward, and keeps a row when **either** month matches.
+    The design doesn't say which month it filters; "either" is an assumption. The headers
     carry each month's date range without the year ("Jun 1 – Nov 30").
   - **Hovering or focusing a tag** opens a tooltip (`monthTip` in
     `criteria-model.js`). It lists every standard missed that month with

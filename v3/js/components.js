@@ -126,7 +126,13 @@ const WARN_ICON =
   '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 15.5a1 1 0 110 2 1 1 0 010-2zM13 14.5h-2V10h2v4.5z" fill="currentColor"/><path fill-rule="evenodd" d="M10.6957 3.7748c.5745-1.0139 2.0347-1.0139 2.6093 0l8.4922 14.9853c.5666 1-.1554 2.2403-1.3047 2.2403H3.5082c-1.1492 0-1.8713-1.2403-1.3047-2.2403L10.6957 3.7748zM4.3666 19h15.2675L12 5.5287 4.3666 19z" fill="currentColor"/></svg>';
 
 export const MonthTag = {
-  props: { chip: Object, tip: String },
+  // `plain` (Next month column, 3125:44354): only Gold Standard and Trust &
+  // safety keep a tag; quality drops to plain text too. Reviews and the
+  // cancellation policy are plain text in both columns (Melanie, 21 Dec).
+  // Version B (3125:52471): "ops" = T&S or the policy, a red tag, no icon;
+  // quality amber in both columns. Version A has no amber tags at all —
+  // `plain` is set on both columns there (Melanie, 21 Dec).
+  props: { chip: Object, tip: String, plain: Boolean },
   computed: {
     icons: () => ICONS,
     warn: () => WARN_ICON,
@@ -142,7 +148,8 @@ export const MonthTag = {
     <Tag v-else-if="chip.id === 'ts'" :value="chip.label" severity="danger" class="sx-tag--earned">
       <template #icon><span class="sx-tag__icon" v-html="warn"></span></template>
     </Tag>
-    <span v-else-if="chip.id === 'reviews'" class="sx-mtag-text">{{ chip.label }}</span>
+    <Tag v-else-if="chip.id === 'ops'" :value="chip.label" severity="danger" />
+    <span v-else-if="chip.id === 'reviews' || chip.id === 'operations' || plain" class="sx-mtag-text">{{ chip.label }}</span>
     <Tag v-else-if="chip" :value="chip.label" severity="warn" />
     </span>
   `,

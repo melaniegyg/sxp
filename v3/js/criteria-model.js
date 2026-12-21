@@ -228,11 +228,14 @@
   // policy, then reviews, then quality. Reviews still beat quality: below
   // the review gate the activity page withholds quality metrics, so
   // "Quality not passing" there would link to a page that declines to back it.
-  // "reviews" renders as plain text rather than a tag, per the design.
+  // "reviews" renders as plain text rather than a tag, per the design; in the
+  // Next month column so do quality and the policy (3125:44354).
   const monthChip = (id) => ({ id, label: t(id === "excellence" ? "chip.excellence" : "mchip." + id) });
   function monthChipFor(a, exclusion) {
     if (!a || !a.crit_in_scope) return null;
-    if (exclusion) return monthChip("operations");
+    // Review manipulation (2241:42264) is not a cancellation-policy miss, so
+    // it keeps the generic operational label rather than the policy one.
+    if (exclusion) return { id: "excluded", label: t("chip.operations") };
     const s = sectionStatus(a);
     if (!(a.crit_ts_no_severe_case && a.crit_ts_case_rate && a.crit_ts_tag_rate)) return monthChip("ts");
     if (!a.crit_flexible_cancellation) return monthChip("operations");
@@ -684,7 +687,7 @@
     // Sort rank, not cascade order: the overview's settled sort (2026-12-14)
     // runs from the badge outward — Gold Standard, quality, operations (T&S
     // was part of operations), then too few reviews.
-    const SORT = { excellence: 0, quality: 1, operations: 2, ts: 3, reviews: 4 };
+    const SORT = { excellence: 0, quality: 1, operations: 2, excluded: 2, ts: 3, reviews: 4 };
     const rank = (c) => (c ? SORT[c.id] : 9);
     const rows = (file.activities || []).map((a) => ({
       tourId: a.tour_id,

@@ -80,6 +80,8 @@
       "ov.filter.statusPh": "Select status",
       "ov.filter.product": "Filter by product",
       "ov.filter.productPh": "All products",
+      "ov.filter.badge": "Badge status",
+      "ov.filter.badgePh": "All statuses",
       "ov.col.product": "Product",
       "ov.col.status": "Badge status",
       "ov.col.reason": "Reason",
@@ -131,7 +133,8 @@
       "chip.quality": "Quality standards not met",
       // Two-month overview, 3060:110882 (English only, no es strings).
       "mchip.ts": "Trust & safety issue",
-      "mchip.operations": "Operations not passing",
+      "mchip.operations": "Cancellation policy not passing",
+      "mchip.ops": "Operations not passing",
       "mchip.reviews": "Not enough reviews",
       "mchip.quality": "Quality not passing",
       "tip.earned.this": "Earned the badge for {month}",
