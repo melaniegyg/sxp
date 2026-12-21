@@ -129,6 +129,22 @@
       "chip.reviews": "Review count not met",
       "chip.operations": "Operational standards not met",
       "chip.quality": "Quality standards not met",
+      // Two-month overview, 3060:110882 (English only, no es strings).
+      "mchip.ts": "Trust & safety issue",
+      "mchip.operations": "Operations not passing",
+      "mchip.reviews": "Not enough reviews",
+      "mchip.quality": "Quality not passing",
+      "tip.earned.this": "Earned the badge for {month}",
+      "tip.earned.next": "On track for the {month} badge",
+      "tip.meetsAll": "Meets all 3 standards.",
+      "tip.miss.this": "Why it didn’t get the badge for {month}",
+      "tip.miss.next": "What’s keeping it from the {month} badge",
+      "tip.reviews": "{n} of {min} reviews",
+      "tip.policy": "Not offered",
+      "tip.tsSevere": "Confirmed severe case",
+      "tip.tsCases": "Repeated investigated cases",
+      "tip.tsFlags": "Issues flagged by customers",
+      "tip.gate": "Quality is checked once the activity has {min} reviews.",
 
       // --- Activity page -----------------------------------------
       "act.back": "Back",

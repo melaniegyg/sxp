@@ -107,6 +107,8 @@
     });
   const fmtShort = (iso) => fmtDate(iso, { month: "short", year: "numeric" });
   const fmtLong = (iso) => fmtDate(iso, { month: "long", year: "numeric" });
+  const noYear = (iso) => fmtDate(iso, { month: "short" });
+  const shortRange = (p) => noYear(p.start) + " – " + noYear(p.end);
   const fmtMonth = (iso) =>
     new Date(iso + "T00:00:00Z").toLocaleDateString(I18N.locale(), { month: "long", timeZone: "UTC" });
 
@@ -220,6 +222,57 @@
     return chip("excellence");
   }
 
+  // --- Two-month overview (3060:110882) -----------------------
+  // A different cascade from chipFor, chosen for this layout (Melanie,
+  // 18 Dec 2026): MOST SEVERE first — Trust & safety, then the cancellation
+  // policy, then reviews, then quality. Reviews still beat quality: below
+  // the review gate the activity page withholds quality metrics, so
+  // "Quality not passing" there would link to a page that declines to back it.
+  // "reviews" renders as plain text rather than a tag, per the design.
+  const monthChip = (id) => ({ id, label: t(id === "excellence" ? "chip.excellence" : "mchip." + id) });
+  function monthChipFor(a, exclusion) {
+    if (!a || !a.crit_in_scope) return null;
+    if (exclusion) return monthChip("operations");
+    const s = sectionStatus(a);
+    if (!(a.crit_ts_no_severe_case && a.crit_ts_case_rate && a.crit_ts_tag_rate)) return monthChip("ts");
+    if (!a.crit_flexible_cancellation) return monthChip("operations");
+    if (!s.review) return monthChip("reviews");
+    if (!s.quality) return monthChip("quality");
+    return monthChip("excellence");
+  }
+
+  // Hover detail for a two-month tag: EVERY standard the activity misses that
+  // month with its value against the bar, not just the one the tag names.
+  // Below the review gate quality stays withheld, as on the activity page.
+  // HTML for a PrimeVue tooltip with escape off — every string is ours, but
+  // escaped anyway.
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function monthTip(a, awardIso, preview) {
+    if (!a || !a.crit_in_scope) return "";
+    const month = fmtMonth(awardIso);
+    const misses = [];
+    const add = (label, value) => misses.push([label, value]);
+    if (!a.crit_ts_no_severe_case) add(t("row.ts.label"), t("tip.tsSevere"));
+    if (!a.crit_ts_case_rate) add(t("row.ts.label"), t("tip.tsCases"));
+    if (!a.crit_ts_tag_rate) add(t("row.ts.label"), t("tip.tsFlags"));
+    if (!a.crit_flexible_cancellation) add(t("row.cancel.label", { h: 24 }), t("tip.policy"));
+    const gate = !!a.crit_min_reviews;
+    if (!gate) add(t("row.reviews.label"), t("tip.reviews", { n: I18N.num(a.reviews_in_window || 0, 0, 0), min: MIN_REVIEWS }));
+    if (gate) {
+      if (!a.crit_rating) add(t("row.rating.label"), I18N.num(Math.floor((a.rating_in_window || 0) * 100 + 1e-9) / 100, 2, 2) + " (" + minText(a.rating_bar) + ")");
+      if (!a.crit_defect_rate) add(t("row.complaints.label"), pct(a.quality_defect_rate) + " (" + maxText(a.defect_rate_bar) + ")");
+      if (a.has_pickup && !a.crit_pickup_rate) add(t("row.pickup.label"), pct(a.pickup_defect_rate) + " (" + maxText(a.defect_rate_bar) + ")");
+      if (!cancelRateOk(a)) add(t("row.cxl.label"), pct(a.non_fm_cxl_rate) + " (" + maxText(CANCEL_RATE_BAR) + ")");
+    }
+    if (!misses.length) {
+      return '<p class="sx-tip__h">' + esc(t(preview ? "tip.earned.next" : "tip.earned.this", { month })) + "</p>" +
+        "<p>" + esc(t("tip.meetsAll")) + "</p>";
+    }
+    return '<p class="sx-tip__h">' + esc(t(preview ? "tip.miss.next" : "tip.miss.this", { month })) + "</p>" +
+      '<ul class="sx-tip__list">' + misses.map(([l, v]) => "<li><b>" + esc(l) + ":</b> " + esc(v) + "</li>").join("") + "</ul>" +
+      (gate ? "" : '<p class="sx-tip__note">' + esc(t("tip.gate", { min: MIN_REVIEWS })) + "</p>");
+  }
+
   // --- Ineligibility ------------------------------------------
   // `crit_in_scope` is exactly "not a ticket, transfer or trip enhancer",
   // verified against the whole table. Read the flag, never the categories:
@@ -315,7 +368,10 @@
   }
 
   // `exclusion` is the supplier file's `supplier_exclusion`, or null.
-  function build(a, exclusion = null) {
+  // `opts.awardDate` overrides the award the page describes — the two-month
+  // scenario's This month tab is the December award, not January's.
+  function build(a, exclusion = null, opts = {}) {
+    const AWARD = opts.awardDate || AWARD_DATE;
     const s = sectionStatus(a);
     const belowReviewGate = !s.review;
 
@@ -611,8 +667,8 @@
         blockedByCityBar: !exclusion && !earnedBadge(a) && earnedBadge(a, true),
         city: a.home_city,
         cityStep: a.destination_step,
-        awardDate: fmtLong(AWARD_DATE),
-        awardMonth: fmtMonth(AWARD_DATE),
+        awardDate: fmtLong(AWARD),
+        awardMonth: fmtMonth(AWARD),
         failBanners,
       },
       period: { text: periodText(a), awardRange: awardRange(a), ...periodOf(a) },
@@ -622,17 +678,38 @@
 
   // --- Supplier view (the overview page) ----------------------
   function buildSupplier(file) {
+    const ex = file.supplier_exclusion || null;
+    // `this_month` holds the previous award's criteria flags, keyed by tour.
+    const prev = new Map(((file.this_month && file.this_month.activities) || []).map((p) => [p.tour_id, p]));
+    // Sort rank, not cascade order: the overview's settled sort (2026-12-14)
+    // runs from the badge outward — Gold Standard, quality, operations (T&S
+    // was part of operations), then too few reviews.
+    const SORT = { excellence: 0, quality: 1, operations: 2, ts: 3, reviews: 4 };
+    const rank = (c) => (c ? SORT[c.id] : 9);
     const rows = (file.activities || []).map((a) => ({
       tourId: a.tour_id,
       title: a.activity_title,
       inScope: a.crit_in_scope,
-      chip: chipFor(a, file.supplier_exclusion || null),
+      chip: chipFor(a, ex),
+      thisChip: monthChipFor(prev.get(a.tour_id), ex),
+      nextChip: monthChipFor(a, ex),
+      thisTip: file.this_month ? monthTip(prev.get(a.tour_id), file.this_month.award_date || AWARD_DATE, false) : "",
+      nextTip: monthTip(a, AWARD_DATE, true),
+      get thisRank() { return rank(this.thisChip); },
+      get nextRank() { return rank(this.nextChip); },
       reason: t("ineligible.reason"),
       activity: a,
     }));
     return {
       supplierId: file.supplier_id,
       supplierName: file.supplier_name,
+      // "months" switches the overview to the two-column layout.
+      layout: file.layout || null,
+      // Under the two-month table's column headers, dates without the year: "Jun 1 – Nov 30".
+      ranges: file.layout === "months" ? {
+        this: file.this_month && file.this_month.period ? shortRange(file.this_month.period) : "",
+        next: shortRange(periodOf(file)),
+      } : null,
       period: { text: periodText(file), ...periodOf(file) },
       awardDate: fmtLong(AWARD_DATE),
       awardMonth: fmtMonth(AWARD_DATE),

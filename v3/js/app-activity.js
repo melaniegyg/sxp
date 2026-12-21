@@ -125,7 +125,7 @@ const PromoPanel = {
 const App = {
   components: { AppShell, SectionCard, BadgeBanner, PromoPanel },
   setup() {
-    const model = reactive({ activity: null, catalogue: {}, catalogueEs: {} });
+    const model = reactive({ activity: null, activityThis: null, catalogue: {}, catalogueEs: {} });
 
     // Awaited at render time, not assigned on arrival — the supplier fetch can
     // win the race and render an empty breakdown otherwise.
@@ -148,6 +148,14 @@ const App = {
       const a = list.find((x) => x.tour_id === tourId) || list[0];
       if (!a) return;
       model.activity = window.SXP.build(a, file.supplier_exclusion || null);
+      // Two-month scenario (layout "months"): This month is the December
+      // award, built from the file's own this_month rows, instead of the
+      // pre-launch promo. Every other supplier keeps the promo.
+      const tm = file.layout === "months" && file.this_month;
+      const prev = tm && (tm.activities || []).find((x) => x.tour_id === a.tour_id);
+      model.activityThis = prev
+        ? window.SXP.build(prev, file.supplier_exclusion || null, { awardDate: tm.award_date })
+        : null;
       document.title = window.SXP_I18N.t("doc.title", { name: model.activity.activityTitle });
     });
     init();
@@ -158,7 +166,10 @@ const App = {
   // …unless "View details" was clicked on This month, which carries over.
   data: () => ({ month: initialMonth(), celebrating: false, forced: false, locked: LOCKED }),
   computed: {
-    act() { return this.model.activity; },
+    // The activity for the tab on screen: December on This month in the
+    // two-month scenario, otherwise the assessment.
+    act() { return this.month === "this" && this.model.activityThis ? this.model.activityThis : this.model.activity; },
+    hasThisMonth() { return !!this.model.activityThis; },
     // Non-null only when this view should celebrate: earned badge, Next month.
     celebrationKey() {
       return this.act && this.act.badge.earned && this.month === "next"
@@ -265,7 +276,7 @@ const App = {
 
       <p v-if="state.error" class="sx-lede">{{ state.error }}</p>
 
-      <PromoPanel v-if="month === 'this'" @check="checkStatus" />
+      <PromoPanel v-if="month === 'this' && !hasThisMonth" @check="checkStatus" />
 
       <template v-else-if="act">
         <!-- display: contents, so the page column's 24px gap still spaces

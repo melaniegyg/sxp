@@ -2,7 +2,7 @@
 // OVERVIEW PAGE — index.html
 // ============================================================
 import { createSxpApp } from "./primevue-setup.js";
-import { AppShell, StatusTag, ExclusionBanner, ICONS } from "./components.js";
+import { AppShell, StatusTag, MonthTag, ExclusionBanner, ICONS } from "./components.js";
 import { createSupplierState, pageHref, initialMonth } from "./supplier-data.js";
 import { Onboarding, onboardingDone, markOnboardingDone } from "./onboarding.js";
 
@@ -54,7 +54,7 @@ const STANDARDS = () => [
 const STATUS_RANK = { excellence: 0, quality: 1, operations: 2, reviews: 3 };
 
 const App = {
-  components: { AppShell, StatusTag, ExclusionBanner, Onboarding },
+  components: { AppShell, StatusTag, MonthTag, ExclusionBanner, Onboarding },
   setup() {
     const model = reactive({ sup: null });
     const { state, init, select, setLanguage } = createSupplierState(reactive, (file) => {
@@ -88,6 +88,15 @@ const App = {
     standards: () => STANDARDS(),
     preLaunch() { return this.month === "this"; },
     sup() { return this.model.sup; },
+    // Two-month layout (3060:110882): This month and Next month side by side
+    // replace the month toggle, and the status filter goes — the one select
+    // left narrows by product.
+    twoMonths() { return !!(this.sup && this.sup.layout === "months"); },
+    monthRows() {
+      return (this.sup ? this.sup.eligible : []).filter(
+        (r) => !this.filterProduct || r.tourId === this.filterProduct
+      ).map((r) => ({ ...r }));
+    },
     months() {
       return [
         { label: this.t("months.this"), value: "this" },
@@ -244,6 +253,39 @@ const App = {
              a standing fact about the account, not an assessment result. -->
         <ExclusionBanner v-if="sup.exclusion" :exclusion="sup.exclusion" />
         <h2 class="sx-h2">{{ t('ov.badgeStatus') }}</h2>
+        <template v-if="twoMonths">
+          <div class="sx-filters">
+            <div class="sx-filters__controls">
+              <Select v-model="filterProduct" :options="productOptions" optionLabel="label"
+                      optionValue="value" :placeholder="t('ov.filter.productPh')" showClear
+                      :aria-label="t('ov.filter.product')" class="sx-mselect" />
+            </div>
+          </div>
+          <!-- View details opens the activity page on Next month, the
+               assessment that is still moving; This month is a settled award. -->
+          <DataTable v-if="monthRows.length" :value="monthRows" dataKey="tourId" class="sx-t sx-t--months">
+            <Column field="title" :header="t('ov.col.product')" sortable />
+            <Column sortField="thisRank" sortable style="width:180px">
+              <template #header>
+                <span class="sx-mhead">{{ t('months.this') }}<span class="sx-mhead__range">{{ sup.ranges && sup.ranges.this }}</span></span>
+              </template>
+              <template #body="{ data }"><MonthTag :chip="data.thisChip" :tip="data.thisTip" /></template>
+            </Column>
+            <Column sortField="nextRank" sortable style="width:180px">
+              <template #header>
+                <span class="sx-mhead">{{ t('months.next') }}<span class="sx-mhead__range">{{ sup.ranges && sup.ranges.next }}</span></span>
+              </template>
+              <template #body="{ data }"><MonthTag :chip="data.nextChip" :tip="data.nextTip" /></template>
+            </Column>
+            <Column style="width:134px" bodyClass="sx-t__act">
+              <template #body="{ data }">
+                <Button :label="t('ov.viewDetails')" outlined rounded size="small" as="a" :href="href(data)" />
+              </template>
+            </Column>
+          </DataTable>
+          <p v-else class="sx-empty">{{ t('ov.empty') }}</p>
+        </template>
+        <template v-else>
         <SelectButton v-model="month" :options="months" optionLabel="label" optionValue="value"
                       :allowEmpty="false" class="sx-months" />
 
@@ -282,6 +324,7 @@ const App = {
           </Column>
         </DataTable>
         <p v-else class="sx-empty">{{ t('ov.empty') }}</p>
+        </template>
 
         <!-- Ineligible activities are a separate table with a Reason, not a
              status — they are never assessed, so they have no criteria to meet.

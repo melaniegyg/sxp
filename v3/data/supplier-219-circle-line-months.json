@@ -1,0 +1,4592 @@
+{
+  "supplier_id": 219,
+  "supplier_name": "Circle Line Sightseeing",
+  "study": "Supplier Excellence Program - 3rd round",
+  "exported_at": "2026-12-18",
+  "source": "Recomputed for travel dates 2026-07-01..2026-12-17 from production.dwh.fact_booking_v2 (status_id 1,2), production.on_trip.dim_booking_defect and production.dwh.fact_review (status 'active', joined on booking). Bars, in-scope, cancellation policy and T&S rules A/B from production.supply_analytics.sxp_activity_criteria as of 2026-12-18.",
+  "dbr_tag_scope": {
+    "displayed_quality_tags": [
+      "Activity Not As Advertised",
+      "Guide Language Wrong or Low Proficiency",
+      "Supplier Not Responsive",
+      "Unexpected Cancellation",
+      "Unclear Meeting Point Location",
+      "Extra Charge",
+      "Attraction Closed",
+      "Activity Oversubscribed",
+      "Unsuitable For Disabled Customers"
+    ],
+    "counted_not_displayed": "Non-force-majeure supplier cancellation (dim_booking_defect.has_supplier_cancellation; no FM flag available in this table)"
+  },
+  "note": "Point-in-time snapshot; criteria recompute on a rolling window.",
+  "summary": {
+    "activities": 11,
+    "has_badge": 1,
+    "has_badge_min": 4,
+    "activity_ids": [
+      108082,
+      683,
+      679,
+      681,
+      1079752,
+      684,
+      616941,
+      113623,
+      644871,
+      1363296,
+      1084069
+    ]
+  },
+  "activities": [
+    {
+      "tour_id": 108082,
+      "activity_title": "Circle Line: NYC Holiday Harbor Lights Cruise",
+      "supplier_id": 219,
+      "on_simulator_pages": true,
+      "l0_category": "Other",
+      "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+      "l2_category": "Sightseeing Cruises",
+      "has_pickup": false,
+      "home_city_id": 59,
+      "home_city": "New York City",
+      "home_country": "United States",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-17",
+      "total_bookings": 3084,
+      "total_travel_days": 3084,
+      "defect_denominator": 3084,
+      "reviews_in_window": 468,
+      "rating_in_window": 4.608974358974359,
+      "rating_sd": 0.8797536005200955,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 16,
+      "quality_defect_rate": 0.005188067444876783,
+      "pickup_defect_bookings": 3,
+      "pickup_defect_rate": 0.0009727626459143969,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 4,
+      "ts_tag_rate": 0.0012970168612191958,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0001189060642093,
+      "supplier_ts_tag_bookings": 12,
+      "supplier_ts_tag_rate": 0.0015754233950374162,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": true,
+      "dbr_tags": [
+        {
+          "booking_id": 417069627,
+          "travel_date": "2026-07-03",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 419858279,
+          "travel_date": "2026-07-12",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 419858279,
+          "travel_date": "2026-07-12",
+          "defect_tag": "Activity Oversubscribed",
+          "defect_category": "Too Many People",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 420763369,
+          "travel_date": "2026-07-18",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 420919524,
+          "travel_date": "2026-07-18",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 414006565,
+          "travel_date": "2026-08-01",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 423540604,
+          "travel_date": "2026-08-01",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 428449382,
+          "travel_date": "2026-08-07",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 433418644,
+          "travel_date": "2026-09-02",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 426897524,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 434017825,
+          "travel_date": "2026-09-26",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 436481418,
+          "travel_date": "2026-09-27",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 437672155,
+          "travel_date": "2026-10-01",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 446553559,
+          "travel_date": "2026-10-23",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 436086937,
+          "travel_date": "2026-10-24",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 436086937,
+          "travel_date": "2026-10-24",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 449118114,
+          "travel_date": "2026-10-28",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 455515103,
+          "travel_date": "2026-11-17",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 455515103,
+          "travel_date": "2026-11-17",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "review"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0009727626459143969,
+        "pickup_defect_bookings": 3,
+        "applicable_records": [
+          {
+            "booking_id": 433064230,
+            "travel_date": "2026-08-21",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 433064230,
+            "travel_date": "2026-08-21",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 449118114,
+            "travel_date": "2026-10-28",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 452684307,
+            "travel_date": "2026-11-03",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [
+        "Accident Injury",
+        "Reckless Behavior",
+        "Safety Equipment Not Available",
+        "Transport Low Quality",
+        "Unsafe Environment"
+      ],
+      "quality_breakdown": {
+        "Supplier Not Responsive": 8,
+        "Activity Not As Advertised": 6,
+        "Activity Oversubscribed": 1,
+        "Unexpected Cancellation": 1,
+        "Unclear Meeting Point Location": 1,
+        "Extra Charge": 1
+      },
+      "pickup_breakdown": {
+        "Unclear Pickup Information": 2,
+        "Pickup/Guide Late or No Show": 1
+      },
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 16,
+        "tagged_quality_bookings": 16,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 3
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-17",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-17 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 455515103,
+          "travel_date": "2026-11-17",
+          "review_date": "2026-11-19",
+          "rating": 3,
+          "language": "de",
+          "tags": [
+            "Activity Not As Advertised",
+            "Audio Guide Missing or Not in language promised",
+            "Extra Charge"
+          ],
+          "comment": "Der Stopp an der Freiheitsstatue war ausreichend lang, so dass jeder Bilder machen konnte. Wir haben die Tour im November gemacht, so dass es bei der Startzeit 19 Uhr schon komplett dunkel war.. Damit passt die Tour in keiner Weise zur Tourbeachreibung. Man hätte die Startzeit einfach nach vorne verlegen müssen bei Winterfahrten. Als Deutsche wollten wir den Audio Guide nutzen. Das ging auch, passte aber in keiner Weise zum Vortrag des Guide. Außerdem macht der Audio Guide nur im Hellen Sinn, weil auf Farben der Gebäude referenziert wird, die man im Dunkeln gar nicht erkennen kann. Aber ein Hauptkritikpunkt ist, dass jetzt auch schon auf den Ausflugsschiffen versucht wird, mehr Geld aus den Touristen herauszuquetschen. Eine ganze Seite des Oberdecks war mit etwas besseren Stühlen ausgestattet und mit einer Kordel abgesperrt. Nicht überraschend war es die Seite ,die die tolle Aussicht auf Manhattan hatte. Gegen Aufpreis konnte man sich dort hinsetzen. Unterirdisch!"
+        },
+        {
+          "booking_id": 446553559,
+          "travel_date": "2026-10-23",
+          "review_date": "2026-11-01",
+          "rating": 4,
+          "language": "de",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "Der Sunset war bei der Abfahrt schon vorbei. Schade, wird die Fahrt im Herbst nicht nach vorne geschoben. Den Sunset während der Fahrt erleben zu können, stelle ich mir traumhaft vor. Als bitte Fahrten unbedingt zeitlich anpassen, oder Ausschreibung ändern."
+        },
+        {
+          "booking_id": 449118114,
+          "travel_date": "2026-10-28",
+          "review_date": "2026-10-31",
+          "rating": 4,
+          "language": "de",
+          "tags": [
+            "Activity Not As Advertised",
+            "Food or Drinks Low Quality or Not As Advertised",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "Die versprochene Band hat gefehlt. Ansonsten ein schöner Abend."
+        },
+        {
+          "booking_id": 437672155,
+          "travel_date": "2026-10-01",
+          "review_date": "2026-10-10",
+          "rating": 2,
+          "language": "de",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "Leider war dies keine Sunset Tour, da das Schiff erst nach dem Sonnenuntergang losgefahren ist. Das fanden wir vor zwei Jahren besser. Da hatten wir auch den Sonnenuntergang während der Fahrt gesehen. Da waren wir dieses Mal etwas enttäuscht."
+        },
+        {
+          "booking_id": 433418644,
+          "travel_date": "2026-09-02",
+          "review_date": "2026-09-13",
+          "rating": 5,
+          "language": "de",
+          "tags": [
+            "Supplier Not Responsive"
+          ],
+          "comment": "Schifffahrt am Abend - New York zu Wasser. War ein ganz besonderes Erlebnis. Anbieter änderte mein Ticket flexibel auf den Abend am nächsten Tag."
+        },
+        {
+          "booking_id": 420763369,
+          "travel_date": "2026-07-18",
+          "review_date": "2026-07-24",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "Supplier Not Responsive"
+          ],
+          "comment": "it rained but still great."
+        },
+        {
+          "booking_id": 417069627,
+          "travel_date": "2026-07-03",
+          "review_date": "2026-07-04",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Accident Injury",
+            "Activity Not As Advertised",
+            "Reckless Behavior",
+            "Too Crowded",
+            "Unsafe Environment"
+          ],
+          "comment": "60-70% of seating space for the cruise is indoor. Outdoor gets extremely overcrowded. Cruise went through extreme weather for half an hour not caring about anything. NPC's ramping up the reviews, but this cruise is nowhere close to being worth the money. Avoid. Till next time :)"
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "cases": []
+      },
+      "ts_tag_records": [
+        {
+          "booking_id": 417069627,
+          "travel_date": "2026-07-03",
+          "defect_tag": "Accident Injury",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 417069627,
+          "travel_date": "2026-07-03",
+          "defect_tag": "Reckless Behavior",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 417069627,
+          "travel_date": "2026-07-03",
+          "defect_tag": "Unsafe Environment",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 418059202,
+          "travel_date": "2026-07-08",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 406222929,
+          "travel_date": "2026-07-25",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 425795974,
+          "travel_date": "2026-08-16",
+          "defect_tag": "Safety Equipment Not Available",
+          "defect_source": "care_api"
+        }
+      ],
+      "ts_breakdown": {
+        "Transport Low Quality": 2,
+        "Safety Equipment Not Available": 1,
+        "Reckless Behavior": 1,
+        "Accident Injury": 1,
+        "Unsafe Environment": 1
+      }
+    },
+    {
+      "tour_id": 683,
+      "activity_title": "NYC The Beast High-Speed Speedboat Ride",
+      "supplier_id": 219,
+      "on_simulator_pages": false,
+      "l0_category": "Guided",
+      "l1_category": "Adventure Tours",
+      "l2_category": "Sailing & Small Boat Tours",
+      "has_pickup": false,
+      "home_city_id": 59,
+      "home_city": "New York City",
+      "home_country": "United States",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-17",
+      "total_bookings": 1550,
+      "total_travel_days": 1550,
+      "defect_denominator": 1550,
+      "reviews_in_window": 296,
+      "rating_in_window": 4.831081081081081,
+      "rating_sd": 0.7072363353798623,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 31,
+      "quality_defect_rate": 0.02,
+      "pickup_defect_bookings": 3,
+      "pickup_defect_rate": 0.001935483870967742,
+      "non_fm_cancellations": 3,
+      "non_fm_cxl_rate": 0.001935483870967742,
+      "non_fm_cancellations_dbr": 3,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 1,
+      "ts_tag_rate": 0.0006451612903225806,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0001189060642093,
+      "supplier_ts_tag_bookings": 12,
+      "supplier_ts_tag_rate": 0.0015754233950374162,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": false,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": true,
+      "dbr_tags": [
+        {
+          "booking_id": 416090910,
+          "travel_date": "2026-07-02",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 415547375,
+          "travel_date": "2026-07-06",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 417123552,
+          "travel_date": "2026-07-06",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 387495489,
+          "travel_date": "2026-07-16",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 420802505,
+          "travel_date": "2026-07-16",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 420928466,
+          "travel_date": "2026-07-16",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 415074104,
+          "travel_date": "2026-07-17",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 417870697,
+          "travel_date": "2026-07-17",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 417870697,
+          "travel_date": "2026-07-17",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 421177786,
+          "travel_date": "2026-07-18",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 421177786,
+          "travel_date": "2026-07-18",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 422323636,
+          "travel_date": "2026-07-20",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 422323636,
+          "travel_date": "2026-07-20",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 410585119,
+          "travel_date": "2026-07-21",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 422605158,
+          "travel_date": "2026-07-21",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 386350357,
+          "travel_date": "2026-07-28",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 394304120,
+          "travel_date": "2026-07-28",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 427416395,
+          "travel_date": "2026-08-07",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 429409977,
+          "travel_date": "2026-08-10",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 429854844,
+          "travel_date": "2026-08-12",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 436551226,
+          "travel_date": "2026-09-01",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 438342105,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 438327677,
+          "travel_date": "2026-09-26",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 432421912,
+          "travel_date": "2026-09-27",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 443208702,
+          "travel_date": "2026-09-30",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 443886467,
+          "travel_date": "2026-10-06",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 443974810,
+          "travel_date": "2026-10-09",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 444307077,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Unsuitable For Disabled Customers",
+          "defect_category": "Unsuitable For Disabled Customers",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 444307077,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 445819302,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 445778533,
+          "travel_date": "2026-10-11",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 445778533,
+          "travel_date": "2026-10-11",
+          "defect_tag": "Supplier Not Responsive",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 447758174,
+          "travel_date": "2026-10-12",
+          "defect_tag": "Attraction Closed",
+          "defect_category": "Attraction Closed",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.001935483870967742,
+        "pickup_defect_bookings": 3,
+        "applicable_records": [
+          {
+            "booking_id": 387495489,
+            "travel_date": "2026-07-16",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 422323636,
+            "travel_date": "2026-07-20",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 422967210,
+            "travel_date": "2026-08-06",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [
+        "Transport Breakdown"
+      ],
+      "quality_breakdown": {
+        "Unexpected Cancellation": 20,
+        "Supplier Not Responsive": 7,
+        "Attraction Closed": 2,
+        "Extra Charge": 1,
+        "Unsuitable For Disabled Customers": 1,
+        "Unclear Meeting Point Location": 1
+      },
+      "pickup_breakdown": {
+        "Pickup/Guide Late or No Show": 2,
+        "Unclear Pickup Information": 1
+      },
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 31,
+        "tagged_quality_bookings": 28,
+        "of_which_supplier_cancellations_counted_not_displayed": 3,
+        "pickup_defect_bookings": 3
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-17",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-17 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 422323636,
+          "travel_date": "2026-07-20",
+          "review_date": "2026-07-21",
+          "rating": 1,
+          "language": "lt",
+          "tags": [
+            "Attraction Closed",
+            "No Ticket Needed",
+            "Pickup/Guide Late or No Show",
+            "Unexpected Cancellation"
+          ],
+          "comment": "Pramoga pirmadieniais nevyksta, nors bilietus įsigyti šiai dienai leido. Kaip atgauti pinigus?"
+        },
+        {
+          "booking_id": 387495489,
+          "travel_date": "2026-07-16",
+          "review_date": "2026-07-19",
+          "rating": 1,
+          "language": "pt",
+          "tags": [
+            "Pickup/Guide Late or No Show",
+            "Unexpected Cancellation"
+          ],
+          "comment": "Passeio não aconteceu, cancelaram no dia do passeio. Ofereceram um passeio com o barco tradicional da circle line que imagino custar muito menos"
+        },
+        {
+          "booking_id": 416090910,
+          "travel_date": "2026-07-02",
+          "review_date": "2026-07-03",
+          "rating": 5,
+          "language": "en",
+          "tags": [
+            "No Ticket Needed",
+            "Unexpected Cancellation"
+          ],
+          "comment": "Super fun. Great way to see statue of liberty. Prepared to get wet not from the water splashes but because of the crew with their water guns."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+      "cancellations": [
+        {
+          "travel_date": "2026-10-09",
+          "participants": 3,
+          "cancelled_on": "2026-10-09"
+        },
+        {
+          "travel_date": "2026-10-17",
+          "participants": 2,
+          "cancelled_on": "2026-10-12"
+        },
+        {
+          "travel_date": "2026-10-17",
+          "participants": 2,
+          "cancelled_on": "2026-10-12"
+        }
+      ],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "cases": []
+      },
+      "ts_tag_records": [
+        {
+          "booking_id": 429854844,
+          "travel_date": "2026-08-12",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "care_api"
+        }
+      ],
+      "ts_breakdown": {
+        "Transport Breakdown": 1
+      }
+    },
+    {
+      "tour_id": 679,
+      "activity_title": "Circle Line's Best of NYC: Cruise Around Manhattan & Statue of Liberty",
+      "supplier_id": 219,
+      "on_simulator_pages": false,
+      "l0_category": "Other",
+      "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+      "l2_category": "Sightseeing Cruises",
+      "has_pickup": false,
+      "home_city_id": 59,
+      "home_city": "New York City",
+      "home_country": "United States",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-17",
+      "total_bookings": 1134,
+      "total_travel_days": 1134,
+      "defect_denominator": 1134,
+      "reviews_in_window": 228,
+      "rating_in_window": 4.635964912280702,
+      "rating_sd": 0.7473450444764562,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 7,
+      "quality_defect_rate": 0.006172839506172839,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 1,
+      "ts_tag_rate": 0.0008818342151675485,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0001189060642093,
+      "supplier_ts_tag_bookings": 12,
+      "supplier_ts_tag_rate": 0.0015754233950374162,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": true,
+      "dbr_tags": [
+        {
+          "booking_id": 408751711,
+          "travel_date": "2026-07-18",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 378828455,
+          "travel_date": "2026-07-21",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 381862891,
+          "travel_date": "2026-07-24",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 381862891,
+          "travel_date": "2026-07-24",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 413625109,
+          "travel_date": "2026-08-14",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 447092419,
+          "travel_date": "2026-10-12",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 452417425,
+          "travel_date": "2026-11-02",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 455007603,
+          "travel_date": "2026-12-15",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [
+        "Damage To Belongings"
+      ],
+      "quality_breakdown": {
+        "Activity Not As Advertised": 4,
+        "Unexpected Cancellation": 3,
+        "Extra Charge": 1
+      },
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 7,
+        "tagged_quality_bookings": 7,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-17",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-17 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 452417425,
+          "travel_date": "2026-11-02",
+          "review_date": "2026-11-07",
+          "rating": 4,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Change Pick Up Location"
+          ],
+          "comment": "We were really looking forward to the full circumnavigation of Manhattan. When boarding we were informed that this wouldn't happen due to the height of the boat/bridges - clearly something already known. If we had been informed at booking we could have booked later in the day for a lower tide. Otherwise a great way to see all the main sites and more from the river & sea channel"
+        },
+        {
+          "booking_id": 447092419,
+          "travel_date": "2026-10-12",
+          "review_date": "2026-10-13",
+          "rating": 5,
+          "language": "de",
+          "tags": [
+            "Audio Guide Broken",
+            "Extra Charge"
+          ],
+          "comment": "Alles hat super geklappt außer die Audioguide wofür man 15€ zusätzlich zahlen musste und schwierig war es zu installieren."
+        },
+        {
+          "booking_id": 413625109,
+          "travel_date": "2026-08-14",
+          "review_date": "2026-08-16",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Change Pick Up Location"
+          ],
+          "comment": "The route was not what they are selling. We did not go around M@nhatt@n island 'due to high tides'. Well, they could have known that beforehand that morning tides are high. I wonder what they told the next group as an excuse."
+        },
+        {
+          "booking_id": 408751711,
+          "travel_date": "2026-07-18",
+          "review_date": "2026-07-22",
+          "rating": 3,
+          "language": "de",
+          "tags": [
+            "Activity Not As Advertised",
+            "Duration Not As Advertised",
+            "Unexpected Change to Activity"
+          ],
+          "comment": "check inn war unkompliziert, leider musste man sich einen Audioguide herunterladen. Die Plätze waren auf der von Manhatten aus gegenüberliegenden Seite, die andere war für Premium Seats reserviert. Nach der halben Tour, war Ende und das Schiff kehrt um. Leider ohne einen Hinweis warum."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "cases": []
+      },
+      "ts_tag_records": [
+        {
+          "booking_id": 443217386,
+          "travel_date": "2026-10-02",
+          "defect_tag": "Damage To Belongings",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Damage To Belongings": 1
+      }
+    },
+    {
+      "tour_id": 681,
+      "activity_title": "Circle Line: 90-Min NYC Landmarks & Statue of Liberty Cruise",
+      "supplier_id": 219,
+      "on_simulator_pages": false,
+      "l0_category": "Other",
+      "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+      "l2_category": "Sightseeing Cruises",
+      "has_pickup": false,
+      "home_city_id": 59,
+      "home_city": "New York City",
+      "home_country": "United States",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-17",
+      "total_bookings": 643,
+      "total_travel_days": 643,
+      "defect_denominator": 643,
+      "reviews_in_window": 80,
+      "rating_in_window": 4.7625,
+      "rating_sd": 0.4568397220531176,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 4,
+      "quality_defect_rate": 0.006220839813374806,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0001189060642093,
+      "supplier_ts_tag_bookings": 12,
+      "supplier_ts_tag_rate": 0.0015754233950374162,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": true,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": true,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": true,
+      "has_badge": true,
+      "has_badge_min": true,
+      "dbr_tags": [
+        {
+          "booking_id": 440904858,
+          "travel_date": "2026-09-27",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 386160486,
+          "travel_date": "2026-09-30",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 393254255,
+          "travel_date": "2026-10-21",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 450948820,
+          "travel_date": "2026-10-28",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Unexpected Cancellation": 2,
+        "Guide Language Wrong or Low Proficiency": 1,
+        "Activity Not As Advertised": 1
+      },
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 4,
+        "tagged_quality_bookings": 4,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-17",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-17 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 393254255,
+          "travel_date": "2026-10-21",
+          "review_date": "2026-10-22",
+          "rating": 4,
+          "language": "de",
+          "tags": [
+            "Activity Not As Advertised",
+            "Change Pick Up Location"
+          ],
+          "comment": "Leider hat GetYourGuide eine Cruise um 11:30 Uhr ausgewiesen, die es gar nicht mehr gab. Dadurch hatten wir 1.5 Std. Wartezeit. Sehr schade."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "cases": []
+      },
+      "ts_tag_records": [],
+      "ts_breakdown": {}
+    },
+    {
+      "tour_id": 1079752,
+      "activity_title": "Circle Line NYC: Fall Foliage and Oktoberfest Cruise",
+      "supplier_id": 219,
+      "on_simulator_pages": false,
+      "l0_category": "Other",
+      "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+      "l2_category": "Sightseeing Cruises",
+      "has_pickup": false,
+      "home_city_id": 59,
+      "home_city": "New York City",
+      "home_country": "United States",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-17",
+      "total_bookings": 354,
+      "total_travel_days": 354,
+      "defect_denominator": 354,
+      "reviews_in_window": 51,
+      "rating_in_window": 4.0588235294117645,
+      "rating_sd": 1.255575799478189,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 3,
+      "quality_defect_rate": 0.00847457627118644,
+      "pickup_defect_bookings": 1,
+      "pickup_defect_rate": 0.002824858757062147,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 2,
+      "ts_tag_rate": 0.005649717514124294,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0001189060642093,
+      "supplier_ts_tag_bookings": 12,
+      "supplier_ts_tag_rate": 0.0015754233950374162,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": false,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": true,
+      "meets_ts": false,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 431281173,
+          "travel_date": "2026-10-11",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 427003102,
+          "travel_date": "2026-10-30",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 448244579,
+          "travel_date": "2026-11-08",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.002824858757062147,
+        "pickup_defect_bookings": 1,
+        "applicable_records": [
+          {
+            "booking_id": 427003102,
+            "travel_date": "2026-10-30",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [
+        "Accident Injury",
+        "Aggressive Abusive Behaviour",
+        "Reckless Behavior",
+        "Unsafe Environment"
+      ],
+      "quality_breakdown": {
+        "Activity Not As Advertised": 2,
+        "Unexpected Cancellation": 1
+      },
+      "pickup_breakdown": {
+        "Pickup/Guide Late or No Show": 1
+      },
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 3,
+        "tagged_quality_bookings": 3,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 1
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-17",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-17 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 427003102,
+          "travel_date": "2026-10-30",
+          "review_date": "2026-10-31",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Duration Not As Advertised",
+            "Food or Drinks Low Quality or Not As Advertised",
+            "Pickup/Guide Late or No Show",
+            "Unexpected Change to Activity"
+          ],
+          "comment": "I did not enjoy the cruise at all. The cost of food on the cruise was insane. $31.00 for 2 pretzels and 1 plain bagelvwith nothing on it. $16.00 for 3 bottles if Aquafina water totally unacceptable. The sound system had so much static you could not hear the guide and Octoberfest band playing on the top level. The trip was suppose to ride up to Bear Mt and turn around. We did not the best turned a little past the Mario Cuomo Bridge . Thride was suppose to be 10am to 2pm and we arrived back to the dock well before 2pm. This ride was not worth $69.00 per person. I will never take a cruise ride with the NEW YORK CIRCLE LINE again."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "cases": []
+      },
+      "ts_tag_records": [
+        {
+          "booking_id": 446314396,
+          "travel_date": "2026-10-16",
+          "defect_tag": "Accident Injury",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 446314396,
+          "travel_date": "2026-10-16",
+          "defect_tag": "Unsafe Environment",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 450835322,
+          "travel_date": "2026-11-08",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 450835322,
+          "travel_date": "2026-11-08",
+          "defect_tag": "Reckless Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 450835322,
+          "travel_date": "2026-11-08",
+          "defect_tag": "Unsafe Environment",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Unsafe Environment": 2,
+        "Aggressive Abusive Behaviour": 1,
+        "Reckless Behavior": 1,
+        "Accident Injury": 1
+      }
+    },
+    {
+      "tour_id": 684,
+      "activity_title": "Circle Line: 60-Min Statue of Liberty & NYC Skyline Cruise",
+      "supplier_id": 219,
+      "on_simulator_pages": false,
+      "l0_category": "Other",
+      "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+      "l2_category": "Sightseeing Cruises",
+      "has_pickup": false,
+      "home_city_id": 59,
+      "home_city": "New York City",
+      "home_country": "United States",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-17",
+      "total_bookings": 346,
+      "total_travel_days": 346,
+      "defect_denominator": 346,
+      "reviews_in_window": 53,
+      "rating_in_window": 4.584905660377358,
+      "rating_sd": 0.9079554856961902,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 2,
+      "quality_defect_rate": 0.005780346820809248,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0001189060642093,
+      "supplier_ts_tag_bookings": 12,
+      "supplier_ts_tag_rate": 0.0015754233950374162,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": true,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": true,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 452573565,
+          "travel_date": "2026-11-03",
+          "defect_tag": "Guide Language Wrong or Low Proficiency",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 450840778,
+          "travel_date": "2026-12-15",
+          "defect_tag": "Unexpected Cancellation",
+          "defect_category": "Communication Problems",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 450840778,
+          "travel_date": "2026-12-15",
+          "defect_tag": "Extra Charge",
+          "defect_category": "Payment Problems",
+          "defect_source": "care_chat"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Unexpected Cancellation": 1,
+        "Extra Charge": 1,
+        "Guide Language Wrong or Low Proficiency": 1
+      },
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 2,
+        "tagged_quality_bookings": 2,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-17",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-17 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 452573565,
+          "travel_date": "2026-11-03",
+          "review_date": "2026-11-09",
+          "rating": 3,
+          "language": "fr",
+          "tags": [
+            "Audio Guide Missing or Not in language promised",
+            "Guide Language Wrong or Low Proficiency"
+          ],
+          "comment": "Je trouve la situation quelque peu trompeuse, car il était clairement indiqué lors de la réservation que la visite serait guidée en français. Or, le guide a finalement effectué toutes ses explications en anglais. Avant l'embarquement, une pancarte signalait la possibilité d'accéder à un audioguide en français. Cependant, le guide nous a demandé d'utiliser nos propres écouteurs, ce que nous n'avions évidemment pas prévu puisque nous pensions bénéficier d'une visite en français. Cette alternative pourrait être intéressante, mais elle devrait être clairement annoncée en amont, avec la nécessité d'apporter des écouteurs. Par ailleurs, il serait judicieux d'agrémenter les audios de photos ou de visuels permettant d'identifier les éléments décrits. Nous avons rapidement eu du mal à nous repérer et avons fini par ne plus suivre l'audioguide. C'est dommage, car le contenu semblait pourtant très intéressant."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "cases": []
+      },
+      "ts_tag_records": [],
+      "ts_breakdown": {}
+    },
+    {
+      "tour_id": 616941,
+      "activity_title": "NYC: 4th of July Fireworks Party Cruise with Buffet & Drinks",
+      "supplier_id": 219,
+      "on_simulator_pages": false,
+      "l0_category": "Other",
+      "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+      "l2_category": "Sightseeing Cruises",
+      "has_pickup": false,
+      "home_city_id": 59,
+      "home_city": "New York City",
+      "home_country": "United States",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-17",
+      "total_bookings": 194,
+      "total_travel_days": 194,
+      "defect_denominator": 194,
+      "reviews_in_window": 39,
+      "rating_in_window": 4.435897435897436,
+      "rating_sd": 1.0207033641684697,
+      "cancellation_policy_type": "not_cancellable",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 2,
+      "quality_defect_rate": 0.010309278350515464,
+      "pickup_defect_bookings": 2,
+      "pickup_defect_rate": 0.010309278350515464,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 4,
+      "ts_tag_rate": 0.020618556701030927,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0001189060642093,
+      "supplier_ts_tag_bookings": 12,
+      "supplier_ts_tag_rate": 0.0015754233950374162,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 1.0,
+      "activity_weighted_case_rate": 0.005154639175257732,
+      "crit_in_scope": true,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": false,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": false,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": false,
+      "meets_ts": false,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 379818546,
+          "travel_date": "2026-07-04",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 396994561,
+          "travel_date": "2026-07-04",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 396994561,
+          "travel_date": "2026-07-04",
+          "defect_tag": "Unclear Meeting Point Location",
+          "defect_category": "Meeting Point Problems",
+          "defect_source": "care_api"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.010309278350515464,
+        "pickup_defect_bookings": 2,
+        "applicable_records": [
+          {
+            "booking_id": 394756953,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Unclear Pickup Information",
+            "defect_category": "Pickup Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 396994561,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [
+        "Aggressive Abusive Behaviour",
+        "Discriminating Behavior",
+        "Scam Fraud",
+        "Unsafe Environment"
+      ],
+      "quality_breakdown": {
+        "Activity Not As Advertised": 2,
+        "Unclear Meeting Point Location": 1
+      },
+      "pickup_breakdown": {
+        "Unclear Pickup Information": 1,
+        "Pickup/Guide Late or No Show": 1
+      },
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 2,
+        "tagged_quality_bookings": 2,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 2
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-17",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-17 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 379818546,
+          "travel_date": "2026-07-04",
+          "review_date": "2026-07-07",
+          "rating": 4,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised"
+          ],
+          "comment": "The 4th of July cruise with dinner was an average activity. The fireworks were amazing but the organization of the event lacked efficiency. All guests were submitted to long lines in the heat with no cover or water. The dinner was adequate but for the price there should have been tables to sit at. There should have been a narrative of the sights during the cruise."
+        },
+        {
+          "booking_id": 396994561,
+          "travel_date": "2026-07-04",
+          "review_date": "2026-07-06",
+          "rating": 2,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Aggressive Abusive Behaviour",
+            "Discriminating Behavior",
+            "Duration Not As Advertised",
+            "Food or Drinks Low Quality or Not As Advertised",
+            "Pickup/Guide Late or No Show",
+            "Too Crowded",
+            "Unclear Meeting Point Location",
+            "Unsafe Environment"
+          ],
+          "comment": "Email said to be there at 5:15 pm. We were. In the 55 minutes we had to wait in a the terminal with NO fans, two people fainted, my daughter became nauseous, so went to the entrance, but received no help, had to take car service home. On our boat, the Queen, the serving crew were rude and extremely slow, was told three times to go back if we wanted a hamburger because they were not ready and when they were ready they were cold and unbeatable"
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 1.0,
+        "rate": 0.005154639175257732,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 1,
+        "cases": [
+          {
+            "case_number": "219/M4GFB/26",
+            "travel_date": "2026-07-04"
+          }
+        ]
+      },
+      "ts_tag_records": [
+        {
+          "booking_id": 396994561,
+          "travel_date": "2026-07-04",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 396994561,
+          "travel_date": "2026-07-04",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 389358078,
+          "travel_date": "2026-07-04",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 396994561,
+          "travel_date": "2026-07-04",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 403277382,
+          "travel_date": "2026-07-04",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 396994561,
+          "travel_date": "2026-07-04",
+          "defect_tag": "Unsafe Environment",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 399512557,
+          "travel_date": "2026-07-04",
+          "defect_tag": "Unsafe Environment",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Unsafe Environment": 2,
+        "Aggressive Abusive Behaviour": 2,
+        "Scam Fraud": 1,
+        "Discriminating Behavior": 1
+      }
+    },
+    {
+      "tour_id": 113623,
+      "activity_title": "Circle Line: Bear Mountain Foliage & Oktoberfest Cruise",
+      "supplier_id": 219,
+      "on_simulator_pages": false,
+      "l0_category": "Other",
+      "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+      "l2_category": "Sightseeing Cruises",
+      "has_pickup": false,
+      "home_city_id": 59,
+      "home_city": "New York City",
+      "home_country": "United States",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-17",
+      "total_bookings": 130,
+      "total_travel_days": 130,
+      "defect_denominator": 130,
+      "reviews_in_window": 17,
+      "rating_in_window": 3.8823529411764706,
+      "rating_sd": 1.3639259941972872,
+      "cancellation_policy_type": "not_cancellable",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 1,
+      "quality_defect_rate": 0.007692307692307693,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0001189060642093,
+      "supplier_ts_tag_bookings": 12,
+      "supplier_ts_tag_rate": 0.0015754233950374162,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": false,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 439673269,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Activity Not As Advertised": 1
+      },
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 1,
+        "tagged_quality_bookings": 1,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-17",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-17 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 439673269,
+          "travel_date": "2026-10-10",
+          "review_date": "2026-10-11",
+          "rating": 1,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Duration Not As Advertised"
+          ],
+          "comment": "It was not anything like what I expected. The band was country not oompha. The beer was$40. Water was$5. The food lines took 30 minutes to get served. People were scrambling for seats and fighting over seating. We could not hear the tour guide. Staff was very nice. It was windy and cold outside and stifling hot inside. The $90 for just being in board for 4 hours and on the ground at bear mountain for 2 was not worth it. Of course mid October was too early so 90% of the trees were still green. It was smooth sailing so that was good."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "cases": []
+      },
+      "ts_tag_records": [],
+      "ts_breakdown": {}
+    },
+    {
+      "tour_id": 644871,
+      "activity_title": "NYC Evening Cruise with Live DJ & Onboard Bar",
+      "supplier_id": 219,
+      "on_simulator_pages": false,
+      "l0_category": "Other",
+      "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+      "l2_category": "Sightseeing Cruises",
+      "has_pickup": false,
+      "home_city_id": 59,
+      "home_city": "New York City",
+      "home_country": "United States",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-17",
+      "total_bookings": 97,
+      "total_travel_days": 97,
+      "defect_denominator": 97,
+      "reviews_in_window": 11,
+      "rating_in_window": 4.545454545454546,
+      "rating_sd": 0.6875516509523287,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 1,
+      "quality_defect_rate": 0.010309278350515464,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 1,
+      "non_fm_cxl_rate": 0.010309278350515464,
+      "non_fm_cancellations_dbr": 1,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0001189060642093,
+      "supplier_ts_tag_bookings": 12,
+      "supplier_ts_tag_rate": 0.0015754233950374162,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {},
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 1,
+        "tagged_quality_bookings": 0,
+        "of_which_supplier_cancellations_counted_not_displayed": 1,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-17",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-17 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+      "cancellations": [
+        {
+          "travel_date": "2026-08-13",
+          "participants": 4,
+          "cancelled_on": "2026-04-28"
+        }
+      ],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "cases": []
+      },
+      "ts_tag_records": [],
+      "ts_breakdown": {}
+    },
+    {
+      "tour_id": 1363296,
+      "activity_title": "NYC: July 4th Tall Ships Parade Cruise",
+      "supplier_id": 219,
+      "on_simulator_pages": false,
+      "l0_category": "Other",
+      "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+      "l2_category": "Sightseeing Cruises",
+      "has_pickup": false,
+      "home_city_id": 59,
+      "home_city": "New York City",
+      "home_country": "United States",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-17",
+      "total_bookings": 85,
+      "total_travel_days": 85,
+      "defect_denominator": 85,
+      "reviews_in_window": 12,
+      "rating_in_window": 4.166666666666667,
+      "rating_sd": 1.1934162828797101,
+      "cancellation_policy_type": "standard",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 1,
+      "quality_defect_rate": 0.011764705882352941,
+      "pickup_defect_bookings": 1,
+      "pickup_defect_rate": 0.011764705882352941,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0001189060642093,
+      "supplier_ts_tag_bookings": 12,
+      "supplier_ts_tag_rate": 0.0015754233950374162,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0,
+      "activity_weighted_case_rate": 0.0,
+      "crit_in_scope": true,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": true,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [
+        {
+          "booking_id": 416327236,
+          "travel_date": "2026-07-04",
+          "defect_tag": "Activity Not As Advertised",
+          "defect_category": "Activity Not As Advertised",
+          "defect_source": "review"
+        }
+      ],
+      "pickup_problem_rate": {
+        "rate": 0.011764705882352941,
+        "pickup_defect_bookings": 1,
+        "applicable_records": [
+          {
+            "booking_id": 416327236,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Pickup/Guide Late or No Show",
+            "defect_category": "Pickup Problems",
+            "defect_source": "review"
+          }
+        ]
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {
+        "Activity Not As Advertised": 1
+      },
+      "pickup_breakdown": {
+        "Pickup/Guide Late or No Show": 1
+      },
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 1,
+        "tagged_quality_bookings": 1,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 1
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-17",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-17 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [
+        {
+          "booking_id": 416327236,
+          "travel_date": "2026-07-04",
+          "review_date": "2026-07-06",
+          "rating": 3,
+          "language": "en",
+          "tags": [
+            "Activity Not As Advertised",
+            "Duration Not As Advertised",
+            "Food or Drinks Low Quality or Not As Advertised",
+            "Pickup/Guide Late or No Show"
+          ],
+          "comment": "This would have been a great 2 hour trip, instead it was over 5 hours long, with terrible food choices (I waited in line more than an hour to buy practically inedible snacks), and a lot of waiting around the harbor with no information given as to what exactly we were waiting for. (Many passengers fell asleep during this time.) We were also told to come more than an hour early and would experience airport style security, of which there was none. And were told not to bring our own food or water, which nobody checked for and many passengers brought anyway."
+        }
+      ],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0.0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "cases": []
+      },
+      "ts_tag_records": [],
+      "ts_breakdown": {}
+    },
+    {
+      "tour_id": 1084069,
+      "activity_title": "Circle Line: NYC New Year's Eve Fireworks Party Cruise (21+)",
+      "supplier_id": 219,
+      "on_simulator_pages": true,
+      "l0_category": "Other",
+      "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+      "l2_category": "Sightseeing Cruises",
+      "has_pickup": false,
+      "home_city_id": 59,
+      "home_city": "New York City",
+      "home_country": "United States",
+      "window_start": "2026-07-01",
+      "window_end": "2026-12-17",
+      "total_bookings": 0,
+      "total_travel_days": 0,
+      "defect_denominator": 0,
+      "reviews_in_window": 0,
+      "rating_in_window": null,
+      "rating_sd": null,
+      "cancellation_policy_type": "not_cancellable",
+      "custom_cancellation_offset_hours": null,
+      "quality_defect_bookings": 0,
+      "quality_defect_rate": 0.0,
+      "pickup_defect_bookings": 0,
+      "pickup_defect_rate": 0.0,
+      "non_fm_cancellations": 0,
+      "non_fm_cxl_rate": 0.0,
+      "non_fm_cancellations_dbr": 0,
+      "defective_bookings_platform": null,
+      "platform_dbr": null,
+      "destination_step": 3,
+      "defect_rate_bar": 0.015,
+      "rating_bar": 4.7,
+      "ts_tag_bookings": 0,
+      "ts_tag_rate": 0.0,
+      "supplier_valid_sev12_cases": 0,
+      "supplier_weighted_cases": 1.0,
+      "supplier_valid_cases": 1,
+      "supplier_plausible_cases": 0,
+      "supplier_bookings_ts_months": null,
+      "supplier_weighted_case_rate": 0.0001189060642093,
+      "supplier_ts_tag_bookings": 12,
+      "supplier_ts_tag_rate": 0.0015754233950374162,
+      "activity_valid_sev12_cases": 0,
+      "activity_weighted_cases": 0,
+      "activity_weighted_case_rate": 0,
+      "crit_in_scope": true,
+      "crit_min_reviews": false,
+      "crit_flexible_cancellation": false,
+      "crit_ts_no_severe_case": true,
+      "crit_ts_case_rate": true,
+      "crit_ts_tag_rate": true,
+      "crit_defect_rate": true,
+      "crit_pickup_rate": true,
+      "crit_rating": false,
+      "crit_defect_rate_min": true,
+      "crit_pickup_rate_min": true,
+      "crit_rating_min": false,
+      "meets_entry": false,
+      "meets_ts": true,
+      "meets_excellence": false,
+      "has_badge": false,
+      "has_badge_min": false,
+      "dbr_tags": [],
+      "pickup_problem_rate": {
+        "rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "applicable_records": []
+      },
+      "trust_and_safety_tags": [],
+      "quality_breakdown": {},
+      "pickup_breakdown": {},
+      "dbr_reconciliation": {
+        "quality_defect_bookings": 0,
+        "tagged_quality_bookings": 0,
+        "of_which_supplier_cancellations_counted_not_displayed": 0,
+        "pickup_defect_bookings": 0
+      },
+      "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+      "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+      "period_start": "2026-07-01",
+      "period_end": "2026-12-17",
+      "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-17 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+      "reviews": [],
+      "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-17, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+      "cancellations": [],
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_case_rate": {
+        "weighted_cases": 0,
+        "rate": 0,
+        "bar": 0.0003,
+        "min_cases": 2,
+        "affected_bookings": 0,
+        "cases": []
+      },
+      "ts_tag_records": [],
+      "ts_breakdown": {}
+    }
+  ],
+  "period": {
+    "start": "2026-07-01",
+    "end": "2026-12-17",
+    "rule": "July 1 to the latest data date, never more than the award period"
+  },
+  "_note_ts_case_rate": "Round 3 case-rate mock (18 Dec 2026): ts_case_rate and crit_ts_case_rate recomputed per activity for cases created 2026-07-01..2026-12-17 from testing.supply_analytics.sxp_ts_case. Weight per ticket: Valid 1, Uncertain but plausible 0.5, doubled for severity 1-2; fails when rate > 0.03% of the period's bookings AND weighted cases >= 2. This reproduces activity_weighted_cases for this supplier exactly on the table's Jun 1 - Nov 30 window, but only ~58% of non-zero rows warehouse-wide, so the rule is a best fit, not the confirmed formula. The page lists one row per case: case number and activity (travel) date.",
+  "_note_ts_tags": "T&S tag detail (18 Dec 2026): ts_tag_records / ts_breakdown from production.on_trip.dim_booking_defect for travel dates 2026-07-01..2026-12-17, tags in category 'Trust & Safety Problems' plus 'Scam Fraud' (the 13 T&S tags). ts_breakdown is distinct bookings per tag; shown under a failing T&S tag-rate row as cards, supplier copy from defect-catalogue.json.",
+  "layout": "months",
+  "_note_layout": "Two-month overview scenario (Figma 3060:110882). 'Next month' is the January award, previewed on the same Jul 1 - Dec 17 data as supplier-219-circle-line-sightseeing.json, and drives every activity page. 'This month' is the December award, recomputed by the same method over Jun 1 - Nov 30 (bookings by travel date, reviews on those bookings, T&S tags and the weighted case rate re-windowed; in-scope, policy and rule A taken from sxp_activity_criteria as for January). December keeps the full rows, so the activity page's This month tab shows December the same way Next month shows January.",
+  "this_month": {
+    "period": {
+      "start": "2026-06-01",
+      "end": "2026-11-30"
+    },
+    "award_date": "2026-12-01",
+    "activities": [
+      {
+        "tour_id": 108082,
+        "activity_title": "Circle Line: NYC Holiday Harbor Lights Cruise",
+        "supplier_id": 219,
+        "on_simulator_pages": true,
+        "l0_category": "Other",
+        "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+        "l2_category": "Sightseeing Cruises",
+        "has_pickup": false,
+        "home_city_id": 59,
+        "home_city": "New York City",
+        "home_country": "United States",
+        "window_start": "2026-06-01",
+        "window_end": "2026-11-30",
+        "total_bookings": 3346,
+        "total_travel_days": 3346,
+        "defect_denominator": 3346,
+        "reviews_in_window": 538,
+        "rating_in_window": 4.631970260223048,
+        "rating_sd": 0.8268426310635353,
+        "cancellation_policy_type": "standard",
+        "custom_cancellation_offset_hours": null,
+        "quality_defect_bookings": 19,
+        "quality_defect_rate": 0.005678421996413628,
+        "pickup_defect_bookings": 4,
+        "pickup_defect_rate": 0.001195457262402869,
+        "non_fm_cancellations": 0,
+        "non_fm_cxl_rate": 0.0,
+        "non_fm_cancellations_dbr": 0,
+        "defective_bookings_platform": null,
+        "platform_dbr": null,
+        "destination_step": 3,
+        "defect_rate_bar": 0.015,
+        "rating_bar": 4.7,
+        "ts_tag_bookings": 4,
+        "ts_tag_rate": 0.001195457262402869,
+        "supplier_valid_sev12_cases": 0,
+        "supplier_weighted_cases": 1.0,
+        "supplier_valid_cases": 1,
+        "supplier_plausible_cases": 0,
+        "supplier_bookings_ts_months": null,
+        "supplier_weighted_case_rate": 0.0001189060642093,
+        "supplier_ts_tag_bookings": 12,
+        "supplier_ts_tag_rate": 0.001426872770511296,
+        "activity_valid_sev12_cases": 0,
+        "activity_weighted_cases": 0,
+        "activity_weighted_case_rate": 0.0,
+        "crit_in_scope": true,
+        "crit_min_reviews": true,
+        "crit_flexible_cancellation": true,
+        "crit_ts_no_severe_case": true,
+        "crit_ts_case_rate": true,
+        "crit_ts_tag_rate": true,
+        "crit_defect_rate": true,
+        "crit_pickup_rate": true,
+        "crit_rating": false,
+        "crit_defect_rate_min": true,
+        "crit_pickup_rate_min": true,
+        "crit_rating_min": true,
+        "meets_entry": true,
+        "meets_ts": true,
+        "meets_excellence": false,
+        "has_badge": false,
+        "has_badge_min": true,
+        "dbr_tags": [
+          {
+            "booking_id": 412954687,
+            "travel_date": "2026-06-15",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 414975940,
+            "travel_date": "2026-06-25",
+            "defect_tag": "Guide Language Wrong or Low Proficiency",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 416024221,
+            "travel_date": "2026-06-28",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 417069627,
+            "travel_date": "2026-07-03",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 419858279,
+            "travel_date": "2026-07-12",
+            "defect_tag": "Unclear Meeting Point Location",
+            "defect_category": "Meeting Point Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 419858279,
+            "travel_date": "2026-07-12",
+            "defect_tag": "Activity Oversubscribed",
+            "defect_category": "Too Many People",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 420763369,
+            "travel_date": "2026-07-18",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 420919524,
+            "travel_date": "2026-07-18",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 414006565,
+            "travel_date": "2026-08-01",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 423540604,
+            "travel_date": "2026-08-01",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 428449382,
+            "travel_date": "2026-08-07",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 433418644,
+            "travel_date": "2026-09-02",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 426897524,
+            "travel_date": "2026-09-07",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 434017825,
+            "travel_date": "2026-09-26",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 436481418,
+            "travel_date": "2026-09-27",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 437672155,
+            "travel_date": "2026-10-01",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 446553559,
+            "travel_date": "2026-10-23",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 436086937,
+            "travel_date": "2026-10-24",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 436086937,
+            "travel_date": "2026-10-24",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 449118114,
+            "travel_date": "2026-10-28",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 455515103,
+            "travel_date": "2026-11-17",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 455515103,
+            "travel_date": "2026-11-17",
+            "defect_tag": "Extra Charge",
+            "defect_category": "Payment Problems",
+            "defect_source": "review"
+          }
+        ],
+        "pickup_problem_rate": {
+          "rate": 0.001195457262402869,
+          "pickup_defect_bookings": 4,
+          "applicable_records": [
+            {
+              "booking_id": 411786298,
+              "travel_date": "2026-06-14",
+              "defect_tag": "Pickup/Guide Late or No Show",
+              "defect_category": "Pickup Problems",
+              "defect_source": "relay"
+            },
+            {
+              "booking_id": 433064230,
+              "travel_date": "2026-08-21",
+              "defect_tag": "Unclear Pickup Information",
+              "defect_category": "Pickup Problems",
+              "defect_source": "relay"
+            },
+            {
+              "booking_id": 433064230,
+              "travel_date": "2026-08-21",
+              "defect_tag": "Unclear Pickup Information",
+              "defect_category": "Pickup Problems",
+              "defect_source": "care_chat"
+            },
+            {
+              "booking_id": 449118114,
+              "travel_date": "2026-10-28",
+              "defect_tag": "Pickup/Guide Late or No Show",
+              "defect_category": "Pickup Problems",
+              "defect_source": "review"
+            },
+            {
+              "booking_id": 452684307,
+              "travel_date": "2026-11-03",
+              "defect_tag": "Unclear Pickup Information",
+              "defect_category": "Pickup Problems",
+              "defect_source": "relay"
+            }
+          ]
+        },
+        "trust_and_safety_tags": [
+          "Accident Injury",
+          "Reckless Behavior",
+          "Safety Equipment Not Available",
+          "Transport Low Quality",
+          "Unsafe Environment"
+        ],
+        "quality_breakdown": {
+          "Supplier Not Responsive": 10,
+          "Activity Not As Advertised": 6,
+          "Activity Oversubscribed": 1,
+          "Extra Charge": 1,
+          "Unexpected Cancellation": 1,
+          "Unclear Meeting Point Location": 1,
+          "Guide Language Wrong or Low Proficiency": 1
+        },
+        "pickup_breakdown": {
+          "Unclear Pickup Information": 2,
+          "Pickup/Guide Late or No Show": 2
+        },
+        "dbr_reconciliation": {
+          "quality_defect_bookings": 19,
+          "tagged_quality_bookings": 19,
+          "of_which_supplier_cancellations_counted_not_displayed": 0,
+          "pickup_defect_bookings": 4
+        },
+        "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+        "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+        "period_start": "2026-06-01",
+        "period_end": "2026-11-30",
+        "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+        "reviews": [
+          {
+            "booking_id": 455515103,
+            "travel_date": "2026-11-17",
+            "review_date": "2026-11-19",
+            "rating": 3,
+            "language": "de",
+            "tags": [
+              "Activity Not As Advertised",
+              "Audio Guide Missing or Not in language promised",
+              "Extra Charge"
+            ],
+            "comment": "Der Stopp an der Freiheitsstatue war ausreichend lang, so dass jeder Bilder machen konnte. Wir haben die Tour im November gemacht, so dass es bei der Startzeit 19 Uhr schon komplett dunkel war.. Damit passt die Tour in keiner Weise zur Tourbeachreibung. Man hätte die Startzeit einfach nach vorne verlegen müssen bei Winterfahrten. Als Deutsche wollten wir den Audio Guide nutzen. Das ging auch, passte aber in keiner Weise zum Vortrag des Guide. Außerdem macht der Audio Guide nur im Hellen Sinn, weil auf Farben der Gebäude referenziert wird, die man im Dunkeln gar nicht erkennen kann. Aber ein Hauptkritikpunkt ist, dass jetzt auch schon auf den Ausflugsschiffen versucht wird, mehr Geld aus den Touristen herauszuquetschen. Eine ganze Seite des Oberdecks war mit etwas besseren Stühlen ausgestattet und mit einer Kordel abgesperrt. Nicht überraschend war es die Seite ,die die tolle Aussicht auf Manhattan hatte. Gegen Aufpreis konnte man sich dort hinsetzen. Unterirdisch!"
+          },
+          {
+            "booking_id": 446553559,
+            "travel_date": "2026-10-23",
+            "review_date": "2026-11-01",
+            "rating": 4,
+            "language": "de",
+            "tags": [
+              "Activity Not As Advertised"
+            ],
+            "comment": "Der Sunset war bei der Abfahrt schon vorbei. Schade, wird die Fahrt im Herbst nicht nach vorne geschoben. Den Sunset während der Fahrt erleben zu können, stelle ich mir traumhaft vor. Als bitte Fahrten unbedingt zeitlich anpassen, oder Ausschreibung ändern."
+          },
+          {
+            "booking_id": 449118114,
+            "travel_date": "2026-10-28",
+            "review_date": "2026-10-31",
+            "rating": 4,
+            "language": "de",
+            "tags": [
+              "Activity Not As Advertised",
+              "Food or Drinks Low Quality or Not As Advertised",
+              "Pickup/Guide Late or No Show"
+            ],
+            "comment": "Die versprochene Band hat gefehlt. Ansonsten ein schöner Abend."
+          },
+          {
+            "booking_id": 437672155,
+            "travel_date": "2026-10-01",
+            "review_date": "2026-10-10",
+            "rating": 2,
+            "language": "de",
+            "tags": [
+              "Activity Not As Advertised"
+            ],
+            "comment": "Leider war dies keine Sunset Tour, da das Schiff erst nach dem Sonnenuntergang losgefahren ist. Das fanden wir vor zwei Jahren besser. Da hatten wir auch den Sonnenuntergang während der Fahrt gesehen. Da waren wir dieses Mal etwas enttäuscht."
+          },
+          {
+            "booking_id": 433418644,
+            "travel_date": "2026-09-02",
+            "review_date": "2026-09-13",
+            "rating": 5,
+            "language": "de",
+            "tags": [
+              "Supplier Not Responsive"
+            ],
+            "comment": "Schifffahrt am Abend - New York zu Wasser. War ein ganz besonderes Erlebnis. Anbieter änderte mein Ticket flexibel auf den Abend am nächsten Tag."
+          },
+          {
+            "booking_id": 420763369,
+            "travel_date": "2026-07-18",
+            "review_date": "2026-07-24",
+            "rating": 5,
+            "language": "en",
+            "tags": [
+              "Supplier Not Responsive"
+            ],
+            "comment": "it rained but still great."
+          },
+          {
+            "booking_id": 417069627,
+            "travel_date": "2026-07-03",
+            "review_date": "2026-07-04",
+            "rating": 1,
+            "language": "en",
+            "tags": [
+              "Accident Injury",
+              "Activity Not As Advertised",
+              "Reckless Behavior",
+              "Too Crowded",
+              "Unsafe Environment"
+            ],
+            "comment": "60-70% of seating space for the cruise is indoor. Outdoor gets extremely overcrowded. Cruise went through extreme weather for half an hour not caring about anything. NPC's ramping up the reviews, but this cruise is nowhere close to being worth the money. Avoid. Till next time :)"
+          },
+          {
+            "booking_id": 414975940,
+            "travel_date": "2026-06-25",
+            "review_date": "2026-07-02",
+            "rating": 5,
+            "language": "it",
+            "tags": [
+              "Guide Language Wrong or Low Proficiency"
+            ],
+            "comment": "bellissima esperienza unica pecca la guida solo in inglese"
+          }
+        ],
+        "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+        "cancellations": [],
+        "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+        "ts_case_rate": {
+          "weighted_cases": 0,
+          "rate": 0.0,
+          "bar": 0.0003,
+          "min_cases": 2,
+          "affected_bookings": 0,
+          "cases": []
+        },
+        "ts_tag_records": [
+          {
+            "booking_id": 417069627,
+            "travel_date": "2026-07-03",
+            "defect_tag": "Accident Injury",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 417069627,
+            "travel_date": "2026-07-03",
+            "defect_tag": "Reckless Behavior",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 417069627,
+            "travel_date": "2026-07-03",
+            "defect_tag": "Unsafe Environment",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 418059202,
+            "travel_date": "2026-07-08",
+            "defect_tag": "Transport Low Quality",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 406222929,
+            "travel_date": "2026-07-25",
+            "defect_tag": "Transport Low Quality",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 425795974,
+            "travel_date": "2026-08-16",
+            "defect_tag": "Safety Equipment Not Available",
+            "defect_source": "care_api"
+          }
+        ],
+        "ts_breakdown": {
+          "Transport Low Quality": 2,
+          "Reckless Behavior": 1,
+          "Accident Injury": 1,
+          "Unsafe Environment": 1,
+          "Safety Equipment Not Available": 1
+        }
+      },
+      {
+        "tour_id": 683,
+        "activity_title": "NYC The Beast High-Speed Speedboat Ride",
+        "supplier_id": 219,
+        "on_simulator_pages": false,
+        "l0_category": "Guided",
+        "l1_category": "Adventure Tours",
+        "l2_category": "Sailing & Small Boat Tours",
+        "has_pickup": false,
+        "home_city_id": 59,
+        "home_city": "New York City",
+        "home_country": "United States",
+        "window_start": "2026-06-01",
+        "window_end": "2026-11-30",
+        "total_bookings": 1821,
+        "total_travel_days": 1821,
+        "defect_denominator": 1821,
+        "reviews_in_window": 344,
+        "rating_in_window": 4.8023255813953485,
+        "rating_sd": 0.768471542585351,
+        "cancellation_policy_type": "standard",
+        "custom_cancellation_offset_hours": null,
+        "quality_defect_bookings": 34,
+        "quality_defect_rate": 0.018671059857221308,
+        "pickup_defect_bookings": 3,
+        "pickup_defect_rate": 0.0016474464579901153,
+        "non_fm_cancellations": 3,
+        "non_fm_cxl_rate": 0.0016474464579901153,
+        "non_fm_cancellations_dbr": 3,
+        "defective_bookings_platform": null,
+        "platform_dbr": null,
+        "destination_step": 3,
+        "defect_rate_bar": 0.015,
+        "rating_bar": 4.7,
+        "ts_tag_bookings": 1,
+        "ts_tag_rate": 0.0005491488193300384,
+        "supplier_valid_sev12_cases": 0,
+        "supplier_weighted_cases": 1.0,
+        "supplier_valid_cases": 1,
+        "supplier_plausible_cases": 0,
+        "supplier_bookings_ts_months": null,
+        "supplier_weighted_case_rate": 0.0001189060642093,
+        "supplier_ts_tag_bookings": 12,
+        "supplier_ts_tag_rate": 0.001426872770511296,
+        "activity_valid_sev12_cases": 0,
+        "activity_weighted_cases": 0,
+        "activity_weighted_case_rate": 0.0,
+        "crit_in_scope": true,
+        "crit_min_reviews": true,
+        "crit_flexible_cancellation": true,
+        "crit_ts_no_severe_case": true,
+        "crit_ts_case_rate": true,
+        "crit_ts_tag_rate": true,
+        "crit_defect_rate": false,
+        "crit_pickup_rate": true,
+        "crit_rating": true,
+        "crit_defect_rate_min": true,
+        "crit_pickup_rate_min": true,
+        "crit_rating_min": true,
+        "meets_entry": true,
+        "meets_ts": true,
+        "meets_excellence": false,
+        "has_badge": false,
+        "has_badge_min": true,
+        "dbr_tags": [
+          {
+            "booking_id": 409887209,
+            "travel_date": "2026-06-03",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 407641832,
+            "travel_date": "2026-06-11",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 407641832,
+            "travel_date": "2026-06-11",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_api"
+          },
+          {
+            "booking_id": 414285391,
+            "travel_date": "2026-06-21",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 416090910,
+            "travel_date": "2026-07-02",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 415547375,
+            "travel_date": "2026-07-06",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 417123552,
+            "travel_date": "2026-07-06",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 387495489,
+            "travel_date": "2026-07-16",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 420802505,
+            "travel_date": "2026-07-16",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 420928466,
+            "travel_date": "2026-07-16",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 415074104,
+            "travel_date": "2026-07-17",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_api"
+          },
+          {
+            "booking_id": 417870697,
+            "travel_date": "2026-07-17",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 417870697,
+            "travel_date": "2026-07-17",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 421177786,
+            "travel_date": "2026-07-18",
+            "defect_tag": "Extra Charge",
+            "defect_category": "Payment Problems",
+            "defect_source": "care_api"
+          },
+          {
+            "booking_id": 421177786,
+            "travel_date": "2026-07-18",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_api"
+          },
+          {
+            "booking_id": 422323636,
+            "travel_date": "2026-07-20",
+            "defect_tag": "Attraction Closed",
+            "defect_category": "Attraction Closed",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 422323636,
+            "travel_date": "2026-07-20",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 410585119,
+            "travel_date": "2026-07-21",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 422605158,
+            "travel_date": "2026-07-21",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 386350357,
+            "travel_date": "2026-07-28",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_api"
+          },
+          {
+            "booking_id": 394304120,
+            "travel_date": "2026-07-28",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 427416395,
+            "travel_date": "2026-08-07",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 429409977,
+            "travel_date": "2026-08-10",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 429854844,
+            "travel_date": "2026-08-12",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_api"
+          },
+          {
+            "booking_id": 436551226,
+            "travel_date": "2026-09-01",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 438342105,
+            "travel_date": "2026-09-07",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 438327677,
+            "travel_date": "2026-09-26",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 432421912,
+            "travel_date": "2026-09-27",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 443208702,
+            "travel_date": "2026-09-30",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 443886467,
+            "travel_date": "2026-10-06",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 443974810,
+            "travel_date": "2026-10-09",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 444307077,
+            "travel_date": "2026-10-10",
+            "defect_tag": "Unsuitable For Disabled Customers",
+            "defect_category": "Unsuitable For Disabled Customers",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 444307077,
+            "travel_date": "2026-10-10",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 445819302,
+            "travel_date": "2026-10-10",
+            "defect_tag": "Unclear Meeting Point Location",
+            "defect_category": "Meeting Point Problems",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 445778533,
+            "travel_date": "2026-10-11",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_api"
+          },
+          {
+            "booking_id": 445778533,
+            "travel_date": "2026-10-11",
+            "defect_tag": "Supplier Not Responsive",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_api"
+          },
+          {
+            "booking_id": 447758174,
+            "travel_date": "2026-10-12",
+            "defect_tag": "Attraction Closed",
+            "defect_category": "Attraction Closed",
+            "defect_source": "care_chat"
+          }
+        ],
+        "pickup_problem_rate": {
+          "rate": 0.0016474464579901153,
+          "pickup_defect_bookings": 3,
+          "applicable_records": [
+            {
+              "booking_id": 387495489,
+              "travel_date": "2026-07-16",
+              "defect_tag": "Pickup/Guide Late or No Show",
+              "defect_category": "Pickup Problems",
+              "defect_source": "review"
+            },
+            {
+              "booking_id": 422323636,
+              "travel_date": "2026-07-20",
+              "defect_tag": "Pickup/Guide Late or No Show",
+              "defect_category": "Pickup Problems",
+              "defect_source": "review"
+            },
+            {
+              "booking_id": 422967210,
+              "travel_date": "2026-08-06",
+              "defect_tag": "Unclear Pickup Information",
+              "defect_category": "Pickup Problems",
+              "defect_source": "relay"
+            }
+          ]
+        },
+        "trust_and_safety_tags": [
+          "Transport Breakdown"
+        ],
+        "quality_breakdown": {
+          "Unexpected Cancellation": 21,
+          "Supplier Not Responsive": 9,
+          "Attraction Closed": 2,
+          "Extra Charge": 1,
+          "Unclear Meeting Point Location": 1,
+          "Unsuitable For Disabled Customers": 1
+        },
+        "pickup_breakdown": {
+          "Pickup/Guide Late or No Show": 2,
+          "Unclear Pickup Information": 1
+        },
+        "dbr_reconciliation": {
+          "quality_defect_bookings": 34,
+          "tagged_quality_bookings": 31,
+          "of_which_supplier_cancellations_counted_not_displayed": 3,
+          "pickup_defect_bookings": 3
+        },
+        "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+        "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+        "period_start": "2026-06-01",
+        "period_end": "2026-11-30",
+        "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+        "reviews": [
+          {
+            "booking_id": 422323636,
+            "travel_date": "2026-07-20",
+            "review_date": "2026-07-21",
+            "rating": 1,
+            "language": "lt",
+            "tags": [
+              "Attraction Closed",
+              "No Ticket Needed",
+              "Pickup/Guide Late or No Show",
+              "Unexpected Cancellation"
+            ],
+            "comment": "Pramoga pirmadieniais nevyksta, nors bilietus įsigyti šiai dienai leido. Kaip atgauti pinigus?"
+          },
+          {
+            "booking_id": 387495489,
+            "travel_date": "2026-07-16",
+            "review_date": "2026-07-19",
+            "rating": 1,
+            "language": "pt",
+            "tags": [
+              "Pickup/Guide Late or No Show",
+              "Unexpected Cancellation"
+            ],
+            "comment": "Passeio não aconteceu, cancelaram no dia do passeio. Ofereceram um passeio com o barco tradicional da circle line que imagino custar muito menos"
+          },
+          {
+            "booking_id": 416090910,
+            "travel_date": "2026-07-02",
+            "review_date": "2026-07-03",
+            "rating": 5,
+            "language": "en",
+            "tags": [
+              "No Ticket Needed",
+              "Unexpected Cancellation"
+            ],
+            "comment": "Super fun. Great way to see statue of liberty. Prepared to get wet not from the water splashes but because of the crew with their water guns."
+          },
+          {
+            "booking_id": 414285391,
+            "travel_date": "2026-06-21",
+            "review_date": "2026-06-25",
+            "rating": 2,
+            "language": "en",
+            "tags": [
+              "Supplier Not Responsive"
+            ],
+            "comment": "I had a personal emergency with my sin, wrote to see of i could change the date and nobody answered"
+          },
+          {
+            "booking_id": 409887209,
+            "travel_date": "2026-06-03",
+            "review_date": "2026-06-11",
+            "rating": 1,
+            "language": "nl",
+            "tags": [
+              "Confirmation Not Received",
+              "Supplier Not Responsive",
+              "Voucher Not Accepted"
+            ],
+            "comment": "Het is een geweldige ervaring the beast. 1 ster voor het your guide omdat ze niet bereikbaar waren telefonisch en twee mails voor een wijziging omdat ik blijkbaar een onjuiste pier had. Ik heb opnieuw kaartjes moeten kopen, dus dubbel betaald. Geld niet teruggekregen geen enkele reactie."
+          }
+        ],
+        "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+        "cancellations": [
+          {
+            "travel_date": "2026-10-09",
+            "participants": 3,
+            "cancelled_on": "2026-10-09"
+          },
+          {
+            "travel_date": "2026-10-17",
+            "participants": 2,
+            "cancelled_on": "2026-10-12"
+          },
+          {
+            "travel_date": "2026-10-17",
+            "participants": 2,
+            "cancelled_on": "2026-10-12"
+          }
+        ],
+        "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+        "ts_case_rate": {
+          "weighted_cases": 0,
+          "rate": 0.0,
+          "bar": 0.0003,
+          "min_cases": 2,
+          "affected_bookings": 0,
+          "cases": []
+        },
+        "ts_tag_records": [
+          {
+            "booking_id": 429854844,
+            "travel_date": "2026-08-12",
+            "defect_tag": "Transport Breakdown",
+            "defect_source": "care_api"
+          }
+        ],
+        "ts_breakdown": {
+          "Transport Breakdown": 1
+        }
+      },
+      {
+        "tour_id": 679,
+        "activity_title": "Circle Line's Best of NYC: Cruise Around Manhattan & Statue of Liberty",
+        "supplier_id": 219,
+        "on_simulator_pages": false,
+        "l0_category": "Other",
+        "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+        "l2_category": "Sightseeing Cruises",
+        "has_pickup": false,
+        "home_city_id": 59,
+        "home_city": "New York City",
+        "home_country": "United States",
+        "window_start": "2026-06-01",
+        "window_end": "2026-11-30",
+        "total_bookings": 1321,
+        "total_travel_days": 1321,
+        "defect_denominator": 1321,
+        "reviews_in_window": 268,
+        "rating_in_window": 4.641791044776119,
+        "rating_sd": 0.7485615176371907,
+        "cancellation_policy_type": "standard",
+        "custom_cancellation_offset_hours": null,
+        "quality_defect_bookings": 7,
+        "quality_defect_rate": 0.005299015897047691,
+        "pickup_defect_bookings": 1,
+        "pickup_defect_rate": 0.000757002271006813,
+        "non_fm_cancellations": 0,
+        "non_fm_cxl_rate": 0.0,
+        "non_fm_cancellations_dbr": 0,
+        "defective_bookings_platform": null,
+        "platform_dbr": null,
+        "destination_step": 3,
+        "defect_rate_bar": 0.015,
+        "rating_bar": 4.7,
+        "ts_tag_bookings": 1,
+        "ts_tag_rate": 0.000757002271006813,
+        "supplier_valid_sev12_cases": 0,
+        "supplier_weighted_cases": 1.0,
+        "supplier_valid_cases": 1,
+        "supplier_plausible_cases": 0,
+        "supplier_bookings_ts_months": null,
+        "supplier_weighted_case_rate": 0.0001189060642093,
+        "supplier_ts_tag_bookings": 12,
+        "supplier_ts_tag_rate": 0.001426872770511296,
+        "activity_valid_sev12_cases": 0,
+        "activity_weighted_cases": 0,
+        "activity_weighted_case_rate": 0.0,
+        "crit_in_scope": true,
+        "crit_min_reviews": true,
+        "crit_flexible_cancellation": true,
+        "crit_ts_no_severe_case": true,
+        "crit_ts_case_rate": true,
+        "crit_ts_tag_rate": true,
+        "crit_defect_rate": true,
+        "crit_pickup_rate": true,
+        "crit_rating": false,
+        "crit_defect_rate_min": true,
+        "crit_pickup_rate_min": true,
+        "crit_rating_min": true,
+        "meets_entry": true,
+        "meets_ts": true,
+        "meets_excellence": false,
+        "has_badge": false,
+        "has_badge_min": true,
+        "dbr_tags": [
+          {
+            "booking_id": 382911709,
+            "travel_date": "2026-06-22",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 408751711,
+            "travel_date": "2026-07-18",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 378828455,
+            "travel_date": "2026-07-21",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 381862891,
+            "travel_date": "2026-07-24",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 381862891,
+            "travel_date": "2026-07-24",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 413625109,
+            "travel_date": "2026-08-14",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 447092419,
+            "travel_date": "2026-10-12",
+            "defect_tag": "Extra Charge",
+            "defect_category": "Payment Problems",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 452417425,
+            "travel_date": "2026-11-02",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          }
+        ],
+        "pickup_problem_rate": {
+          "rate": 0.000757002271006813,
+          "pickup_defect_bookings": 1,
+          "applicable_records": [
+            {
+              "booking_id": 410449207,
+              "travel_date": "2026-06-21",
+              "defect_tag": "Unclear Pickup Information",
+              "defect_category": "Pickup Problems",
+              "defect_source": "relay"
+            }
+          ]
+        },
+        "trust_and_safety_tags": [
+          "Damage To Belongings"
+        ],
+        "quality_breakdown": {
+          "Activity Not As Advertised": 4,
+          "Unexpected Cancellation": 3,
+          "Extra Charge": 1
+        },
+        "pickup_breakdown": {
+          "Unclear Pickup Information": 1
+        },
+        "dbr_reconciliation": {
+          "quality_defect_bookings": 7,
+          "tagged_quality_bookings": 7,
+          "of_which_supplier_cancellations_counted_not_displayed": 0,
+          "pickup_defect_bookings": 1
+        },
+        "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+        "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+        "period_start": "2026-06-01",
+        "period_end": "2026-11-30",
+        "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+        "reviews": [
+          {
+            "booking_id": 452417425,
+            "travel_date": "2026-11-02",
+            "review_date": "2026-11-07",
+            "rating": 4,
+            "language": "en",
+            "tags": [
+              "Activity Not As Advertised",
+              "Change Pick Up Location"
+            ],
+            "comment": "We were really looking forward to the full circumnavigation of Manhattan. When boarding we were informed that this wouldn't happen due to the height of the boat/bridges - clearly something already known. If we had been informed at booking we could have booked later in the day for a lower tide. Otherwise a great way to see all the main sites and more from the river & sea channel"
+          },
+          {
+            "booking_id": 447092419,
+            "travel_date": "2026-10-12",
+            "review_date": "2026-10-13",
+            "rating": 5,
+            "language": "de",
+            "tags": [
+              "Audio Guide Broken",
+              "Extra Charge"
+            ],
+            "comment": "Alles hat super geklappt außer die Audioguide wofür man 15€ zusätzlich zahlen musste und schwierig war es zu installieren."
+          },
+          {
+            "booking_id": 413625109,
+            "travel_date": "2026-08-14",
+            "review_date": "2026-08-16",
+            "rating": 3,
+            "language": "en",
+            "tags": [
+              "Activity Not As Advertised",
+              "Change Pick Up Location"
+            ],
+            "comment": "The route was not what they are selling. We did not go around M@nhatt@n island 'due to high tides'. Well, they could have known that beforehand that morning tides are high. I wonder what they told the next group as an excuse."
+          },
+          {
+            "booking_id": 408751711,
+            "travel_date": "2026-07-18",
+            "review_date": "2026-07-22",
+            "rating": 3,
+            "language": "de",
+            "tags": [
+              "Activity Not As Advertised",
+              "Duration Not As Advertised",
+              "Unexpected Change to Activity"
+            ],
+            "comment": "check inn war unkompliziert, leider musste man sich einen Audioguide herunterladen. Die Plätze waren auf der von Manhatten aus gegenüberliegenden Seite, die andere war für Premium Seats reserviert. Nach der halben Tour, war Ende und das Schiff kehrt um. Leider ohne einen Hinweis warum."
+          }
+        ],
+        "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+        "cancellations": [],
+        "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+        "ts_case_rate": {
+          "weighted_cases": 0,
+          "rate": 0.0,
+          "bar": 0.0003,
+          "min_cases": 2,
+          "affected_bookings": 0,
+          "cases": []
+        },
+        "ts_tag_records": [
+          {
+            "booking_id": 443217386,
+            "travel_date": "2026-10-02",
+            "defect_tag": "Damage To Belongings",
+            "defect_source": "review"
+          }
+        ],
+        "ts_breakdown": {
+          "Damage To Belongings": 1
+        }
+      },
+      {
+        "tour_id": 681,
+        "activity_title": "Circle Line: 90-Min NYC Landmarks & Statue of Liberty Cruise",
+        "supplier_id": 219,
+        "on_simulator_pages": false,
+        "l0_category": "Other",
+        "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+        "l2_category": "Sightseeing Cruises",
+        "has_pickup": false,
+        "home_city_id": 59,
+        "home_city": "New York City",
+        "home_country": "United States",
+        "window_start": "2026-06-01",
+        "window_end": "2026-11-30",
+        "total_bookings": 717,
+        "total_travel_days": 717,
+        "defect_denominator": 717,
+        "reviews_in_window": 99,
+        "rating_in_window": 4.777777777777778,
+        "rating_sd": 0.46413306403852217,
+        "cancellation_policy_type": "standard",
+        "custom_cancellation_offset_hours": null,
+        "quality_defect_bookings": 4,
+        "quality_defect_rate": 0.005578800557880056,
+        "pickup_defect_bookings": 0,
+        "pickup_defect_rate": 0.0,
+        "non_fm_cancellations": 0,
+        "non_fm_cxl_rate": 0.0,
+        "non_fm_cancellations_dbr": 0,
+        "defective_bookings_platform": null,
+        "platform_dbr": null,
+        "destination_step": 3,
+        "defect_rate_bar": 0.015,
+        "rating_bar": 4.7,
+        "ts_tag_bookings": 0,
+        "ts_tag_rate": 0.0,
+        "supplier_valid_sev12_cases": 0,
+        "supplier_weighted_cases": 1.0,
+        "supplier_valid_cases": 1,
+        "supplier_plausible_cases": 0,
+        "supplier_bookings_ts_months": null,
+        "supplier_weighted_case_rate": 0.0001189060642093,
+        "supplier_ts_tag_bookings": 12,
+        "supplier_ts_tag_rate": 0.001426872770511296,
+        "activity_valid_sev12_cases": 0,
+        "activity_weighted_cases": 0,
+        "activity_weighted_case_rate": 0.0,
+        "crit_in_scope": true,
+        "crit_min_reviews": true,
+        "crit_flexible_cancellation": true,
+        "crit_ts_no_severe_case": true,
+        "crit_ts_case_rate": true,
+        "crit_ts_tag_rate": true,
+        "crit_defect_rate": true,
+        "crit_pickup_rate": true,
+        "crit_rating": true,
+        "crit_defect_rate_min": true,
+        "crit_pickup_rate_min": true,
+        "crit_rating_min": true,
+        "meets_entry": true,
+        "meets_ts": true,
+        "meets_excellence": true,
+        "has_badge": true,
+        "has_badge_min": true,
+        "dbr_tags": [
+          {
+            "booking_id": 440904858,
+            "travel_date": "2026-09-27",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 386160486,
+            "travel_date": "2026-09-30",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 393254255,
+            "travel_date": "2026-10-21",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 450948820,
+            "travel_date": "2026-10-28",
+            "defect_tag": "Guide Language Wrong or Low Proficiency",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "care_chat"
+          }
+        ],
+        "pickup_problem_rate": {
+          "rate": 0.0,
+          "pickup_defect_bookings": 0,
+          "applicable_records": []
+        },
+        "trust_and_safety_tags": [],
+        "quality_breakdown": {
+          "Unexpected Cancellation": 2,
+          "Activity Not As Advertised": 1,
+          "Guide Language Wrong or Low Proficiency": 1
+        },
+        "pickup_breakdown": {},
+        "dbr_reconciliation": {
+          "quality_defect_bookings": 4,
+          "tagged_quality_bookings": 4,
+          "of_which_supplier_cancellations_counted_not_displayed": 0,
+          "pickup_defect_bookings": 0
+        },
+        "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+        "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+        "period_start": "2026-06-01",
+        "period_end": "2026-11-30",
+        "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+        "reviews": [
+          {
+            "booking_id": 393254255,
+            "travel_date": "2026-10-21",
+            "review_date": "2026-10-22",
+            "rating": 4,
+            "language": "de",
+            "tags": [
+              "Activity Not As Advertised",
+              "Change Pick Up Location"
+            ],
+            "comment": "Leider hat GetYourGuide eine Cruise um 11:30 Uhr ausgewiesen, die es gar nicht mehr gab. Dadurch hatten wir 1.5 Std. Wartezeit. Sehr schade."
+          }
+        ],
+        "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+        "cancellations": [],
+        "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+        "ts_case_rate": {
+          "weighted_cases": 0,
+          "rate": 0.0,
+          "bar": 0.0003,
+          "min_cases": 2,
+          "affected_bookings": 0,
+          "cases": []
+        },
+        "ts_tag_records": [],
+        "ts_breakdown": {}
+      },
+      {
+        "tour_id": 1079752,
+        "activity_title": "Circle Line NYC: Fall Foliage and Oktoberfest Cruise",
+        "supplier_id": 219,
+        "on_simulator_pages": false,
+        "l0_category": "Other",
+        "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+        "l2_category": "Sightseeing Cruises",
+        "has_pickup": false,
+        "home_city_id": 59,
+        "home_city": "New York City",
+        "home_country": "United States",
+        "window_start": "2026-06-01",
+        "window_end": "2026-11-30",
+        "total_bookings": 354,
+        "total_travel_days": 354,
+        "defect_denominator": 354,
+        "reviews_in_window": 51,
+        "rating_in_window": 4.0588235294117645,
+        "rating_sd": 1.255575799478189,
+        "cancellation_policy_type": "standard",
+        "custom_cancellation_offset_hours": null,
+        "quality_defect_bookings": 3,
+        "quality_defect_rate": 0.00847457627118644,
+        "pickup_defect_bookings": 1,
+        "pickup_defect_rate": 0.002824858757062147,
+        "non_fm_cancellations": 0,
+        "non_fm_cxl_rate": 0.0,
+        "non_fm_cancellations_dbr": 0,
+        "defective_bookings_platform": null,
+        "platform_dbr": null,
+        "destination_step": 3,
+        "defect_rate_bar": 0.015,
+        "rating_bar": 4.7,
+        "ts_tag_bookings": 2,
+        "ts_tag_rate": 0.005649717514124294,
+        "supplier_valid_sev12_cases": 0,
+        "supplier_weighted_cases": 1.0,
+        "supplier_valid_cases": 1,
+        "supplier_plausible_cases": 0,
+        "supplier_bookings_ts_months": null,
+        "supplier_weighted_case_rate": 0.0001189060642093,
+        "supplier_ts_tag_bookings": 12,
+        "supplier_ts_tag_rate": 0.001426872770511296,
+        "activity_valid_sev12_cases": 0,
+        "activity_weighted_cases": 0,
+        "activity_weighted_case_rate": 0.0,
+        "crit_in_scope": true,
+        "crit_min_reviews": true,
+        "crit_flexible_cancellation": true,
+        "crit_ts_no_severe_case": true,
+        "crit_ts_case_rate": true,
+        "crit_ts_tag_rate": false,
+        "crit_defect_rate": true,
+        "crit_pickup_rate": true,
+        "crit_rating": false,
+        "crit_defect_rate_min": true,
+        "crit_pickup_rate_min": true,
+        "crit_rating_min": false,
+        "meets_entry": true,
+        "meets_ts": false,
+        "meets_excellence": false,
+        "has_badge": false,
+        "has_badge_min": false,
+        "dbr_tags": [
+          {
+            "booking_id": 431281173,
+            "travel_date": "2026-10-11",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "relay"
+          },
+          {
+            "booking_id": 427003102,
+            "travel_date": "2026-10-30",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 448244579,
+            "travel_date": "2026-11-08",
+            "defect_tag": "Unexpected Cancellation",
+            "defect_category": "Communication Problems",
+            "defect_source": "care_chat"
+          }
+        ],
+        "pickup_problem_rate": {
+          "rate": 0.002824858757062147,
+          "pickup_defect_bookings": 1,
+          "applicable_records": [
+            {
+              "booking_id": 427003102,
+              "travel_date": "2026-10-30",
+              "defect_tag": "Pickup/Guide Late or No Show",
+              "defect_category": "Pickup Problems",
+              "defect_source": "review"
+            }
+          ]
+        },
+        "trust_and_safety_tags": [
+          "Accident Injury",
+          "Aggressive Abusive Behaviour",
+          "Reckless Behavior",
+          "Unsafe Environment"
+        ],
+        "quality_breakdown": {
+          "Activity Not As Advertised": 2,
+          "Unexpected Cancellation": 1
+        },
+        "pickup_breakdown": {
+          "Pickup/Guide Late or No Show": 1
+        },
+        "dbr_reconciliation": {
+          "quality_defect_bookings": 3,
+          "tagged_quality_bookings": 3,
+          "of_which_supplier_cancellations_counted_not_displayed": 0,
+          "pickup_defect_bookings": 1
+        },
+        "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+        "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+        "period_start": "2026-06-01",
+        "period_end": "2026-11-30",
+        "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+        "reviews": [
+          {
+            "booking_id": 427003102,
+            "travel_date": "2026-10-30",
+            "review_date": "2026-10-31",
+            "rating": 1,
+            "language": "en",
+            "tags": [
+              "Activity Not As Advertised",
+              "Duration Not As Advertised",
+              "Food or Drinks Low Quality or Not As Advertised",
+              "Pickup/Guide Late or No Show",
+              "Unexpected Change to Activity"
+            ],
+            "comment": "I did not enjoy the cruise at all. The cost of food on the cruise was insane. $31.00 for 2 pretzels and 1 plain bagelvwith nothing on it. $16.00 for 3 bottles if Aquafina water totally unacceptable. The sound system had so much static you could not hear the guide and Octoberfest band playing on the top level. The trip was suppose to ride up to Bear Mt and turn around. We did not the best turned a little past the Mario Cuomo Bridge . Thride was suppose to be 10am to 2pm and we arrived back to the dock well before 2pm. This ride was not worth $69.00 per person. I will never take a cruise ride with the NEW YORK CIRCLE LINE again."
+          }
+        ],
+        "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+        "cancellations": [],
+        "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+        "ts_case_rate": {
+          "weighted_cases": 0,
+          "rate": 0.0,
+          "bar": 0.0003,
+          "min_cases": 2,
+          "affected_bookings": 0,
+          "cases": []
+        },
+        "ts_tag_records": [
+          {
+            "booking_id": 446314396,
+            "travel_date": "2026-10-16",
+            "defect_tag": "Accident Injury",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 446314396,
+            "travel_date": "2026-10-16",
+            "defect_tag": "Unsafe Environment",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 450835322,
+            "travel_date": "2026-11-08",
+            "defect_tag": "Aggressive Abusive Behaviour",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 450835322,
+            "travel_date": "2026-11-08",
+            "defect_tag": "Reckless Behavior",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 450835322,
+            "travel_date": "2026-11-08",
+            "defect_tag": "Unsafe Environment",
+            "defect_source": "review"
+          }
+        ],
+        "ts_breakdown": {
+          "Unsafe Environment": 2,
+          "Accident Injury": 1,
+          "Aggressive Abusive Behaviour": 1,
+          "Reckless Behavior": 1
+        }
+      },
+      {
+        "tour_id": 684,
+        "activity_title": "Circle Line: 60-Min Statue of Liberty & NYC Skyline Cruise",
+        "supplier_id": 219,
+        "on_simulator_pages": false,
+        "l0_category": "Other",
+        "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+        "l2_category": "Sightseeing Cruises",
+        "has_pickup": false,
+        "home_city_id": 59,
+        "home_city": "New York City",
+        "home_country": "United States",
+        "window_start": "2026-06-01",
+        "window_end": "2026-11-30",
+        "total_bookings": 332,
+        "total_travel_days": 332,
+        "defect_denominator": 332,
+        "reviews_in_window": 48,
+        "rating_in_window": 4.5625,
+        "rating_sd": 0.9432007525306944,
+        "cancellation_policy_type": "standard",
+        "custom_cancellation_offset_hours": null,
+        "quality_defect_bookings": 1,
+        "quality_defect_rate": 0.0030120481927710845,
+        "pickup_defect_bookings": 0,
+        "pickup_defect_rate": 0.0,
+        "non_fm_cancellations": 0,
+        "non_fm_cxl_rate": 0.0,
+        "non_fm_cancellations_dbr": 0,
+        "defective_bookings_platform": null,
+        "platform_dbr": null,
+        "destination_step": 3,
+        "defect_rate_bar": 0.015,
+        "rating_bar": 4.7,
+        "ts_tag_bookings": 0,
+        "ts_tag_rate": 0.0,
+        "supplier_valid_sev12_cases": 0,
+        "supplier_weighted_cases": 1.0,
+        "supplier_valid_cases": 1,
+        "supplier_plausible_cases": 0,
+        "supplier_bookings_ts_months": null,
+        "supplier_weighted_case_rate": 0.0001189060642093,
+        "supplier_ts_tag_bookings": 12,
+        "supplier_ts_tag_rate": 0.001426872770511296,
+        "activity_valid_sev12_cases": 0,
+        "activity_weighted_cases": 0,
+        "activity_weighted_case_rate": 0.0,
+        "crit_in_scope": true,
+        "crit_min_reviews": false,
+        "crit_flexible_cancellation": true,
+        "crit_ts_no_severe_case": true,
+        "crit_ts_case_rate": true,
+        "crit_ts_tag_rate": true,
+        "crit_defect_rate": true,
+        "crit_pickup_rate": true,
+        "crit_rating": false,
+        "crit_defect_rate_min": true,
+        "crit_pickup_rate_min": true,
+        "crit_rating_min": false,
+        "meets_entry": false,
+        "meets_ts": true,
+        "meets_excellence": false,
+        "has_badge": false,
+        "has_badge_min": false,
+        "dbr_tags": [
+          {
+            "booking_id": 452573565,
+            "travel_date": "2026-11-03",
+            "defect_tag": "Guide Language Wrong or Low Proficiency",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          }
+        ],
+        "pickup_problem_rate": {
+          "rate": 0.0,
+          "pickup_defect_bookings": 0,
+          "applicable_records": []
+        },
+        "trust_and_safety_tags": [],
+        "quality_breakdown": {
+          "Guide Language Wrong or Low Proficiency": 1
+        },
+        "pickup_breakdown": {},
+        "dbr_reconciliation": {
+          "quality_defect_bookings": 1,
+          "tagged_quality_bookings": 1,
+          "of_which_supplier_cancellations_counted_not_displayed": 0,
+          "pickup_defect_bookings": 0
+        },
+        "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+        "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+        "period_start": "2026-06-01",
+        "period_end": "2026-11-30",
+        "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+        "reviews": [
+          {
+            "booking_id": 452573565,
+            "travel_date": "2026-11-03",
+            "review_date": "2026-11-09",
+            "rating": 3,
+            "language": "fr",
+            "tags": [
+              "Audio Guide Missing or Not in language promised",
+              "Guide Language Wrong or Low Proficiency"
+            ],
+            "comment": "Je trouve la situation quelque peu trompeuse, car il était clairement indiqué lors de la réservation que la visite serait guidée en français. Or, le guide a finalement effectué toutes ses explications en anglais. Avant l'embarquement, une pancarte signalait la possibilité d'accéder à un audioguide en français. Cependant, le guide nous a demandé d'utiliser nos propres écouteurs, ce que nous n'avions évidemment pas prévu puisque nous pensions bénéficier d'une visite en français. Cette alternative pourrait être intéressante, mais elle devrait être clairement annoncée en amont, avec la nécessité d'apporter des écouteurs. Par ailleurs, il serait judicieux d'agrémenter les audios de photos ou de visuels permettant d'identifier les éléments décrits. Nous avons rapidement eu du mal à nous repérer et avons fini par ne plus suivre l'audioguide. C'est dommage, car le contenu semblait pourtant très intéressant."
+          }
+        ],
+        "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+        "cancellations": [],
+        "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+        "ts_case_rate": {
+          "weighted_cases": 0,
+          "rate": 0.0,
+          "bar": 0.0003,
+          "min_cases": 2,
+          "affected_bookings": 0,
+          "cases": []
+        },
+        "ts_tag_records": [],
+        "ts_breakdown": {}
+      },
+      {
+        "tour_id": 616941,
+        "activity_title": "NYC: 4th of July Fireworks Party Cruise with Buffet & Drinks",
+        "supplier_id": 219,
+        "on_simulator_pages": false,
+        "l0_category": "Other",
+        "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+        "l2_category": "Sightseeing Cruises",
+        "has_pickup": false,
+        "home_city_id": 59,
+        "home_city": "New York City",
+        "home_country": "United States",
+        "window_start": "2026-06-01",
+        "window_end": "2026-11-30",
+        "total_bookings": 194,
+        "total_travel_days": 194,
+        "defect_denominator": 194,
+        "reviews_in_window": 39,
+        "rating_in_window": 4.435897435897436,
+        "rating_sd": 1.0207033641684695,
+        "cancellation_policy_type": "not_cancellable",
+        "custom_cancellation_offset_hours": null,
+        "quality_defect_bookings": 2,
+        "quality_defect_rate": 0.010309278350515464,
+        "pickup_defect_bookings": 2,
+        "pickup_defect_rate": 0.010309278350515464,
+        "non_fm_cancellations": 0,
+        "non_fm_cxl_rate": 0.0,
+        "non_fm_cancellations_dbr": 0,
+        "defective_bookings_platform": null,
+        "platform_dbr": null,
+        "destination_step": 3,
+        "defect_rate_bar": 0.015,
+        "rating_bar": 4.7,
+        "ts_tag_bookings": 4,
+        "ts_tag_rate": 0.020618556701030927,
+        "supplier_valid_sev12_cases": 0,
+        "supplier_weighted_cases": 1.0,
+        "supplier_valid_cases": 1,
+        "supplier_plausible_cases": 0,
+        "supplier_bookings_ts_months": null,
+        "supplier_weighted_case_rate": 0.0001189060642093,
+        "supplier_ts_tag_bookings": 12,
+        "supplier_ts_tag_rate": 0.001426872770511296,
+        "activity_valid_sev12_cases": 0,
+        "activity_weighted_cases": 1.0,
+        "activity_weighted_case_rate": 0.005154639175257732,
+        "crit_in_scope": true,
+        "crit_min_reviews": false,
+        "crit_flexible_cancellation": false,
+        "crit_ts_no_severe_case": true,
+        "crit_ts_case_rate": true,
+        "crit_ts_tag_rate": false,
+        "crit_defect_rate": true,
+        "crit_pickup_rate": true,
+        "crit_rating": false,
+        "crit_defect_rate_min": true,
+        "crit_pickup_rate_min": true,
+        "crit_rating_min": false,
+        "meets_entry": false,
+        "meets_ts": false,
+        "meets_excellence": false,
+        "has_badge": false,
+        "has_badge_min": false,
+        "dbr_tags": [
+          {
+            "booking_id": 379818546,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 396994561,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "care_api"
+          },
+          {
+            "booking_id": 396994561,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Unclear Meeting Point Location",
+            "defect_category": "Meeting Point Problems",
+            "defect_source": "care_api"
+          }
+        ],
+        "pickup_problem_rate": {
+          "rate": 0.010309278350515464,
+          "pickup_defect_bookings": 2,
+          "applicable_records": [
+            {
+              "booking_id": 394756953,
+              "travel_date": "2026-07-04",
+              "defect_tag": "Unclear Pickup Information",
+              "defect_category": "Pickup Problems",
+              "defect_source": "relay"
+            },
+            {
+              "booking_id": 396994561,
+              "travel_date": "2026-07-04",
+              "defect_tag": "Pickup/Guide Late or No Show",
+              "defect_category": "Pickup Problems",
+              "defect_source": "review"
+            }
+          ]
+        },
+        "trust_and_safety_tags": [
+          "Aggressive Abusive Behaviour",
+          "Discriminating Behavior",
+          "Scam Fraud",
+          "Unsafe Environment"
+        ],
+        "quality_breakdown": {
+          "Activity Not As Advertised": 2,
+          "Unclear Meeting Point Location": 1
+        },
+        "pickup_breakdown": {
+          "Unclear Pickup Information": 1,
+          "Pickup/Guide Late or No Show": 1
+        },
+        "dbr_reconciliation": {
+          "quality_defect_bookings": 2,
+          "tagged_quality_bookings": 2,
+          "of_which_supplier_cancellations_counted_not_displayed": 0,
+          "pickup_defect_bookings": 2
+        },
+        "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+        "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+        "period_start": "2026-06-01",
+        "period_end": "2026-11-30",
+        "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+        "reviews": [
+          {
+            "booking_id": 379818546,
+            "travel_date": "2026-07-04",
+            "review_date": "2026-07-07",
+            "rating": 4,
+            "language": "en",
+            "tags": [
+              "Activity Not As Advertised"
+            ],
+            "comment": "The 4th of July cruise with dinner was an average activity. The fireworks were amazing but the organization of the event lacked efficiency. All guests were submitted to long lines in the heat with no cover or water. The dinner was adequate but for the price there should have been tables to sit at. There should have been a narrative of the sights during the cruise."
+          },
+          {
+            "booking_id": 396994561,
+            "travel_date": "2026-07-04",
+            "review_date": "2026-07-06",
+            "rating": 2,
+            "language": "en",
+            "tags": [
+              "Activity Not As Advertised",
+              "Aggressive Abusive Behaviour",
+              "Discriminating Behavior",
+              "Duration Not As Advertised",
+              "Food or Drinks Low Quality or Not As Advertised",
+              "Pickup/Guide Late or No Show",
+              "Too Crowded",
+              "Unclear Meeting Point Location",
+              "Unsafe Environment"
+            ],
+            "comment": "Email said to be there at 5:15 pm. We were. In the 55 minutes we had to wait in a the terminal with NO fans, two people fainted, my daughter became nauseous, so went to the entrance, but received no help, had to take car service home. On our boat, the Queen, the serving crew were rude and extremely slow, was told three times to go back if we wanted a hamburger because they were not ready and when they were ready they were cold and unbeatable"
+          }
+        ],
+        "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+        "cancellations": [],
+        "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+        "ts_case_rate": {
+          "weighted_cases": 1.0,
+          "rate": 0.005154639175257732,
+          "bar": 0.0003,
+          "min_cases": 2,
+          "affected_bookings": 1,
+          "cases": [
+            {
+              "case_number": "219/M4GFB/26",
+              "travel_date": "2026-07-04"
+            }
+          ]
+        },
+        "ts_tag_records": [
+          {
+            "booking_id": 389358078,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Aggressive Abusive Behaviour",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 396994561,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Aggressive Abusive Behaviour",
+            "defect_source": "care_api"
+          },
+          {
+            "booking_id": 396994561,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Aggressive Abusive Behaviour",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 396994561,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Discriminating Behavior",
+            "defect_source": "care_api"
+          },
+          {
+            "booking_id": 403277382,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Scam Fraud",
+            "defect_source": "care_chat"
+          },
+          {
+            "booking_id": 399512557,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Unsafe Environment",
+            "defect_source": "review"
+          },
+          {
+            "booking_id": 396994561,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Unsafe Environment",
+            "defect_source": "review"
+          }
+        ],
+        "ts_breakdown": {
+          "Aggressive Abusive Behaviour": 2,
+          "Unsafe Environment": 2,
+          "Scam Fraud": 1,
+          "Discriminating Behavior": 1
+        }
+      },
+      {
+        "tour_id": 113623,
+        "activity_title": "Circle Line: Bear Mountain Foliage & Oktoberfest Cruise",
+        "supplier_id": 219,
+        "on_simulator_pages": false,
+        "l0_category": "Other",
+        "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+        "l2_category": "Sightseeing Cruises",
+        "has_pickup": false,
+        "home_city_id": 59,
+        "home_city": "New York City",
+        "home_country": "United States",
+        "window_start": "2026-06-01",
+        "window_end": "2026-11-30",
+        "total_bookings": 130,
+        "total_travel_days": 130,
+        "defect_denominator": 130,
+        "reviews_in_window": 17,
+        "rating_in_window": 3.8823529411764706,
+        "rating_sd": 1.3639259941972872,
+        "cancellation_policy_type": "not_cancellable",
+        "custom_cancellation_offset_hours": null,
+        "quality_defect_bookings": 1,
+        "quality_defect_rate": 0.007692307692307693,
+        "pickup_defect_bookings": 0,
+        "pickup_defect_rate": 0.0,
+        "non_fm_cancellations": 0,
+        "non_fm_cxl_rate": 0.0,
+        "non_fm_cancellations_dbr": 0,
+        "defective_bookings_platform": null,
+        "platform_dbr": null,
+        "destination_step": 3,
+        "defect_rate_bar": 0.015,
+        "rating_bar": 4.7,
+        "ts_tag_bookings": 0,
+        "ts_tag_rate": 0.0,
+        "supplier_valid_sev12_cases": 0,
+        "supplier_weighted_cases": 1.0,
+        "supplier_valid_cases": 1,
+        "supplier_plausible_cases": 0,
+        "supplier_bookings_ts_months": null,
+        "supplier_weighted_case_rate": 0.0001189060642093,
+        "supplier_ts_tag_bookings": 12,
+        "supplier_ts_tag_rate": 0.001426872770511296,
+        "activity_valid_sev12_cases": 0,
+        "activity_weighted_cases": 0,
+        "activity_weighted_case_rate": 0.0,
+        "crit_in_scope": true,
+        "crit_min_reviews": false,
+        "crit_flexible_cancellation": false,
+        "crit_ts_no_severe_case": true,
+        "crit_ts_case_rate": true,
+        "crit_ts_tag_rate": true,
+        "crit_defect_rate": true,
+        "crit_pickup_rate": true,
+        "crit_rating": false,
+        "crit_defect_rate_min": true,
+        "crit_pickup_rate_min": true,
+        "crit_rating_min": false,
+        "meets_entry": false,
+        "meets_ts": true,
+        "meets_excellence": false,
+        "has_badge": false,
+        "has_badge_min": false,
+        "dbr_tags": [
+          {
+            "booking_id": 439673269,
+            "travel_date": "2026-10-10",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          }
+        ],
+        "pickup_problem_rate": {
+          "rate": 0.0,
+          "pickup_defect_bookings": 0,
+          "applicable_records": []
+        },
+        "trust_and_safety_tags": [],
+        "quality_breakdown": {
+          "Activity Not As Advertised": 1
+        },
+        "pickup_breakdown": {},
+        "dbr_reconciliation": {
+          "quality_defect_bookings": 1,
+          "tagged_quality_bookings": 1,
+          "of_which_supplier_cancellations_counted_not_displayed": 0,
+          "pickup_defect_bookings": 0
+        },
+        "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+        "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+        "period_start": "2026-06-01",
+        "period_end": "2026-11-30",
+        "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+        "reviews": [
+          {
+            "booking_id": 439673269,
+            "travel_date": "2026-10-10",
+            "review_date": "2026-10-11",
+            "rating": 1,
+            "language": "en",
+            "tags": [
+              "Activity Not As Advertised",
+              "Duration Not As Advertised"
+            ],
+            "comment": "It was not anything like what I expected. The band was country not oompha. The beer was$40. Water was$5. The food lines took 30 minutes to get served. People were scrambling for seats and fighting over seating. We could not hear the tour guide. Staff was very nice. It was windy and cold outside and stifling hot inside. The $90 for just being in board for 4 hours and on the ground at bear mountain for 2 was not worth it. Of course mid October was too early so 90% of the trees were still green. It was smooth sailing so that was good."
+          }
+        ],
+        "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+        "cancellations": [],
+        "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+        "ts_case_rate": {
+          "weighted_cases": 0,
+          "rate": 0.0,
+          "bar": 0.0003,
+          "min_cases": 2,
+          "affected_bookings": 0,
+          "cases": []
+        },
+        "ts_tag_records": [],
+        "ts_breakdown": {}
+      },
+      {
+        "tour_id": 644871,
+        "activity_title": "NYC Evening Cruise with Live DJ & Onboard Bar",
+        "supplier_id": 219,
+        "on_simulator_pages": false,
+        "l0_category": "Other",
+        "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+        "l2_category": "Sightseeing Cruises",
+        "has_pickup": false,
+        "home_city_id": 59,
+        "home_city": "New York City",
+        "home_country": "United States",
+        "window_start": "2026-06-01",
+        "window_end": "2026-11-30",
+        "total_bookings": 110,
+        "total_travel_days": 110,
+        "defect_denominator": 110,
+        "reviews_in_window": 13,
+        "rating_in_window": 4.615384615384615,
+        "rating_sd": 0.6504436355879909,
+        "cancellation_policy_type": "standard",
+        "custom_cancellation_offset_hours": null,
+        "quality_defect_bookings": 1,
+        "quality_defect_rate": 0.00909090909090909,
+        "pickup_defect_bookings": 0,
+        "pickup_defect_rate": 0.0,
+        "non_fm_cancellations": 1,
+        "non_fm_cxl_rate": 0.00909090909090909,
+        "non_fm_cancellations_dbr": 1,
+        "defective_bookings_platform": null,
+        "platform_dbr": null,
+        "destination_step": 3,
+        "defect_rate_bar": 0.015,
+        "rating_bar": 4.7,
+        "ts_tag_bookings": 0,
+        "ts_tag_rate": 0.0,
+        "supplier_valid_sev12_cases": 0,
+        "supplier_weighted_cases": 1.0,
+        "supplier_valid_cases": 1,
+        "supplier_plausible_cases": 0,
+        "supplier_bookings_ts_months": null,
+        "supplier_weighted_case_rate": 0.0001189060642093,
+        "supplier_ts_tag_bookings": 12,
+        "supplier_ts_tag_rate": 0.001426872770511296,
+        "activity_valid_sev12_cases": 0,
+        "activity_weighted_cases": 0,
+        "activity_weighted_case_rate": 0.0,
+        "crit_in_scope": true,
+        "crit_min_reviews": false,
+        "crit_flexible_cancellation": true,
+        "crit_ts_no_severe_case": true,
+        "crit_ts_case_rate": true,
+        "crit_ts_tag_rate": true,
+        "crit_defect_rate": true,
+        "crit_pickup_rate": true,
+        "crit_rating": false,
+        "crit_defect_rate_min": true,
+        "crit_pickup_rate_min": true,
+        "crit_rating_min": true,
+        "meets_entry": false,
+        "meets_ts": true,
+        "meets_excellence": false,
+        "has_badge": false,
+        "has_badge_min": false,
+        "dbr_tags": [],
+        "pickup_problem_rate": {
+          "rate": 0.0,
+          "pickup_defect_bookings": 0,
+          "applicable_records": []
+        },
+        "trust_and_safety_tags": [],
+        "quality_breakdown": {},
+        "pickup_breakdown": {},
+        "dbr_reconciliation": {
+          "quality_defect_bookings": 1,
+          "tagged_quality_bookings": 0,
+          "of_which_supplier_cancellations_counted_not_displayed": 1,
+          "pickup_defect_bookings": 0
+        },
+        "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+        "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+        "period_start": "2026-06-01",
+        "period_end": "2026-11-30",
+        "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+        "reviews": [],
+        "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+        "cancellations": [
+          {
+            "travel_date": "2026-08-13",
+            "participants": 4,
+            "cancelled_on": "2026-04-28"
+          }
+        ],
+        "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+        "ts_case_rate": {
+          "weighted_cases": 0,
+          "rate": 0.0,
+          "bar": 0.0003,
+          "min_cases": 2,
+          "affected_bookings": 0,
+          "cases": []
+        },
+        "ts_tag_records": [],
+        "ts_breakdown": {}
+      },
+      {
+        "tour_id": 1363296,
+        "activity_title": "NYC: July 4th Tall Ships Parade Cruise",
+        "supplier_id": 219,
+        "on_simulator_pages": false,
+        "l0_category": "Other",
+        "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+        "l2_category": "Sightseeing Cruises",
+        "has_pickup": false,
+        "home_city_id": 59,
+        "home_city": "New York City",
+        "home_country": "United States",
+        "window_start": "2026-06-01",
+        "window_end": "2026-11-30",
+        "total_bookings": 85,
+        "total_travel_days": 85,
+        "defect_denominator": 85,
+        "reviews_in_window": 12,
+        "rating_in_window": 4.166666666666667,
+        "rating_sd": 1.1934162828797101,
+        "cancellation_policy_type": "standard",
+        "custom_cancellation_offset_hours": null,
+        "quality_defect_bookings": 1,
+        "quality_defect_rate": 0.011764705882352941,
+        "pickup_defect_bookings": 1,
+        "pickup_defect_rate": 0.011764705882352941,
+        "non_fm_cancellations": 0,
+        "non_fm_cxl_rate": 0.0,
+        "non_fm_cancellations_dbr": 0,
+        "defective_bookings_platform": null,
+        "platform_dbr": null,
+        "destination_step": 3,
+        "defect_rate_bar": 0.015,
+        "rating_bar": 4.7,
+        "ts_tag_bookings": 0,
+        "ts_tag_rate": 0.0,
+        "supplier_valid_sev12_cases": 0,
+        "supplier_weighted_cases": 1.0,
+        "supplier_valid_cases": 1,
+        "supplier_plausible_cases": 0,
+        "supplier_bookings_ts_months": null,
+        "supplier_weighted_case_rate": 0.0001189060642093,
+        "supplier_ts_tag_bookings": 12,
+        "supplier_ts_tag_rate": 0.001426872770511296,
+        "activity_valid_sev12_cases": 0,
+        "activity_weighted_cases": 0,
+        "activity_weighted_case_rate": 0.0,
+        "crit_in_scope": true,
+        "crit_min_reviews": false,
+        "crit_flexible_cancellation": true,
+        "crit_ts_no_severe_case": true,
+        "crit_ts_case_rate": true,
+        "crit_ts_tag_rate": true,
+        "crit_defect_rate": true,
+        "crit_pickup_rate": true,
+        "crit_rating": false,
+        "crit_defect_rate_min": true,
+        "crit_pickup_rate_min": true,
+        "crit_rating_min": false,
+        "meets_entry": false,
+        "meets_ts": true,
+        "meets_excellence": false,
+        "has_badge": false,
+        "has_badge_min": false,
+        "dbr_tags": [
+          {
+            "booking_id": 416327236,
+            "travel_date": "2026-07-04",
+            "defect_tag": "Activity Not As Advertised",
+            "defect_category": "Activity Not As Advertised",
+            "defect_source": "review"
+          }
+        ],
+        "pickup_problem_rate": {
+          "rate": 0.011764705882352941,
+          "pickup_defect_bookings": 1,
+          "applicable_records": [
+            {
+              "booking_id": 416327236,
+              "travel_date": "2026-07-04",
+              "defect_tag": "Pickup/Guide Late or No Show",
+              "defect_category": "Pickup Problems",
+              "defect_source": "review"
+            }
+          ]
+        },
+        "trust_and_safety_tags": [],
+        "quality_breakdown": {
+          "Activity Not As Advertised": 1
+        },
+        "pickup_breakdown": {
+          "Pickup/Guide Late or No Show": 1
+        },
+        "dbr_reconciliation": {
+          "quality_defect_bookings": 1,
+          "tagged_quality_bookings": 1,
+          "of_which_supplier_cancellations_counted_not_displayed": 0,
+          "pickup_defect_bookings": 1
+        },
+        "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+        "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+        "period_start": "2026-06-01",
+        "period_end": "2026-11-30",
+        "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+        "reviews": [
+          {
+            "booking_id": 416327236,
+            "travel_date": "2026-07-04",
+            "review_date": "2026-07-06",
+            "rating": 3,
+            "language": "en",
+            "tags": [
+              "Activity Not As Advertised",
+              "Duration Not As Advertised",
+              "Food or Drinks Low Quality or Not As Advertised",
+              "Pickup/Guide Late or No Show"
+            ],
+            "comment": "This would have been a great 2 hour trip, instead it was over 5 hours long, with terrible food choices (I waited in line more than an hour to buy practically inedible snacks), and a lot of waiting around the harbor with no information given as to what exactly we were waiting for. (Many passengers fell asleep during this time.) We were also told to come more than an hour early and would experience airport style security, of which there was none. And were told not to bring our own food or water, which nobody checked for and many passengers brought anyway."
+          }
+        ],
+        "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+        "cancellations": [],
+        "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+        "ts_case_rate": {
+          "weighted_cases": 0,
+          "rate": 0.0,
+          "bar": 0.0003,
+          "min_cases": 2,
+          "affected_bookings": 0,
+          "cases": []
+        },
+        "ts_tag_records": [],
+        "ts_breakdown": {}
+      },
+      {
+        "tour_id": 1084069,
+        "activity_title": "Circle Line: NYC New Year's Eve Fireworks Party Cruise (21+)",
+        "supplier_id": 219,
+        "on_simulator_pages": true,
+        "l0_category": "Other",
+        "l1_category": "Cruises & Hop-On Hop-Off Bus Tours",
+        "l2_category": "Sightseeing Cruises",
+        "has_pickup": false,
+        "home_city_id": 59,
+        "home_city": "New York City",
+        "home_country": "United States",
+        "window_start": "2026-06-01",
+        "window_end": "2026-11-30",
+        "total_bookings": 0,
+        "total_travel_days": 0,
+        "defect_denominator": 0,
+        "reviews_in_window": 0,
+        "rating_in_window": null,
+        "rating_sd": null,
+        "cancellation_policy_type": "not_cancellable",
+        "custom_cancellation_offset_hours": null,
+        "quality_defect_bookings": 0,
+        "quality_defect_rate": 0.0,
+        "pickup_defect_bookings": 0,
+        "pickup_defect_rate": 0.0,
+        "non_fm_cancellations": 0,
+        "non_fm_cxl_rate": 0.0,
+        "non_fm_cancellations_dbr": 0,
+        "defective_bookings_platform": null,
+        "platform_dbr": null,
+        "destination_step": 3,
+        "defect_rate_bar": 0.015,
+        "rating_bar": 4.7,
+        "ts_tag_bookings": 0,
+        "ts_tag_rate": 0.0,
+        "supplier_valid_sev12_cases": 0,
+        "supplier_weighted_cases": 1.0,
+        "supplier_valid_cases": 1,
+        "supplier_plausible_cases": 0,
+        "supplier_bookings_ts_months": null,
+        "supplier_weighted_case_rate": 0.0001189060642093,
+        "supplier_ts_tag_bookings": 12,
+        "supplier_ts_tag_rate": 0.001426872770511296,
+        "activity_valid_sev12_cases": 0,
+        "activity_weighted_cases": 0,
+        "activity_weighted_case_rate": 0,
+        "crit_in_scope": true,
+        "crit_min_reviews": false,
+        "crit_flexible_cancellation": false,
+        "crit_ts_no_severe_case": true,
+        "crit_ts_case_rate": true,
+        "crit_ts_tag_rate": true,
+        "crit_defect_rate": true,
+        "crit_pickup_rate": true,
+        "crit_rating": false,
+        "crit_defect_rate_min": true,
+        "crit_pickup_rate_min": true,
+        "crit_rating_min": false,
+        "meets_entry": false,
+        "meets_ts": true,
+        "meets_excellence": false,
+        "has_badge": false,
+        "has_badge_min": false,
+        "dbr_tags": [],
+        "pickup_problem_rate": {
+          "rate": 0.0,
+          "pickup_defect_bookings": 0,
+          "applicable_records": []
+        },
+        "trust_and_safety_tags": [],
+        "quality_breakdown": {},
+        "pickup_breakdown": {},
+        "dbr_reconciliation": {
+          "quality_defect_bookings": 0,
+          "tagged_quality_bookings": 0,
+          "of_which_supplier_cancellations_counted_not_displayed": 0,
+          "pickup_defect_bookings": 0
+        },
+        "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+        "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+        "period_start": "2026-06-01",
+        "period_end": "2026-11-30",
+        "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+        "reviews": [],
+        "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-18.",
+        "cancellations": [],
+        "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+        "ts_case_rate": {
+          "weighted_cases": 0,
+          "rate": 0,
+          "bar": 0.0003,
+          "min_cases": 2,
+          "affected_bookings": 0,
+          "cases": []
+        },
+        "ts_tag_records": [],
+        "ts_breakdown": {}
+      }
+    ],
+    "_note_ts_case_rate": "Round 3 case-rate mock (18 Dec 2026): ts_case_rate and crit_ts_case_rate recomputed per activity for cases created 2026-06-01..2026-11-30 from testing.supply_analytics.sxp_ts_case. Weight per ticket: Valid 1, Uncertain but plausible 0.5, doubled for severity 1-2; fails when rate > 0.03% of the period's bookings AND weighted cases >= 2. This reproduces activity_weighted_cases for this supplier exactly on the table's Jun 1 - Nov 30 window, but only ~58% of non-zero rows warehouse-wide, so the rule is a best fit, not the confirmed formula. The page lists one row per case: case number and activity (travel) date.",
+    "_note_ts_tags": "T&S tag detail (18 Dec 2026): ts_tag_records / ts_breakdown from production.on_trip.dim_booking_defect for travel dates 2026-06-01..2026-11-30, tags in category 'Trust & Safety Problems' plus 'Scam Fraud' (the 13 T&S tags). ts_breakdown is distinct bookings per tag; shown under a failing T&S tag-rate row as cards, supplier copy from defect-catalogue.json."
+  }
+}

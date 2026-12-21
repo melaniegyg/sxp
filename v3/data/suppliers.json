@@ -73,6 +73,15 @@
       "supplierName": "Circle Line Sightseeing",
       "activities": 11,
       "badges": 1
+    },
+    {
+      "id": "circle-line-months",
+      "file": "supplier-219-circle-line-months.json",
+      "supplierId": 219,
+      "supplierName": "Circle Line (two months)",
+      "activities": 11,
+      "badges": 1,
+      "_note": "New overview layout, 3060:110882: This month (Dec, Jun 1 - Nov 30) and Next month (Jan, Jul 1 - Dec 17) side by side."
     }
   ]
 }

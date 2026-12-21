@@ -237,6 +237,43 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   the cancellation policy and has one case. The New Year's Eve cruise
   (1084069) has no bookings in the period. Built with `add_case_rate.py` and
   `add_ts_tags.py` on top of the build script, like Interviajes NY.
+- **Circle Line, two months**, `#circle-line-months`, added 18 Dec 2026 —
+  the **two-month overview** experiment, Figma 3060:110882. Its file
+  (`supplier-219-circle-line-months.json`) is the `#circle-line` data with
+  `layout: "months"` and a `this_month` block. That layout swaps the month
+  toggle and status filter for one product select and a table with **This
+  month** and **Next month** columns side by side:
+  - **This month** = the **December** award, recomputed by the same method
+    over **Jun 1 – Nov 30** (`this_month.activities`, full rows, with
+    `award_date` 2026-12-01).
+  - **Next month** = the **January** award previewed on Jul 1 – Dec 17, and
+    it drives every activity page ("View details" opens Next month).
+  - **Status cascade is most severe first** (Melanie, 18 Dec), so it differs
+    from `chipFor`: Trust & safety issue → Operations not passing (the
+    policy) → Not enough reviews → Quality not passing. Reviews still beats
+    quality, because the activity page withholds quality below the gate.
+  - **Sorting** goes from the badge outward: Gold Standard, quality,
+    operations, T&S, reviews.
+  - **Styling:** "Not enough reviews" is plain text, T&S is the red tag with
+    the triangle icon, and quality and operations are amber. The headers
+    carry each month's date range without the year ("Jun 1 – Nov 30").
+  - **Hovering or focusing a tag** opens a tooltip (`monthTip` in
+    `criteria-model.js`). It lists every standard missed that month with
+    its value against the bar, not just the one the tag names. Gold
+    Standard reads "Earned the badge for December" or "On track for the
+    January badge". Below the review gate, quality metrics stay withheld and
+    a note says so. T&S names the rule failed, never a rate or severity.
+  - **Real data, so only one row changes month to month:** the 60-min
+    Statue cruise (684) goes from 48 reviews in December to 53 in January
+    and fails rating. The 4th of July cruise reads T&S in both months.
+  - **Activity pages:** for this scenario only, the This month tab shows the
+    December assessment, built from the `this_month` row, in place of the
+    pre-launch promo. `build()` takes `{ awardDate }` for it. Every other
+    supplier keeps the promo.
+  - **Known gap:** the activity page still orders failing sections in the
+    old declared order (Volume → Operational → Quality). So the 4th of July
+    cruise, tagged "Trust & safety issue" on the overview, opens with the
+    review count on top.
 - **Interviajes NY (137112)**, `#interviajes-ny`, added 18 Dec 2026 for the
   AM interviews, period **Jul 1 – Dec 17**: 12 New York guided tours, all in
   scope, standard cancellation policy, no badges. The four that clear the

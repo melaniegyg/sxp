@@ -116,6 +116,38 @@ export const StatusTag = {
   `,
 };
 
+// Two-month overview tag, 3060:110882. Gold Standard reuses the earned chip;
+// quality and operations are amber, Trust & safety is red with the Compass
+// "status / triangle-exclamation" glyph (assets/icons/triangle-exclamation-24
+// .svg, inlined as currentColor so it takes the critical red), and "Not
+// enough reviews" is plain text, not a tag, as the design draws it.
+const MONTH_SEVERITY = { excellence: "contrast", ts: "danger", operations: "warn", quality: "warn" };
+const WARN_ICON =
+  '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 15.5a1 1 0 110 2 1 1 0 010-2zM13 14.5h-2V10h2v4.5z" fill="currentColor"/><path fill-rule="evenodd" d="M10.6957 3.7748c.5745-1.0139 2.0347-1.0139 2.6093 0l8.4922 14.9853c.5666 1-.1554 2.2403-1.3047 2.2403H3.5082c-1.1492 0-1.8713-1.2403-1.3047-2.2403L10.6957 3.7748zM4.3666 19h15.2675L12 5.5287 4.3666 19z" fill="currentColor"/></svg>';
+
+export const MonthTag = {
+  props: { chip: Object, tip: String },
+  computed: {
+    icons: () => ICONS,
+    warn: () => WARN_ICON,
+    // Hover and keyboard focus both open it; escape off because the model
+    // hands over escaped HTML (criteria-model.js monthTip).
+    tipOpts() { return this.tip ? { value: this.tip, escape: false, class: "sx-tip sx-tip--status" } : null; },
+  },
+  template: `
+    <span v-if="chip" class="sx-mtag" :tabindex="tip ? 0 : null" v-tooltip.bottom="tipOpts">
+    <Tag v-if="chip.id === 'excellence'" :value="chip.label" severity="contrast" class="sx-tag--earned">
+      <template #icon><span class="sx-tag__icon" v-html="icons.compactBadge"></span></template>
+    </Tag>
+    <Tag v-else-if="chip.id === 'ts'" :value="chip.label" severity="danger" class="sx-tag--earned">
+      <template #icon><span class="sx-tag__icon" v-html="warn"></span></template>
+    </Tag>
+    <span v-else-if="chip.id === 'reviews'" class="sx-mtag-text">{{ chip.label }}</span>
+    <Tag v-else-if="chip" :value="chip.label" severity="warn" />
+    </span>
+  `,
+};
+
 // ---------------------------------------------------------------
 // Supplier switcher (top-right chip)
 // ---------------------------------------------------------------
