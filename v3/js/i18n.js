@@ -203,6 +203,8 @@
       "sec.quality": "Quality standards",
       "sec.bookings.one": "Based on [{n} booking] from {range}",
       "sec.bookings.many": "Based on [{n} bookings] from {range}",
+      "act.bookings.one": "[{n} booking] from {range}",
+      "act.bookings.many": "[{n} bookings] from {range}",
       "row.reviews.label": "Review count",
       "row.reviews.desc": "This minimum gives us enough evidence to understand the quality of your activity",
       "row.reviews.cta": "Collect more reviews",

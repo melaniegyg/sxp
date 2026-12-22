@@ -259,7 +259,12 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
     over **Jun 1 – Nov 30** (`this_month.activities`, full rows, with
     `award_date` 2026-12-01).
   - **Next month** = the **January** award previewed on Jul 1 – Dec 17, and
-    it drives every activity page ("View details" opens Next month).
+    it drives every activity page. "View details" opens **This month**
+    (Melanie, 22 Dec 2026); Next month is one click away on the activity page.
+    The activity header follows 3220:169176: "Gold Standard program status"
+    at Title 2 (24px) and, under the toggle, "**332 bookings** from June 1,
+    2026 – Nov 30, 2026" for the month on screen. The cards keep their own
+    "Based on…" line, as 3125:64873 still draws it.
   - **Revised Dec 21, 2026** (Melanie; Figma 3125:59975 table, 3125:63693
     drawer, 3230:169816 tooltips, 3125:64439 components). **The rating moved
     into Review standards.** Everything below applies to this scenario only;

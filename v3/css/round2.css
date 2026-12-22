@@ -1115,3 +1115,9 @@ a.p-button:hover { text-decoration: none; }
 /* Rating below the review gate (3125:64881): an em dash, greyed label. */
 .sx-row.is-locked .sx-row__label,
 .sx-row.is-locked .sx-row__value { color: var(--sx-muted); }
+
+/* Two-month activity header (3220:169176): Title 2 heading, and the booking
+   base for the month on screen under the toggle. */
+.sx-h2--status { font: var(--font-title-2); }
+.sx-act-bookings { margin: 0; font: 400 14px/20px var(--font-family); color: var(--sx-muted); }
+.sx-act-bookings strong { font-weight: 700; }

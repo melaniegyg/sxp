@@ -203,7 +203,11 @@ const App = {
     },
     rangeTip(col) { return this.t("months.rangeTip", { range: (this.sup && this.sup.ranges && this.sup.ranges[col]) || "" }); },
     href(row) {
-      return pageHref("activity.html", (this.state.entry ? this.state.entry.id : "") + "/" + row.tourId, this.month);
+      // Two-month scenario: always This month (Melanie, 22 Dec 2026). Every
+      // other supplier's This month is the pre-launch promo, so they keep
+      // following the overview's own toggle.
+      return pageHref("activity.html", (this.state.entry ? this.state.entry.id : "") + "/" + row.tourId,
+        this.twoMonths ? "this" : this.month);
     },
   },
   template: `
@@ -316,8 +320,8 @@ const App = {
               </label>
             </div>
           </div>
-          <!-- View details opens the activity page on Next month, the
-               assessment that is still moving; This month is a settled award. -->
+          <!-- View details opens the activity page on This month, the
+               settled December award (Melanie, 22 Dec 2026). -->
           <DataTable v-if="monthRows.length" :value="monthRows" dataKey="tourId" class="sx-t sx-t--months">
             <Column field="title" :header="t('ov.col.product')" sortable />
             <Column sortField="thisRank" sortable style="width:180px">

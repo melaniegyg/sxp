@@ -172,6 +172,17 @@ const App = {
     // two-month scenario, otherwise the assessment.
     act() { return this.month === "this" && this.model.activityThis ? this.model.activityThis : this.model.activity; },
     hasThisMonth() { return !!this.model.activityThis; },
+    // Two-month scenario header (3220:169176): "245 bookings from June 1,
+    // 2026 – Nov 30, 2026" under the toggle, for the month on screen. The
+    // string brackets the bold part, as on the cards.
+    bookingsLine() {
+      if (!this.hasThisMonth || !this.act || !this.act.sections.length) return null;
+      const n = this.act.sections[0].bookings;
+      if (n == null) return null;
+      const m = this.t(n === 1 ? "act.bookings.one" : "act.bookings.many",
+        { n: window.SXP_I18N.num(n, 0, 0), range: this.act.period.awardRange }).match(/^(.*?)\[(.*?)\](.*)$/);
+      return m ? { before: m[1], n: m[2], after: m[3] } : null;
+    },
     // Non-null only when this view should celebrate: earned badge, Next month.
     celebrationKey() {
       return this.act && this.act.badge.earned && this.month === "next"
@@ -272,9 +283,10 @@ const App = {
         </TabList>
       </Tabs>
 
-      <h2 class="sx-h2 sx-h2--tight">{{ t('act.status') }}</h2>
+      <h2 class="sx-h2 sx-h2--tight" :class="{ 'sx-h2--status': hasThisMonth }">{{ t('act.status') }}</h2>
       <SelectButton ref="months" v-model="month" :options="months" optionLabel="label"
                     optionValue="value" :allowEmpty="false" class="sx-months" />
+      <p v-if="bookingsLine" class="sx-act-bookings">{{ bookingsLine.before }}<strong>{{ bookingsLine.n }}</strong>{{ bookingsLine.after }}</p>
 
       <p v-if="state.error" class="sx-lede">{{ state.error }}</p>
 
