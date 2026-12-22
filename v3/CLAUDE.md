@@ -276,8 +276,11 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   - **Tooltips (3230:169816):** no heading on a miss. One miss is the bold label
     over its value — "Review count:" / "39 received (50 minimum)", "Average
     rating:" / "4.52 (4.60 minimum)" (3306:176008), "Complaints:" / "2.4% (2%
-    maximum)". Several
-    misses are a bulleted list in cascade order, T&S collapsed to one line.
+    maximum)". The tooltip
+    covers **only the standard its tag names** (Melanie, 22 Dec 2026) — an
+    "Operations not passing" tooltip no longer lists the review count too.
+    Several misses within that standard (T&S and the policy; complaints and
+    pickup) are a bulleted list, T&S collapsed to one line.
     Gold Standard: "Earned the badge for December" / "On track for the badge
     in January", then "Meets all 3 standards." T&S: a supplier-level severe case reads "Trust and safety: Confirmed
     cases across your activities"; any activity-level T&S failure reads just

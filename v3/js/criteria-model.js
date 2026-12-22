@@ -267,14 +267,17 @@
   // escaped anyway.
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   // 3230:169816 (Dec 21): no heading on a miss. One miss is the bold label over
-  // its value ("Review count:" / "39 received (50 minimum)", 3306:176008); several are a bulleted
-  // list in the order T&S, policy, reviews, quality. Below the review gate
+  // its value ("Review count:" / "39 received (50 minimum)", 3306:176008). Only
+  // the tag's own standard is listed; several misses within it (T&S and the
+  // policy, or complaints and pickup) are a bulleted list. Below the review gate
   // quality stays withheld, as on the activity page.
   function monthTip(a, awardIso, preview) {
     if (!a || !a.crit_in_scope) return "";
     const month = fmtMonth(awardIso);
-    const misses = [];
-    const add = (label, value) => misses.push({ label, value });
+    let misses = [];
+    // Each miss belongs to the standard whose tag it would earn.
+    let group = "ops";
+    const add = (label, value) => misses.push({ label, value, group });
     const ts = t("row.ts.label");
     // Supplier-level severe case (confirmed cases elsewhere, none on this
     // activity): "Trust and safety: Confirmed cases across your activities".
@@ -282,11 +285,13 @@
     // (3230:169816 "T&S - Activity"; Melanie, 22 Dec 2026) — no rule named.
     const supplierSevere = !a.crit_ts_no_severe_case && (a.activity_valid_sev12_cases || 0) < 1;
     if (supplierSevere) add(ts, t("tip.tsSupplier"));
-    else if (!(a.crit_ts_no_severe_case && a.crit_ts_case_rate && a.crit_ts_tag_rate)) misses.push({ label: t("tip.tsIssue"), only: true });
+    else if (!(a.crit_ts_no_severe_case && a.crit_ts_case_rate && a.crit_ts_tag_rate)) misses.push({ label: t("tip.tsIssue"), only: true, group });
     if (!a.crit_flexible_cancellation) add(t("row.cancel.label", { h: 24 }), t("tip.policy"));
     const gate = !!a.crit_min_reviews;
+    group = "reviews";
     if (!gate) add(t("row.reviews.label"), t("tip.reviews", { n: I18N.num(a.reviews_in_window || 0, 0, 0), min: MIN_REVIEWS }));
     if (gate && !a.crit_rating) add(t("tip.rating"), I18N.num(Math.floor((a.rating_in_window || 0) * 100 + 1e-9) / 100, 2, 2) + " (" + minText(a.rating_bar) + ")");
+    group = "quality";
     if (gate) {
       if (!a.crit_defect_rate) add(t("row.complaints.label"), pct(a.quality_defect_rate) + " (" + maxText(a.defect_rate_bar) + ")");
       if (a.has_pickup && !a.crit_pickup_rate) add(t("row.pickup.label"), pct(a.pickup_defect_rate) + " (" + maxText(a.defect_rate_bar) + ")");
@@ -296,6 +301,11 @@
       return '<p class="sx-tip__h">' + esc(t(preview ? "tip.earned.next" : "tip.earned.this", { month })) + "</p>" +
         "<p>" + esc(t("tip.meetsAll")) + "</p>";
     }
+    // Only the standard the tag names (Melanie, 22 Dec 2026): the tag is the
+    // first failing standard in cascade order, so keep that group's misses
+    // and drop the rest — an "Operations not passing" tooltip no longer
+    // lists the review count too.
+    misses = misses.filter((m) => m.group === misses[0].group);
     const line = (m) => m.only ? "<b>" + esc(m.label) + "</b>" : "<b>" + esc(m.label) + ":</b> " + esc(m.value);
     if (misses.length === 1) {
       const m = misses[0];
