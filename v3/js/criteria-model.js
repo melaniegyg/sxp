@@ -266,16 +266,15 @@
   // HTML for a PrimeVue tooltip with escape off — every string is ours, but
   // escaped anyway.
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  // 3230:169816 (Dec 21): no heading on a miss. One miss is a single line —
-  // "Complaints: 2.4% (2% maximum)", or for the review standards the value
-  // alone ("39 of 50 reviews", "4.52 (4.60 minimum)"); several are a bulleted
+  // 3230:169816 (Dec 21): no heading on a miss. One miss is the bold label over
+  // its value ("Review count:" / "39 received (50 minimum)", 3306:176008); several are a bulleted
   // list in the order T&S, policy, reviews, quality. Below the review gate
   // quality stays withheld, as on the activity page.
   function monthTip(a, awardIso, preview) {
     if (!a || !a.crit_in_scope) return "";
     const month = fmtMonth(awardIso);
     const misses = [];
-    const add = (label, value, bare) => misses.push({ label, value, bare });
+    const add = (label, value) => misses.push({ label, value });
     const ts = t("row.ts.label");
     // Supplier-level severe case (confirmed cases elsewhere, none on this
     // activity): "Trust and safety: Confirmed cases across your activities".
@@ -286,8 +285,8 @@
     else if (!(a.crit_ts_no_severe_case && a.crit_ts_case_rate && a.crit_ts_tag_rate)) misses.push({ label: t("tip.tsIssue"), only: true });
     if (!a.crit_flexible_cancellation) add(t("row.cancel.label", { h: 24 }), t("tip.policy"));
     const gate = !!a.crit_min_reviews;
-    if (!gate) add(t("row.reviews.label"), t("tip.reviews", { n: I18N.num(a.reviews_in_window || 0, 0, 0), min: MIN_REVIEWS }), true);
-    if (gate && !a.crit_rating) add(t("row.rating.label"), I18N.num(Math.floor((a.rating_in_window || 0) * 100 + 1e-9) / 100, 2, 2) + " (" + minText(a.rating_bar) + ")", true);
+    if (!gate) add(t("row.reviews.label"), t("tip.reviews", { n: I18N.num(a.reviews_in_window || 0, 0, 0), min: MIN_REVIEWS }));
+    if (gate && !a.crit_rating) add(t("tip.rating"), I18N.num(Math.floor((a.rating_in_window || 0) * 100 + 1e-9) / 100, 2, 2) + " (" + minText(a.rating_bar) + ")");
     if (gate) {
       if (!a.crit_defect_rate) add(t("row.complaints.label"), pct(a.quality_defect_rate) + " (" + maxText(a.defect_rate_bar) + ")");
       if (a.has_pickup && !a.crit_pickup_rate) add(t("row.pickup.label"), pct(a.pickup_defect_rate) + " (" + maxText(a.defect_rate_bar) + ")");
@@ -300,7 +299,9 @@
     const line = (m) => m.only ? "<b>" + esc(m.label) + "</b>" : "<b>" + esc(m.label) + ":</b> " + esc(m.value);
     if (misses.length === 1) {
       const m = misses[0];
-      return "<p>" + (m.bare ? esc(m.value) : line(m)) + "</p>";
+      // 3306:176008: label on its own line, value beneath.
+      return m.only ? "<p>" + line(m) + "</p>"
+        : '<p class="sx-tip__h">' + esc(m.label) + ":</p><p>" + esc(m.value) + "</p>";
     }
     return '<ul class="sx-tip__list">' + misses.map((m) => "<li>" + line(m) + "</li>").join("") + "</ul>";
   }

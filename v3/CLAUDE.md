@@ -273,9 +273,10 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   - **Cascade, most severe first:** operations → reviews → quality → Gold
     Standard (`monthChipFor`, using `sectionStatusRS`). **Sort** is badge
     outward: Gold Standard, quality, operations, reviews.
-  - **Tooltips (3230:169816):** no heading on a miss. One miss is one line,
-    "Complaints: 2.4% (2% maximum)", except the review standards, which show
-    the value alone ("39 of 50 reviews", "4.58 (4.70 minimum)"). Several
+  - **Tooltips (3230:169816):** no heading on a miss. One miss is the bold label
+    over its value — "Review count:" / "39 received (50 minimum)", "Average
+    rating:" / "4.52 (4.60 minimum)" (3306:176008), "Complaints:" / "2.4% (2%
+    maximum)". Several
     misses are a bulleted list in cascade order, T&S collapsed to one line.
     Gold Standard: "Earned the badge for December" / "On track for the badge
     in January", then "Meets all 3 standards." T&S: a supplier-level severe case reads "Trust and safety: Confirmed
