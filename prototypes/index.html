@@ -9,8 +9,8 @@
     Internal entry point to every round of the Excellent Experience badge
     prototype. Lives outside the round folders on purpose: the root (round 1)
     and v2/ (round 2) are frozen, and this page links into them without
-    touching either. v3/ (round 3, active) has its own section; keep it in
-    step with v3/data/suppliers.json.
+    touching either. v3/ (round 3) and v4/ (round 4, the executive review)
+    have their own sections; keep each in step with its data/suppliers.json.
 
     It prints the preview password. That password is already readable in
     js/auth-gate.js on this public site, so this page gives nothing away that
@@ -123,6 +123,93 @@
     <code id="pw">gyg2026</code>
     <button class="copy" type="button" data-copy="gyg2026">Copy</button>
     <p class="pw__hint">You'll be asked once per browser tab. Internal use only — please don't forward this page to suppliers.</p>
+  </section>
+
+  <!-- ============================ ROUND 4 ============================ -->
+  <section class="round" aria-labelledby="r4">
+    <div class="round__head">
+      <div>
+        <h2 id="r4">Round 4 — Executive review</h2>
+        <div class="round__meta">For the January 2027 review · four real suppliers, every one on the two-month overview</div>
+      </div>
+      <a class="open" href="../v4/">Open round 4 →</a>
+    </div>
+    <p class="round__intro">
+      Round 3's pages, with every supplier on the <strong>This month / Next month</strong> table:
+      December's award beside January's, both straight from the warehouse's own badge decisions.
+      The cancellation rate is checked against the warehouse's <strong>0.75%</strong> bar. Hover a status
+      for the metric behind it. Switch suppliers from the top-right menu.
+    </p>
+
+    <div class="grid">
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Circle Line Sightseeing</h3>
+          <span class="tag tag--ok">1 of 11 earn</span>
+        </div>
+        <ul>
+          <li>New York boat tours. One cruise earns the badge.</li>
+          <li>Ratings that clear the 4.6 global minimum but miss New York's 4.7 bar.</li>
+          <li>Fall Foliage fails the Trust &amp; Safety tag rate.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v4/#circle-line">Overview</a>
+          <a href="../v4/activity.html#circle-line/681">Earns the badge</a>
+          <a href="../v4/activity.html#circle-line/108082">City-bar rating miss</a>
+          <a href="../v4/activity.html#circle-line/1079752">T&amp;S tags</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>City Wonders</h3>
+          <span class="tag tag--ok">6 of 81 earn</span>
+        </div>
+        <ul>
+          <li>A large portfolio across Italy, Paris and Barcelona.</li>
+          <li>Murano &amp; Burano was round 1's passing activity and still earns the badge.</li>
+          <li>Ostia Antica fails only the cancellation rate (1.2% against 0.75%).</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v4/#city-wonders">Overview</a>
+          <a href="../v4/activity.html#city-wonders/21293">Earns the badge</a>
+          <a href="../v4/activity.html#city-wonders/10454">Cancellation rate</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>MOROCCO TRIP</h3>
+          <span class="tag tag--miss">Supplier-wide block</span>
+        </div>
+        <ul>
+          <li>Two confirmed severe Trust &amp; Safety cases block all 24 activities.</li>
+          <li>Tours without a case of their own are eligible again from January 20, 2027.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v4/#morocco-trip">Overview</a>
+          <a href="../v4/activity.html#morocco-trip/1369401">Blocked by supplier cases</a>
+          <a href="../v4/activity.html#morocco-trip/703960">Its own severe case</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Oporto Road Trips</h3>
+          <span class="tag tag--soft">One miss per tour</span>
+        </div>
+        <ul>
+          <li>Three Porto tours, each failing a single quality check against Porto's strict bars.</li>
+          <li>Complaints, pickup issues and cancellation rate, one each.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v4/#oporto-road-trips">Overview</a>
+          <a href="../v4/activity.html#oporto-road-trips/639163">Complaints</a>
+          <a href="../v4/activity.html#oporto-road-trips/86657">Pickup</a>
+          <a href="../v4/activity.html#oporto-road-trips/1255077">Cancellation rate</a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- ============================ ROUND 3 ============================ -->

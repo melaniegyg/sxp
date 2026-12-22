@@ -1,0 +1,1213 @@
+/* ============================================================
+   SXP ROUND 2 — overview + activity page
+   Loads after tokens.css and styles.css.
+
+   Round 2 is built from PrimeVue components on the Supplier Portal's own
+   preset (js/theme/, ported from supply-frontend). This file no longer
+   contains buttons, chips, tabs, selects, tables, banners or accordions —
+   those are Button, Tag, SelectButton, Select, DataTable, Message and
+   Accordion, and their colours, radii and type come from the preset.
+
+   What is left is two things:
+     1. Page layout and the blocks PrimeVue has no equivalent for (the
+        pre-launch timeline, the criterion row's metric column).
+     2. A thin "bindings" section that places the PrimeVue components in that
+        layout — padding resets, the section card's top bar, the table's card
+        outline. Those are positioning, never recolouring.
+
+   The cascade makes this safe: PrimeVue's generated CSS sits in an @layer
+   (see js/primevue-setup.js), and unlayered CSS beats layered CSS whatever
+   the specificity. Nothing here needs !important.
+
+   Round 2 fails in AMBER, not round 1's red. Earned reads as a dark solid
+   chip; every failure shares one amber. Both now come from the preset's Tag
+   severities, `contrast` and `warn`.
+   ============================================================ */
+
+:root {
+  /* The gate cards' top bars, from 2423:106771 / 2423:103388 / 2535:45722:
+     gyg/surface/warning-weak and gyg/surface/success-weak. They were
+     eyeballed at #ffc94d / #b8e6cc, both far stronger than the design.
+     success-weak is spelled out because tokens.css has an older #e8f8ef for
+     it; the Figma variable resolves to #d1f6e2. */
+  --sx-amber-bar: var(--gyg-surface-warning-weak);   /* #ffecc1 */
+  --sx-green-bar: #d1f6e2;
+  --sx-red-bar: var(--gyg-surface-critical-weak);    /* #ffe8ed */
+  --sx-ink: var(--gyg-label-primary);
+  --sx-muted: var(--gyg-label-secondary);
+  --sx-line: var(--gyg-separator-primary);
+}
+
+/* README-UI.md in supply-frontend: PrimeVue components, Compass typography.
+   PrimeIcons ship with PrimeVue and are not used — every icon on this page is
+   a Figma export. The preset carries no font-family, so set it once here. */
+.p-component,
+.p-component * {
+  font-family: var(--font-family);
+}
+
+/* Button labels are short verbs and nouns; none of them is improved by
+   wrapping. "View details" in a table cell is the one that actually did. */
+.p-button-label { white-space: nowrap; }
+
+/* A Button rendered `as="a"` is still an <a>, and tokens.css sets
+   `a { color: var(--gyg-interactive-primary) }` OUTSIDE any layer. Unlayered
+   beats layered, so that one rule outranks every .p-button colour in the
+   primevue layer — which drew "View details" with a navy outline and blue
+   text, half of one variant and half of another.
+
+   `revert-layer` rolls this declaration back to the value from the previous
+   layer, so each variant supplies its own colour again (contrast outlined
+   -> #1a2b49, primary -> white) without naming any of them here.
+
+   The hover underline from the same block needs `none` spelled out rather
+   than a second `revert-layer`: PrimeVue sets no text-decoration on a button,
+   so reverting would fall through to the user agent's own underline for
+   links and reintroduce the problem. */
+a.p-button { color: revert-layer; }
+a.p-button:hover { text-decoration: none; }
+
+/* Inline-SVG icon inside a Button. line-height 0 stops the svg's inline
+   baseline gap pushing the button taller than its label. */
+.sx-btn-icon { display: inline-flex; line-height: 0; }
+
+/* ---------- Expanded sidebar (2423:103459) ----------
+   Round 2 replaces round 1's 56px icon rail with the nav the design draws, so
+   the page column starts at x=288 and runs 1104 wide exactly as the node has
+   it. styles.css still carries `.sidebar` for round 1; this is a separate
+   class, so that file is untouched and round 1 keeps its rail. */
+.sidenav {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 288px;
+  height: calc(100vh - 60px);
+  background: var(--gyg-background-primary);
+  border-right: 1px solid var(--gyg-separator-primary);
+  padding: 4px 0;
+  box-sizing: border-box;
+  z-index: 90;
+}
+.sidenav__container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px;
+  height: 100%;
+  box-sizing: border-box;
+}
+.sidenav__top { display: flex; flex-direction: column; }
+/* Bottom is flex-1 and justify-end, which is what pins Collapse to the
+   bottom of the rail rather than to the last item. */
+.sidenav__bottom { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; }
+
+.sidenav__item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  height: 52px;
+  padding: 12px 8px;
+  border: 0;
+  background: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+}
+.sidenav__item:hover { background: var(--gyg-background-secondary); }
+.sidenav__item img { flex: none; }
+.sidenav__label {
+  flex: 1 1 auto;
+  font: var(--font-caption-strong);   /* 500 14/20 */
+  color: var(--gyg-label-primary);
+}
+.sidenav__chev { flex: none; margin-left: 16px; }
+
+/* Children of the open Performance item: 16px of inset, then a 2px rule the
+   row sits behind. Grey for an inactive child, blue for the current page. */
+.sidenav__subwrap { padding: 0 16px; }
+.sidenav__sub {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 8px 8px 8px 10px;
+  border: 0;
+  border-left: 2px solid var(--gyg-separator-primary);
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+}
+.sidenav__sub:hover { background: var(--gyg-background-secondary); }
+.sidenav__sub.is-active { border-left-color: var(--gyg-interactive-primary); }
+.sidenav__sub.is-active .sidenav__label { color: var(--gyg-interactive-primary); }
+
+/* ---------- Collapsed rail ----------
+   Collapse drops the nav to round 1's 56px icon rail. The design only draws
+   the expanded state, so the rail follows round 1's: icons centred, labels
+   and chevrons gone, children hidden — which is why Performance takes the
+   active treatment here, as the page we are on is one of them. */
+.sidenav.is-collapsed { width: 56px; }
+.sidenav.is-collapsed .sidenav__label,
+.sidenav.is-collapsed .sidenav__chev,
+.sidenav.is-collapsed .sidenav__subwrap { display: none; }
+.sidenav.is-collapsed .sidenav__item {
+  justify-content: center;
+  gap: 0;
+  height: 40px;
+  padding: 8px 4px;
+  margin-bottom: 4px;
+}
+.sidenav.is-collapsed .sidenav__item.is-active { background: #e1f0ff; }
+
+/* Width and margin animate together so the page does not jump. */
+.sidenav, .page-main { transition: width .15s ease, margin-left .15s ease; }
+.page-main.is-nav-collapsed { margin-left: 56px; }
+/* Collapsed, the content column centres in the space beside the rail
+   (Melanie, 2026-12-15). Expanded it stays left-aligned beside the menu. */
+.page-main.is-nav-collapsed .page-inner { margin-left: auto; margin-right: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sidenav, .page-main { transition: none; }
+}
+
+/* Page Container 2423:103413: left 288, width 1152, padding 24 — so the
+   content column is 1104. Overridden here rather than in css/styles.css so
+   that file stays a verbatim copy of round 1's and stays easy to diff. */
+.page-main { margin-left: 288px; }
+.page-inner { max-width: 1104px; }
+
+/* ---------- Page rhythm (2423:103412) ----------
+   The design nests three groups inside a Content frame: Header (gap 16),
+   Key criteria banner, Badge status (gap 24) and Ineligible (gap 24, plus
+   24 of its own padding-top). The page flattens all of that into
+   .page-inner, whose 24px flex gap supplies the common spacing — so every
+   direct child carries NO margin of its own, and the two places the design
+   differs from 24 are the only exceptions below. A margin here does not
+   replace the gap, it adds to it. */
+/* The page header's Excellence badge, 2423:103415 (Badge 2562:100001).
+   Not a PrimeVue Tag: it is the traveller-facing brand badge — GYG Sans
+   Headline 12/1.3, radius 8, a hairline white border — which no Tag
+   severity draws. Navy is the same {GYG.label.primary} as the table's
+   contrast chip. Sits 8 above the title. */
+.sx-pagehead { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.sx-pagehead .page-title { margin: 0; }
+.sx-brandbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 4px 8px 4px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: var(--gyg-label-primary);
+  color: #fff;
+  font: 600 12px/1.3 "GYG Sans Headline", var(--font-family);
+  white-space: nowrap;
+}
+.sx-brandbadge__icon, .sx-tag__icon { display: inline-flex; line-height: 0; }
+.sx-tag--earned { gap: 4px; }
+
+/* "Not in the program": reason text with an info icon beside it, whose
+   tooltip is drawn light — gyg separator grey with ink text and a soft
+   shadow — rather than Lara's dark default. PrimeVue appends the tooltip to
+   <body>, so it is styled by the class passed to v-tooltip. */
+.sx-reason { display: inline-flex; align-items: center; gap: 12px; }
+.sx-reason__info {
+  display: inline-flex; flex: none; padding: 0; border: 0; background: none;
+  color: var(--sx-ink); line-height: 0; cursor: help; border-radius: 50%;
+}
+.sx-reason__info:focus-visible { outline: 2px solid var(--gyg-interactive-primary); outline-offset: 2px; }
+/* PrimeVue sets an inline width: fit-content and measures the tooltip where
+   it was last left, so near the page edge it shrank to one word per line.
+   max-content (capped by max-width) makes it measure at full width. */
+.sx-tip.p-tooltip { max-width: 260px; width: max-content !important; }
+.sx-tip .p-tooltip-text {
+  background: var(--gyg-separator-primary);
+  color: var(--sx-ink);
+  font: 400 14px/20px var(--font-family);
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(26, 43, 73, 0.15);
+}
+.sx-tip .p-tooltip-arrow { display: none; }
+
+.sx-lede {
+  font: var(--font-body);          /* Body 16/22, not Caption */
+  color: var(--sx-ink);
+  max-width: 1070px;
+  /* Header groups the title and lede 16 apart, against the column's 24. */
+  margin: -8px 0 0;
+}
+
+/* Title 4 — the design sets Badge status and Ineligible activities at 18/24
+   Bold, the same style as the banner's own heading. */
+.sx-h2 {
+  font: var(--font-title-4);
+  color: var(--sx-ink);
+  margin: 0;
+}
+/* Ineligible activities sits in a frame with 24px padding-top on top of the
+   column gap, so it breaks from the table above it by 48 rather than 24. */
+.sx-h2--section { margin-top: 24px; }
+.sx-h2--tight { margin-top: 0; }
+
+/* ---------- Program criteria banner (2423:103421) ----------
+   Surface secondary #ebeef1 with a border of the same colour, 16 padding,
+   12 radius, and 20 between the header row and the card strip. */
+/* 3060:110486 "Key criteria banner / Clean card" (Melanie, 18 Dec 2026):
+   white, 1px border, 24px padding; 20px from the header to the list; the
+   three items 300px wide with 12px between them. Was a grey banner holding
+   three lighter-grey cards (2423:103428). */
+.sx-crit {
+  background: #fff;
+  border: 1px solid #dcdfe4;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.sx-crit > .p-card-body { padding: 24px; gap: 0; }
+.sx-crit__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.sx-crit__title { font: var(--font-title-4); color: var(--sx-ink); margin: 0; }
+.sx-crit__sub { font: var(--font-body); color: var(--sx-ink); margin: 4px 0 0; }
+.sx-crit__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); gap: 12px; }
+.sx-crit__item { display: flex; gap: 16px; align-items: flex-start; }
+.sx-crit__item img { flex: none; }
+.sx-crit__card-t { font: var(--font-body-strong); color: var(--sx-ink); margin: 0; }
+.sx-crit__card-d { font: var(--font-caption); color: var(--sx-ink); margin: 2px 0 0; }
+
+/* Standards drawer, opened by Learn more (PrimeVue Drawer, right). */
+.sx-std.p-drawer { border: 0; }
+.sx-std .p-drawer-header { padding: 32px 32px 0; }
+.sx-std .p-drawer-content { padding: 24px 32px 32px; }
+.sx-std__head { display: flex; gap: 24px; align-items: flex-start; justify-content: space-between; width: 100%; }
+.sx-std__title { margin: 0; font: var(--font-title-2); color: var(--sx-ink); }
+.sx-std__sub { margin: 4px 0 0; font: var(--font-body); color: var(--sx-muted); }
+.sx-std__intro { margin: 0 0 24px; font: var(--font-body); color: var(--sx-ink); }
+.sx-std__sec { border: 1px solid #dcdfe4; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.sx-std__h { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; font: var(--font-title-4); color: var(--sx-ink); }
+.sx-std__row { padding: 16px 0 0 32px; }
+.sx-std__row + .sx-std__row { margin-top: 16px; border-top: 1px solid #ebeef1; }
+.sx-std__label { margin: 0; font: var(--font-body-strong); color: var(--sx-ink); }
+.sx-std__req { margin: 2px 0 0; font: var(--font-body); color: var(--sx-ink); }
+.sx-std__desc { margin: 4px 0 0; font: var(--font-caption); color: var(--sx-muted); }
+.sx-std__note { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--gyg-background-secondary); font: var(--font-caption); color: var(--sx-ink); }
+
+/* ---------- This month / Next month ----------
+   A SelectButton, not Tabs: 1970:173336 draws a segmented pill on a grey
+   track, which is SelectButton's form. The track and radius are ours; the
+   button type, states and focus ring are the preset's. */
+/* 2423:103445: a 40px bar on surface secondary, 4 padding, 4 gap, 8 radius.
+   The tabs are h-full inside it, so they come to 32 and their own vertical
+   padding does not apply — only the 12 horizontal. */
+.sx-months {
+  align-self: flex-start;   /* .page-inner is a flex column; see .sx-tabs below */
+  background: var(--gyg-background-secondary);
+  border-radius: 8px;
+  height: 40px;
+  padding: 4px;
+  gap: 4px;
+  align-items: stretch;
+  margin: 0;
+}
+.sx-months .p-togglebutton { border-radius: 6px; padding: 0 12px; }
+
+/* English / Español in the top bar — the month toggle's look, a size down
+   so it sits level with the supplier chip. Shown only for suppliers offered
+   Spanish (data/suppliers.json "languages"). */
+.topnav__right { display: flex; align-items: center; gap: 16px; }
+.sx-lang {
+  background: var(--gyg-background-secondary);
+  border-radius: 8px;
+  height: 36px;
+  padding: 4px;
+  gap: 4px;
+  align-items: stretch;
+}
+.sx-lang .p-togglebutton { border-radius: 6px; padding: 0 10px; font-size: 14px; }
+
+/* The page-level Performance tabs ARE an underlined bar, which is Tabs. */
+.sx-perf-tabs { margin-bottom: 4px; }
+/* Two of the three go nowhere in this prototype. They keep the look of a real
+   tab and lose only the interaction: no pointer, no hover colour, no focus
+   ring. Deliberately not `disabled`, which would grey them to 60% and imply
+   the supplier is barred from them. */
+.sx-perf-tabs .p-tab.is-inert {
+  pointer-events: none;
+  cursor: default;
+}
+.sx-perf-tabs .p-tab.is-inert:focus-visible { outline: none; box-shadow: none; }
+
+/* ---------- Filter row (1970:173343) ----------
+   Two selects on the left, the assessment period on the RIGHT OF THE SAME
+   LINE, bottom-aligned with the controls rather than with their labels.
+
+   The Select's own height, radius and border are the preset's (40px, 8px,
+   {surface.300}) — 4px shorter than the 44px the design draws. Left to the
+   design system on purpose: the point of this page is to show real portal
+   components, and a one-off height override would put the duplication back. */
+.sx-filters {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;                       /* the column gap supplies 24 either side */
+}
+.sx-filters__controls { display: flex; gap: 14px; align-items: center; }
+.sx-select { display: block; width: 216px; }
+.sx-select__label {
+  display: block;
+  font: 400 16px/21px var(--font-family);
+  color: var(--gyg-label-secondary);
+  margin-bottom: 8px;
+}
+/* 44px, which is the select's own min-height in 2423:103448. The ported
+   preset says 40 (formField height), so Figma and the code design system
+   disagree here; the design wins because this page is being matched to it.
+   Worth settling at source — see v2/CLAUDE.md. */
+.sx-filters .p-select { min-height: 44px; }
+
+.sx-period {
+  font: var(--font-caption);       /* Caption 14/20, label secondary */
+  color: var(--gyg-label-secondary);
+  text-align: right;
+  /* The row is items-end, so this sits flush with the bottom of the selects,
+     as 2423:103446 draws it. No extra padding. */
+  margin: 0;
+  white-space: nowrap;
+}
+
+.sx-empty { font: var(--font-caption); color: var(--sx-muted); margin: 0; }
+
+/* ---------- Overview tables ----------
+   DataTable draws rows and headers; the card outline around it is ours. */
+/* 2423:103451 — 8px radius, not 10. The datatable inside it is placed at 82%
+   scale in that frame (13.113px text, 9.835px padding), which is an instance
+   resize rather than a spec; the values below are those numbers unscaled,
+   and they land exactly on the design system's own cell padding of
+   0.75rem 1rem (see js/theme/components/datatable.config.js). */
+.sx-t {
+  background: #fff;
+  border: 1px solid var(--sx-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.sx-t .p-datatable-header-cell {
+  font: 500 16px/22px var(--font-family);
+  color: var(--sx-ink);
+  padding: 12px 16px;
+}
+.sx-t .p-datatable-tbody > tr > td {
+  font: var(--font-body);
+  color: var(--sx-ink);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--sx-line);
+}
+.sx-t .p-datatable-tbody > tr:last-child > td { border-bottom: 0; }
+.sx-t__act { text-align: right; }
+.sx-dash { color: var(--gyg-label-tertiary); }
+
+/* ---------- The outcome banner ----------
+   A Message. severity="success" is {GYG.surface.successWeak}, severity="warn"
+   is {GYG.surface.warning} #ffecc1 — the two colours round 2 had hand-coded.
+   No icon and no border: the design draws a plain coloured block. */
+/* Every banner shares the failing banner's 24px padding and 12px radius
+   (Melanie, 2026-12-15) — the success banner was 20/24 with radius 10. */
+.sx-banner { border: 0; border-radius: 12px; }
+.sx-banner .p-message-content { padding: 24px; gap: 0; display: block; }
+.sx-banner .p-message-icon { display: none; }
+/* 16/22 Bold — the same as the red headline-only banner (Melanie,
+   2026-12-15). Was 16/24. */
+.sx-banner__h { font: 700 16px/22px var(--font-family); color: var(--sx-ink); margin: 0; }
+.sx-banner__b { font: var(--font-caption); color: var(--sx-ink); margin: 8px 0 0; }
+/* The failing banner, 2519:10642: padding 24, radius 12, 16 between headline
+   and body; a 24px warning icon 12 left of a Title 3 20/24 headline; Body
+   16/22 underneath. The success banner is not in that node and keeps its
+   own sizes above. The triangle is #a65200 baked in — it only ever sits on
+   warning-weak, so an <img> is fine. */
+.sx-banner--fail { border-radius: 12px; }
+.sx-banner--fail .p-message-content { padding: 24px; }
+.sx-banner__row { display: flex; align-items: center; gap: 12px; }
+.sx-banner__row img { flex: none; display: block; }
+.sx-banner--fail .sx-banner__h { font: var(--font-title-3); }
+.sx-banner--fail .sx-banner__b { font: var(--font-body); margin-top: 16px; }
+/* Supplier-level exclusion (review manipulation): 2241:42264 / 2553:99723
+   draw it on gyg/surface/critical-weak #ffe8ed with ink text, no icon. The
+   preset's error Message is red.50 on red.500 — background and text both
+   differ — so this binds the design's surface and ink rather than taking the
+   preset's red text. */
+.sx-banner--critical { background: var(--gyg-surface-critical-weak); }
+/* 2875:155749: Quality standards failing gets its own yellow banner, stacked
+   under the red Operational one with the page's 24px rhythm between them. */
+.sx-banners { display: flex; flex-direction: column; gap: 24px; }
+.sx-banner--warn { background: var(--gyg-surface-warning-weak); }
+.sx-banner--warn .p-message-text,
+.sx-banner--warn .sx-banner__h { color: var(--sx-ink); }
+/* Headline-only (the severe T&S banner, 2848:133914): Body Strong 16/22
+   rather than the node's Title 3 — Melanie, 2026-12-15, it read too big. */
+.sx-banner--fail.sx-banner--single .sx-banner__h { font: 700 16px/22px var(--font-family); }
+.sx-banner--critical .p-message-text,
+.sx-banner--critical .sx-banner__h,
+.sx-banner--critical .sx-banner__b { color: var(--sx-ink); }
+.sx-row__email { color: inherit; text-decoration: underline; }
+
+/* ---------- Section cards ----------
+   Components -- Dec 14 (2827:129658): white, 1px #ebeef1, radius 8, 16 all
+   round, no coloured top bar (the rail of 2423:103908 is gone). Title 3,
+   "Based on …" caption on the right. */
+.sx-card {
+  position: relative;
+  background: var(--gyg-surface-primary, #fff);
+  border: 1px solid #ebeef1;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: none;
+}
+.sx-card > .p-card-body { padding: 16px; gap: 0; }
+.sx-card .p-card-content { padding: 0; }
+.sx-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 24px;
+}
+.sx-card__head h3 { font: var(--font-title-3); color: var(--sx-ink); margin: 0; }
+/* Locked quality card ("Not enough reviews"): the title goes secondary. */
+.sx-card.is-locked .sx-card__head h3 { color: var(--gyg-label-secondary, #63687a); }
+.sx-card__period { font: var(--font-caption); color: var(--sx-muted); white-space: nowrap; }
+.sx-card__rows { display: flex; flex-direction: column; padding: 16px 0 0; }
+.sx-card.is-locked .sx-card__rows { padding-top: 0; }
+
+/* ---------- Criterion rows ----------
+   16 above and below, a rule between rows. A 120px tile column — status
+   icon and number on one line (gap 8), the bar beneath (gap 10) — then the
+   text column, then any CTA on the right. */
+.sx-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid #ebeef1;
+}
+.sx-card__rows > .sx-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.sx-row__left {
+  flex: none;
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sx-row__status { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.sx-row__icon { display: block; color: var(--sx-ink); line-height: 0; }
+.sx-row.is-failing .sx-row__icon { color: var(--gyg-label-critical, #c72a3d); }
+.sx-row__value { display: block; font: var(--font-title-2); color: var(--sx-ink); margin: 0; white-space: nowrap; }
+/* Caption 14/20 secondary: "4.60 minimum", "2.0% maximum". */
+.sx-row__criteria { display: block; font: var(--font-caption); color: var(--sx-muted); margin: 0; }
+.sx-row__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.sx-row__main > .sx-see.p-button { margin-top: 8px; align-self: flex-start; }
+.sx-row__label {
+  font: 700 16px/22px var(--font-family);
+  letter-spacing: 0.16px;
+  color: var(--sx-ink);
+  margin: 0;
+}
+.sx-row__desc { font: var(--font-body); color: var(--sx-muted); margin: 0; }
+.sx-row__cta.p-button { flex: none; margin: 0 0 0 24px; }
+/* The locked line: Body, tertiary, no icon. */
+.sx-row--blocked { padding: 16px 0 0; border-bottom: 0; }
+.sx-row__blocked { font: var(--font-body); color: var(--gyg-label-tertiary, #858995); margin: 0; }
+
+/* Cancelled bookings (2827:129852): a 16 Bold heading, then a white table
+   with a hairline border, radius 8, 48px header and 52px rows. */
+.sx-cxl { display: flex; flex-direction: column; gap: 16px; margin-top: 4px; }
+.sx-cxl__title { font: 700 16px/22px var(--font-family); letter-spacing: 0.16px; color: var(--sx-ink); margin: 0; }
+.sx-cxl__table { border: 1px solid #ebeef1; border-radius: 8px; overflow: hidden; }
+.sx-cxl__table .p-datatable-thead > tr > th { height: 48px; padding: 12px 16px; font: var(--font-body-strong); color: var(--sx-ink); background: #fff; border-color: #dcdfe4; }
+.sx-cxl__table .p-datatable-tbody > tr > td { height: 52px; padding: 12px 16px; font: var(--font-body); color: var(--sx-ink); border-color: #dcdfe4; }
+.sx-cxl__table .p-datatable-tbody > tr:last-child > td { border-bottom: 0; }
+
+/* Areas for improvement — the AI review summary, 2588:100101. A white box
+   with a 2px #ebeef1 border, radius 8, 14/16 padding, 10 between its three
+   parts: a 24px sparks icon + Body Strong 16/22 heading, Caption 14/20 items
+   (bold lead-in, blue underlined link), Label 12/16 secondary meta. Hand-
+   written data only; see the template. */
+.sx-summary {
+  background: var(--gyg-surface-primary, #fff);
+  border: 2px solid var(--sx-line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.sx-summary__h {
+  display: flex; align-items: center; gap: 8px;
+  font: 500 16px/22px var(--font-family); color: var(--sx-ink); margin: 0;
+}
+.sx-summary__icon { display: flex; flex: none; }
+.sx-summary__body p { font: 400 14px/20px var(--font-family); color: var(--sx-ink); margin: 0; }
+.sx-summary__body strong { font-weight: 700; }
+.sx-summary__link { color: var(--gyg-interactive-primary); text-decoration: underline; }
+.sx-summary__meta { font: 400 12px/16px var(--font-family); color: var(--sx-muted); margin: 0; }
+
+/* ---------- See details ----------
+   A text Button with no padding, so its label lines up with the description
+   above it. The spacing therefore has to be margin, not padding: padding-top
+   with no padding-bottom left the glyphs sitting on the edge of PrimeVue's
+   `overflow: hidden` box and the label looked shaved off. That overflow is
+   there to clip the ripple, and ripple is off (js/primevue-setup.js), so it
+   has nothing to clip here. */
+/* 2423:105812: px 2, py 10, gap 8, Body Strong 16/24 in interactive primary,
+   with a 24px chevron. The row's own 12px gap supplies the space above it,
+   so no margin here. */
+.sx-see.p-button {
+  padding: 10px 2px;
+  margin: 0;
+  gap: 8px;
+  align-self: flex-start;
+  font: 500 16px/24px var(--font-family);
+  overflow: visible;
+}
+/* A text Button still takes the preset's 9999px radius and a tinted hover
+   background. With no padding that background became a pill clamped tight
+   around the label — #e1f0ff in a 109x24 lozenge. 2423:103908 draws this as
+   plain blue text with a chevron, so it hovers like the link it is. */
+.sx-see.p-button:hover,
+.sx-see.p-button:focus-visible {
+  background: transparent;
+  border-color: transparent;
+}
+.sx-see.p-button:hover .p-button-label { text-decoration: underline; }
+.sx-see__chev { transition: transform .15s ease; }
+.sx-see__chev.is-open { transform: rotate(180deg); }
+/* 2423:105813 — the breakdown block is a 16px stack under the toggle, and
+   its heading is Body Highlight 16/22, not Caption. */
+.sx-details { margin: 0; }
+.sx-details__h {
+  font: 700 16px/22px var(--font-family);
+  letter-spacing: 0.16px;
+  color: var(--sx-ink);
+  margin: 0 0 16px;
+}
+
+/* ---------- Disruption breakdown ----------
+   An Accordion drawn as a stack of separate cards rather than one panel, so
+   each tag reads as its own object (2423:103908). */
+/* Each panel is its own card: a full 1px grey border, 8px radius, 10px apart
+   — 2423:105848's 1px #ebeef1. The open panel takes 2519:45248's 2px
+   #0071eb. History, all Melanie: the blue went first (2026-11-20, one panel
+   open at a time, so the outline duplicated the expansion); then the whole
+   border, leaving the preset's top-rule divider list; then the full grey
+   border came back — the divider read as a line, not as one object per tag;
+   then the blue open state came back too (2026-11-23, per 2519:45248). The
+   header carries no rule of its own. */
+.sx-acc { display: flex; flex-direction: column; gap: 10px; }
+.sx-acc .p-accordionpanel {
+  border: 1px solid var(--sx-line);
+  border-radius: 8px;
+  margin: 0;
+  background: transparent;
+}
+.sx-acc .p-accordionheader {
+  align-items: center;             /* 2423:105848 centres the row */
+  gap: 16px;
+  padding: 14px 16px;
+  background: transparent;
+  border: 0;                       /* the panel draws the border, not the preset's top rule */
+  border-radius: 8px;
+}
+/* No hover background, deliberately: accordion.config.js sets
+   hoverBackground to {surface.0}, i.e. white on white. The portal's accordion
+   leans on the border, the chevron and the pointer cursor instead, and this
+   follows it rather than inventing a tint. */
+/* 2px blue when open. The 2px border eats into the box, so the header's
+   12px top padding (14px closed) keeps the title where the node puts it. */
+.sx-acc .p-accordionpanel-active { border: 2px solid var(--gyg-interactive-primary); }
+.sx-acc .p-accordionpanel-active > .p-accordionheader { border-radius: 8px 8px 0 0; padding: 12px 16px; }
+.sx-acc .p-accordioncontent-content { background: transparent; border: 0; padding: 0 16px 16px; }
+.sx-dc__text { display: block; min-width: 0; flex: 1 1 auto; }
+/* Body Highlight 16/22, with the description at Caption 14/20 — both were a
+   size too small (14/20 and 13/18). */
+.sx-dc__name {
+  display: block;
+  font: 700 16px/22px var(--font-family);
+  letter-spacing: 0.16px;
+  color: var(--sx-ink);
+}
+.p-accordionpanel-active .sx-dc__name { color: var(--gyg-interactive-primary); }
+.sx-dc__desc { display: block; font: var(--font-caption); color: var(--sx-muted); margin-top: 3px; }
+/* Booking counts ARE shown in round 2 (reversing round 1's strip). They will
+   not always sum to the rate above them — 4 of the 19 activities do not
+   reconcile, in both directions. See CLAUDE.md. */
+.sx-dc__count { margin-left: auto; white-space: nowrap; }
+/* "What you can do" and "Resources" are Body Strong 16/22 Medium — not Bold
+   14/20 — and their contents are Body 16/22 (2423:105826, 2423:105840). */
+.sx-dc__h { font: var(--font-body-strong); color: var(--sx-ink); margin: 16px 0 14px; }
+.sx-dc__list { margin: 0 0 24px; padding-left: 18px; }
+.sx-dc__list li { font: var(--font-body); color: var(--sx-ink); margin-bottom: 10px; }
+.sx-dc__links { list-style: none; margin: 0; padding: 0; }
+.sx-dc__links li { margin-bottom: 10px; }
+.sx-dc__links a, .sx-dc__link--flat {
+  display: inline-flex; align-items: center; gap: 4px;
+  font: var(--font-body-strong);
+  color: var(--gyg-interactive-primary); text-decoration: none;
+}
+.sx-dc__links a:hover { text-decoration: underline; }
+
+/* ---------- Recommended action ----------
+   The Supplier Portal's RecommendedActionCard (see components.js) — its
+   structure and its never-shrinking CTA — on the spacing Figma draws for it,
+   Recommended Action Card 2423:104676. The portal's desktop margins (min-h
+   6.5rem, text ml-4 mr-8, CTA mr-4) read too loose here; Melanie,
+   2026-11-20, kept the design's tighter box:
+
+     20 padding, 8 radius, 1px border-#ebeef1, items centred, 32 gap
+     content: 24 icon, 8 gap, Title 4 over Body with 4 between
+     CTA: regular-size Button, 160 wide, never shrinks  */
+.sx-rac { margin: 0 0 24px; box-shadow: 0 0 0 1px var(--sx-line); }
+.sx-rac .p-card-body { padding: 20px; }
+/* It sits inside a section .sx-card, whose `.sx-card .p-card-content`
+   padding (0 16 16) would otherwise reach in and add 16 to each side. */
+.sx-rac .p-card-content { padding: 0; }
+.sx-rac__row { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; }
+.sx-rac__main { display: flex; flex: 1 1 0%; gap: 8px; align-items: flex-start; min-width: 0; }
+.sx-rac__icon { flex: none; color: var(--sx-ink); line-height: 0; }
+.sx-rac__icon svg { width: 24px; height: 24px; }
+.sx-rac__text { flex: 1 1 0%; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sx-rac__title { font: var(--font-title-4); color: var(--sx-ink); margin: 0; }
+.sx-rac__body { font: var(--font-body); color: var(--sx-ink); margin: 0; }
+.sx-rac__action { flex: none; }
+.sx-rac__btn { min-width: 160px; font-weight: 500; white-space: nowrap; }
+
+/* ---------- This-month promo panel ---------- */
+.sx-promo { border: 1px solid var(--sx-line); border-radius: 12px; box-shadow: none; }
+.sx-promo > .p-card-body { padding: 24px; }
+.sx-promo__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.sx-promo__title { font: 700 18px/26px var(--font-family); color: var(--sx-ink); margin: 0; }
+.sx-promo__desc { font: var(--font-caption); color: var(--sx-muted); margin: 8px 0 0; max-width: 880px; }
+.sx-promo__cta { flex: none; }
+.sx-promo__h { font: 700 16px/24px var(--font-family); color: var(--sx-ink); margin: 28px 0 12px; }
+
+/* The six-month ruler is bespoke: not a ProgressBar, not a Timeline. */
+.sx-timeline {
+  display: flex; align-items: stretch; gap: 24px;
+  background: #e8f1fd; border-radius: 10px; padding: 20px 24px; margin-top: 20px;
+}
+.sx-timeline__months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; flex: 1 1 auto; }
+.sx-tm__label { display: block; font: 700 12px/16px var(--font-family); color: var(--gyg-interactive-primary); }
+.sx-tm__bar { display: block; height: 6px; border-radius: 3px; background: #a9cdf5; margin-top: 12px; }
+.sx-tm.is-current .sx-tm__bar { background: var(--gyg-interactive-primary); }
+.sx-tm__today { display: block; font: 700 14px/20px var(--font-family); color: var(--sx-ink); margin-top: 8px; }
+.sx-timeline__award {
+  flex: none; width: 180px; padding-left: 24px;
+  border-left: 1px solid #a9cdf5; display: flex; flex-direction: column; justify-content: center;
+}
+.sx-timeline__date { font: 700 28px/34px var(--font-family); color: var(--gyg-interactive-primary); margin: 0; }
+.sx-timeline__note { font: var(--font-label); color: var(--sx-muted); margin: 4px 0 0; }
+
+.sx-promo__list { list-style: none; margin: 0; padding: 0; }
+.sx-promo__list li {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 0; border-bottom: 1px solid var(--sx-line);
+}
+.sx-promo__list li:last-child { border-bottom: 0; }
+.sx-promo__list li > span:nth-of-type(1) { flex: 1 1 auto; }
+.sx-promo__list strong { display: block; font: 700 14px/20px var(--font-family); color: var(--sx-ink); }
+.sx-promo__list em { display: block; font-style: normal; font: 400 13px/18px var(--font-family); color: var(--sx-muted); }
+
+.sx-benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.sx-benefit { border: 1px solid var(--sx-line); border-radius: 10px; box-shadow: none; }
+.sx-benefit > .p-card-body { padding: 20px; }
+.sx-benefit__t { font: 700 15px/22px var(--font-family); color: var(--sx-ink); margin: 14px 0 0; }
+.sx-benefit__d { font: var(--font-caption); color: var(--sx-muted); margin: 8px 0 0; }
+
+/* ---------- Supplier switcher ----------
+   A PrimeVue Menu popup. Round 1's hand-built panel in css/criteria.css is
+   gone with it — that file is not loaded here and targeted markup that no
+   longer exists. */
+.topnav__user { position: relative; outline: none; }
+.topnav__user:focus-visible { box-shadow: 0 0 0 2px var(--gyg-interactive-primary); }
+.sx-switcher-menu { min-width: 280px; }
+.sx-switcher-menu .p-menu-item-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font: var(--font-caption-strong);
+  color: var(--gyg-label-primary);
+  white-space: nowrap;
+}
+.sx-switcher-menu .p-menu-item-link.is-selected { background: #f0f7ff; }
+.sx-switcher-menu__meta { color: var(--gyg-label-tertiary); font: var(--font-label); margin-left: 12px; }
+
+/* Locked `?supplier` chip: a plain label, no dropdown affordance. */
+.topnav__user.is-locked { cursor: default; }
+
+@media (max-width: 900px) {
+  .sx-crit__list, .sx-benefits { grid-template-columns: 1fr; }
+  .sx-timeline { flex-direction: column; }
+  .sx-timeline__award { width: auto; padding-left: 0; border-left: 0; border-top: 1px solid #a9cdf5; padding-top: 16px; }
+}
+
+
+/* ---------- Earned-badge celebration ----------
+   Motion from Melanie's "badge criteria cascade" concept (2026-11-20); the
+   concept's look is NOT ported. Triggered by .sx-celebrate in app-activity.js
+   — earned badge only, once per visit, never under reduced motion.
+
+   Timeline: banner bounces at 0.1s; card i pops at 1.1s + 0.6s·i; row j's
+   tick pops at that + 0.25s·j and draws 0.15s later. Every animation ends at
+   the resting state, so the page settles back to the design: card bars stay
+   soft green throughout (Melanie), only lift + glow pop and ease away. */
+.sx-celebrate-scope { display: contents; }
+
+.sx-celebrate .sx-banner,
+.sx-celebrate .sx-earned,
+.sx-celebrate .sx-gold {
+  animation: sx-banner-bounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+}
+@keyframes sx-banner-bounce {
+  0% { transform: scale(0.92); }
+  55% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.sx-celebrate .sx-card {
+  animation: sx-card-pop 1.6s ease both;
+  animation-delay: calc(1.1s + var(--card-i, 0) * 0.6s);
+}
+@keyframes sx-card-pop {
+  0% { transform: none; box-shadow: 0 0 0 0 rgba(250, 79, 45, 0); }
+  25% { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(250, 79, 45, 0.35); }
+  65% { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(250, 79, 45, 0.35); }
+  100% { transform: none; box-shadow: 0 0 0 0 rgba(250, 79, 45, 0); }
+}
+
+.sx-celebrate .sx-card .sx-chk {
+  animation: sx-chk-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(1.1s + var(--card-i, 0) * 0.6s + var(--row-i, 0) * 0.25s);
+}
+.sx-celebrate .sx-card .sx-tick {
+  stroke-dasharray: 22;
+  animation: sx-tick-draw 0.5s ease both;
+  animation-delay: calc(1.25s + var(--card-i, 0) * 0.6s + var(--row-i, 0) * 0.25s);
+}
+@keyframes sx-chk-pop { 0% { transform: scale(0.4); } 100% { transform: scale(1); } }
+@keyframes sx-tick-draw { 0% { stroke-dashoffset: 22; } 100% { stroke-dashoffset: 0; } }
+
+.sx-confetti { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-celebrate:not(.is-forced) *, .sx-celebrate:not(.is-forced) { animation: none !important; }
+}
+
+/* Complaint share ("74% of complaints"), Caption 14/20 secondary. */
+.sx-dc__share { flex: none; font: var(--font-caption); color: var(--sx-muted); white-space: nowrap; }
+
+/* ============================================================
+   Affected bookings chart — round 3, 2692:75766
+   Navy bars (gyg/label/primary) with 8px top corners, axis labels in the
+   node's #7c8db5 Label 12/16, recessive gridlines, a white popover tooltip.
+   ============================================================ */
+.sx-bc { margin-top: 24px; }
+/* T&S case table, 3060:112311: 12px under the See details button (button ends
+   at y 112, table starts at 124) — the row column's 4px gap plus 8px. */
+.sx-tstable { margin-top: 8px; }
+.sx-bc__h { margin: 0 0 8px; }
+.sx-bc__total { font: var(--font-title-3); color: var(--sx-ink); margin: 0 0 24px; }
+.sx-bc__chart {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  grid-template-rows: 180px auto;
+}
+.sx-bc__grid { grid-column: 1 / 3; grid-row: 1; position: relative; }
+.sx-bc__tick { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--sx-line); }
+.sx-bc__ylab {
+  position: absolute; left: 0; top: -8px; width: 16px; text-align: right;
+  font: var(--font-label); color: #7c8db5; background: #fff;
+}
+.sx-bc__bars {
+  grid-column: 2; grid-row: 1; position: relative;
+  display: flex; align-items: flex-end; gap: 10px; padding: 0 10px;
+}
+.sx-bc__col { position: relative; flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; }
+.sx-bc__bar { width: 100%; background: var(--sx-ink); border-radius: 8px 8px 0 0; }
+.sx-bc__tip {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; gap: 5px;
+  min-width: 80px; padding: 8px 12px; border-radius: 8px; background: #fff; white-space: nowrap;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1);
+  pointer-events: none; z-index: 1;
+}
+.sx-bc__tip-m { font: var(--font-label); color: var(--sx-muted); }
+.sx-bc__tip-n { font: var(--font-body); color: #000; }
+.sx-bc__months {
+  grid-column: 2; grid-row: 2; display: flex; gap: 10px; padding: 12px 10px 0;
+}
+.sx-bc__months span { flex: 1 1 0; text-align: center; font: var(--font-label); color: #7c8db5; }
+.sx-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+
+/* ---------- Related reviews (2700:76750) ----------
+   Navy strip closing the open complaint card, edge to edge: the negative
+   margins cancel the content's 0 16px 16px padding. Filled
+   interactive/primary blue (Melanie, 2026-12-04), not the node's
+   interactive/secondary navy. The button is primary outlined on white. */
+.sx-dc__reviews {
+  display: flex; align-items: center; gap: 10px;
+  margin: 24px -16px -16px;
+  padding: 16px;
+  background: var(--gyg-interactive-primary, #0071eb);
+  border-radius: 0 0 6px 6px;
+}
+.sx-dc__reviews-text { flex: 1 1 auto; margin: 0; font: var(--font-body-strong); color: #fff; }
+.sx-dc__reviews-btn.p-button { flex: none; background: #fff; }
+.sx-dc__reviews-btn.p-button:not(:disabled):hover { background: #f0f7ff; }
+
+/* Reviews dialog (2700:77893): 40px padding, 24px gaps, bordered review
+   cards. Stars are PrimeVue Rating, readonly, on the portal's rating preset
+   (label-primary on, label-tertiary off), sized up to the node's 24px. */
+.sx-rv.p-dialog { border-radius: 8px; border: 0;
+  box-shadow: 0 0 64px rgba(0,0,0,.08), 0 8px 16px rgba(0,0,0,.16); }
+.sx-rv .p-dialog-content { padding: 40px; border-radius: 8px; }
+.sx-rv__head { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 24px; }
+.sx-rv__headtext { flex: 1 1 auto; min-width: 0; }
+.sx-rv__title { margin: 0 0 10px; font: var(--font-title-2); color: var(--sx-ink); }
+.sx-rv__sub { margin: 0; font: var(--font-body); color: var(--sx-ink); }
+.sx-rv__close { flex: none; border: 0; background: none; padding: 0; cursor: pointer; line-height: 0; }
+.sx-rv__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; }
+.sx-rv__card { display: flex; flex-direction: column; gap: 16px; padding: 16px;
+  border: 1px solid var(--gyg-separator-secondary, #dcdfe4); border-radius: 8px; background: #fff; }
+.sx-rv__meta { display: flex; align-items: center; gap: 16px; }
+.sx-rv__rating { display: inline-flex; align-items: center; gap: 4px; font: var(--font-body); color: var(--sx-ink); }
+.sx-rv__stars.p-rating { gap: 0; }
+.sx-rv__stars .p-rating-icon { width: 24px; height: 24px; }
+.sx-rv__stars .p-rating-option { cursor: default; }
+.sx-rv__who { display: inline-flex; align-items: center; gap: 8px; font: var(--font-body); color: var(--sx-ink); }
+.sx-rv__avatar { width: 24px; height: 24px; border-radius: 50%; background: #ff421b; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font: var(--font-body); }
+.sx-rv__avatar.is-anon { background: var(--gyg-label-secondary, #63687a); }
+.sx-rv__date { margin-left: auto; font-size: 12px; line-height: 20px; color: var(--gyg-label-tertiary, #858995); white-space: nowrap; }
+.sx-rv__text { margin: 0; font: var(--font-body); color: var(--sx-ink); }
+.sx-rv__acts { display: flex; gap: 8px; padding: 8px 0; }
+.sx-rv__act, .sx-rv__more { border: 0; background: none; padding: 0 2px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; color: var(--gyg-interactive-primary); }
+.sx-rv__act { font-size: 12.8px; line-height: 19.2px; }
+.sx-rv__activity { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sx-rv__tour { display: inline-flex; align-items: center; gap: 8px; font: var(--font-body); color: var(--sx-ink); }
+.sx-rv__more { font-size: 16px; line-height: 24px; padding: 10px 2px; gap: 8px; flex: none; }
+.sx-rv__match { display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  font-size: 14px; line-height: 18px; color: var(--sx-muted); }
+.sx-rv__thumb { border: 0; background: none; padding: 0; cursor: pointer; line-height: 0; border-radius: 4px; }
+.sx-rv__thumb[aria-pressed="true"] { background: var(--gyg-surface-info-weak, #e6f1fd); outline: 2px solid var(--gyg-interactive-primary); }
+/* The node's unset stars are filled grey, not Lara's outline: the officon
+   slot draws a solid star in label-tertiary. */
+.sx-rv__off { color: var(--gyg-label-tertiary, #858995); display: block; }
+
+/* ---------- Onboarding, 2818:126085 (Melanie, 2026-12-14) ----------
+   intro = 2818:126088 (takeover, no sidebar), ready = 2818:127031. */
+
+.sx-ob { display: flex; flex-direction: column; }
+.sx-ob p, .sx-ob h1, .sx-ob h2 { margin: 0; }
+/* The takeover sits centred in the page area beside the side menu (Melanie,
+   2026-12-14); every other screen keeps the portal's left-aligned column. */
+.sx-ob--ready { gap: 32px; padding-top: 24px; }                         /* 48 top, less the page's 24 */
+
+.sx-ob__title { font: 700 36px/44px var(--font-family); color: var(--gyg-label-primary, #1a2b49); }
+.sx-ob__body { font: var(--font-body); color: var(--gyg-label-primary, #1a2b49); }
+
+/* ---------- Takeover, round 4: 3281:174169 (Melanie, 2026-12-22) ----------
+   On the grey page (Content, surface/secondary #ebeef1), a 1008px column
+   56px from the top: hero card, then three fact cards, 24 apart.
+   Font: the node sets the headings in GYG Sans VF (Display ExtraBold 48,
+   Headline Bold 17/19). Only GYG Sans Headline Semibold is vendored, so the
+   headings use that cut at its real weight rather than a faux bold. */
+.page-main:has(.sx-ob--intro) { background: var(--gyg-surface-secondary, #ebeef1); }
+.page-inner:has(> .sx-ob--intro) { max-width: 1008px; margin: 0 auto; padding: 32px 0 64px; }
+.sx-ob--intro { gap: 24px; }
+
+.sx-ob--intro .sx-ob__hero, .sx-ob__fact {
+  background: var(--gyg-surface-primary, #fff); border-radius: 24px;
+  box-shadow: 0 0 5px rgba(0, 0, 38, 0.1), 0 3px 6px rgba(0, 0, 38, 0.06);
+}
+.sx-ob--intro .sx-ob__hero {
+  display: flex; align-items: center; gap: 32px;
+  padding: 44px 24px 44px 44px; overflow: hidden;
+}
+.sx-ob__copy { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.sx-ob--intro .sx-ob__title {
+  font: 600 48px/1.1 "GYG Sans Headline", var(--font-family);
+  letter-spacing: -0.02em; color: #020226;
+}
+.sx-ob--intro .sx-ob__intro { font: var(--font-body); color: var(--gyg-label-secondary, #63687a); }
+.sx-ob--intro .sx-ob__actions { display: flex; padding-top: 12px; }
+
+/* CTA (brand gradient), 3281:174177. */
+.sx-ob__cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 24px 14px 28px; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(to right, #e40500, #ee6700);
+  filter: drop-shadow(0 6px 8px rgba(227, 5, 0, 0.25));
+  font: 600 17px/normal "GYG Sans Headline", var(--font-family); color: #fff; white-space: nowrap;
+  transition: filter .15s ease, transform .15s ease;
+}
+.sx-ob__cta:hover { filter: drop-shadow(0 8px 12px rgba(227, 5, 0, 0.35)); transform: translateY(-1px); }
+.sx-ob__cta:focus-visible { outline: 2px solid var(--gyg-interactive-primary, #0071eb); outline-offset: 3px; }
+.sx-ob__cta img { display: block; flex: none; }
+
+/* Art, 3281:174181: 380 x 300. Each photo is placed by its centre in the
+   node's rotated bounding box, then turned. */
+.sx-ob__art { position: relative; flex: none; width: 380px; height: 300px; }
+.sx-ob__photo {
+  position: absolute; box-sizing: border-box; overflow: hidden;
+  border: 6px solid #fff; border-radius: 12px;
+  box-shadow: 0 24px 48px rgba(3, 3, 38, 0.25);
+}
+.sx-ob__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sx-ob__photo--back { width: 170px; height: 130px; left: 188.78px; top: 42.5px; transform: rotate(9deg); }
+.sx-ob__photo--front { width: 220px; height: 160px; left: 118.93px; top: 96px; transform: rotate(-7deg); }
+/* The rosette's shadow follows its outline, so it is a drop-shadow filter on
+   the clipped box rather than a box-shadow. Crop is the node's. */
+.sx-ob__rosette {
+  position: absolute; left: 10px; top: 40px; width: 190px; height: 190px; overflow: hidden;
+  filter: drop-shadow(0 24px 48px rgba(3, 3, 38, 0.25));
+}
+.sx-ob__rosette img { position: absolute; left: -27.94%; top: -7.88%; width: 155.95%; height: 115.96%; max-width: none; }
+
+/* Facts, 3281:174185. */
+.sx-ob__facts { display: flex; gap: 16px; align-items: stretch; }
+.sx-ob__fact { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+.sx-ob__fact-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 999px; background: #ffe6e0;
+}
+.sx-ob__fact-icon img { display: block; }
+.sx-ob__fact-t { font: 600 19px/normal "GYG Sans Headline", var(--font-family); color: #020226; }
+.sx-ob__fact-d { font: var(--font-body); color: var(--gyg-label-secondary, #63687a); }
+
+/* Narrow screens: the art goes, the facts stack. */
+@media (max-width: 1100px) {
+  .sx-ob__art { display: none; }
+}
+@media (max-width: 760px) {
+  .sx-ob__facts { flex-direction: column; }
+  .sx-ob--intro .sx-ob__title { font-size: 36px; }
+}
+
+.sx-ob__how-card > div, .sx-ob__std-text, .sx-ob__act-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sx-ob__how-t { font: var(--font-body-strong); color: var(--gyg-label-primary, #1a2b49); }
+.sx-ob__how-d { font: var(--font-body); color: var(--gyg-label-secondary, #63687a); }
+.sx-ob__actions { display: flex; align-items: center; gap: 24px; }
+.sx-ob__skip.p-button { padding-left: 2px; padding-right: 2px; }
+
+.sx-ob__head { display: flex; flex-direction: column; gap: 12px; }
+.sx-ob__panel { background: #ebeef1; border-radius: 12px; padding: 8px 24px; }
+.sx-ob__std { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid #ebeef1; }
+.sx-ob__std:last-child { border-bottom: 0; }
+.sx-ob__std > img { flex: none; }
+.sx-ob__std-text { width: 380px; flex: none; gap: 2px; }
+.sx-ob__bar { flex: 1 1 0; height: 8px; border-radius: 4px; background: #fff; overflow: hidden; }
+.sx-ob__bar span { display: block; height: 100%; border-radius: 4px; background: var(--gyg-interactive-primary, #0071eb); }
+.sx-ob__count { width: 160px; flex: none; text-align: right; font: var(--font-body-strong); color: var(--gyg-label-primary, #1a2b49); }
+
+.sx-ob__closest { display: flex; flex-direction: column; gap: 16px; }
+.sx-ob__closest > div:first-child { display: flex; flex-direction: column; gap: 4px; }
+.sx-ob__h2 { font: var(--font-title-4); color: var(--gyg-label-primary, #1a2b49); }
+.sx-ob__act {
+  display: flex; align-items: center; gap: 24px; padding: 20px 24px;
+  background: var(--gyg-surface-primary, #fff); border: 1px solid #ebeef1; border-radius: 12px;
+}
+.sx-ob__act-text { flex: 1 1 0; }
+.sx-ob__act .p-button { flex: none; }
+
+/* Onboarding screens slide in from the right and out to the left. */
+.sx-ob-slide-enter-active { transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .35s ease; }
+.sx-ob-slide-leave-active { transition: transform .2s ease-in, opacity .2s ease-in; }
+.sx-ob-slide-enter-from { transform: translateX(64px); opacity: 0; }
+/* The takeover is the first thing seen, so it rises from below instead
+   (Melanie, 2026-12-14); it still leaves to the left for the readiness
+   screen, which keeps the right-to-left slide. */
+.sx-ob--intro.sx-ob-slide-enter-from { transform: translateY(48px); }
+.sx-ob--intro.sx-ob-slide-enter-active { transition-duration: .45s; }
+.sx-ob-slide-leave-to { transform: translateX(-64px); opacity: 0; }
+/* Readiness → overview: the screen fades out to the left, continuing the
+   onboarding's right-to-left direction (Melanie, 2026-12-14). */
+.sx-ob.is-exiting { animation: sx-ob-drop .3s ease-in forwards; pointer-events: none; }
+@keyframes sx-ob-drop { to { transform: translateX(-64px); opacity: 0; } }
+@keyframes sx-ob-fade { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sx-ob.is-exiting { animation: sx-ob-fade .2s ease forwards; }
+  .sx-ob-slide-enter-active, .sx-ob-slide-leave-active { transition: opacity .2s ease; }
+  .sx-ob-slide-enter-from, .sx-ob-slide-leave-to,
+  .sx-ob--intro.sx-ob-slide-enter-from { transform: none; }
+}
+
+/* Internal preview button for the celebration (not on ?supplier links). */
+.sx-preview-btn {
+  position: fixed; right: 140px; bottom: 30px; z-index: 50;   /* left of Help */
+  padding: 8px 14px; border: 1px dashed #b8860b; border-radius: 20px;
+  background: #fff8db; color: #7a5a00; font: var(--font-caption-strong);
+  cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.sx-preview-btn:hover { background: #fff1b8; }
+
+/* Earned banner, 2848:133669: maroon #3e0a00, radius 8, padding 24, white
+   Title 3. The seal sits at the node's offset: 92px above the banner's top
+   edge and 63px past its right edge, 220x188 (object-fit: cover, as drawn). */
+.sx-earned {
+  position: relative;
+  background: #3e0a00;
+  border-radius: 8px;
+  padding: 24px;
+  padding-right: 160px;   /* keep the headline clear of the seal */
+}
+/* Medium 500 rather than the node's Bold — white bold on maroon read too
+   heavy (Melanie, 2026-12-15). Size stays Title 3, 20/24. */
+.sx-earned__h { font: 500 20px/24px var(--font-family); color: #fff; margin: 0; }
+.sx-earned__seal {
+  /* Smaller and tilted, as in the original design (Melanie, 2026-12-15),
+     and kept inside the banner's right edge so it never clips. */
+  position: absolute;
+  right: 8px; top: -44px;
+  width: 140px; height: 120px;
+  object-fit: cover;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+/* During the celebration the seal stamps in: drops from larger, tilted. */
+.sx-celebrate .sx-earned__seal { animation: sx-seal-stamp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both; }
+@keyframes sx-seal-stamp {
+  0% { transform: scale(1.6) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(0.94) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+}
+
+/* Earned banner, round 4: 3306:177435 "Badged banner · 1a" (Melanie,
+   2026-12-22). Navy (label/primary #1a2b49), radius 8, 99px tall, gap 28.
+   The rosette (116 x 136, tilted 6deg) is taller than the banner and spills
+   24px over its top and bottom edges; negative margins keep it from
+   stretching the banner. Its shadow follows the rosette's outline. */
+.sx-gold {
+  display: flex; align-items: center; gap: 28px;
+  min-height: 99px; box-sizing: border-box; padding: 12px;
+  background: var(--gyg-label-primary, #1a2b49); border-radius: 8px;
+}
+.sx-gold__rosette {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 130px; height: 147px; margin: -36px 0;   /* 147 - 72 + 24 padding = the node's 99 */
+}
+/* The node's crop of the rosette image, turned 6deg. */
+.sx-gold__crop {
+  position: relative; width: 116.373px; height: 135.755px; overflow: hidden;
+  transform: rotate(6deg);
+  filter: drop-shadow(0 14px 28px rgba(3, 3, 38, 0.25));
+}
+.sx-gold__crop img {
+  position: absolute; display: block; max-width: none;
+  left: -23.98%; top: 9.91%; width: 150.09%; height: 95.67%;
+}
+.sx-celebrate .sx-gold__crop { animation: sx-rosette-stamp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both; }
+@keyframes sx-rosette-stamp {
+  0% { transform: scale(1.5) rotate(-6deg); opacity: 0; }
+  60% { transform: scale(0.95) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(6deg); opacity: 1; }
+}
+.sx-gold__copy { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; color: #fff; }
+.sx-gold__h { margin: 0; font: var(--font-title-2); color: #fff; }
+.sx-gold__b { margin: 0; font: var(--font-body); color: #fff; }
+
+/* Status chips never wrap (Melanie, 2026-12-15): "Operational standards not
+   met" broke onto two lines in the 220px column, now 270px. */
+.sx-t .p-tag { white-space: nowrap; }
+
+/* ---------- Design-team quiz (js/quiz.js), from the G logo ---------- */
+.topnav__logo-btn { border: 0; background: none; padding: 0; cursor: pointer; line-height: 0; border-radius: 8px; }
+.topnav__logo-btn:hover .topnav__logo { transform: rotate(-12deg) scale(1.06); }
+.topnav__logo-btn .topnav__logo { transition: transform .2s ease; }
+.topnav__logo-btn:focus-visible { outline: 2px solid var(--gyg-interactive-primary, #0071eb); outline-offset: 3px; }
+/* Full-screen takeover: the dialog fills the viewport, white, no radius. */
+.sx-quiz.p-dialog {
+  width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh;
+  margin: 0; border: 0; border-radius: 0; box-shadow: none;
+}
+.sx-quiz .p-dialog-content {
+  height: 100%; padding: 0; border-radius: 0; overflow-y: auto;
+  display: flex; align-items: center; justify-content: center;
+}
+.sx-quiz__inner { width: 100%; max-width: 720px; padding: 64px 24px; box-sizing: border-box; }
+.sx-quiz .sx-quiz__top { position: fixed; top: 24px; left: 32px; right: 32px; margin: 0; }
+.sx-quiz__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.sx-quiz__step { font: var(--font-caption-strong); color: #fa4f2d; text-transform: uppercase; letter-spacing: .04em; }
+.sx-quiz__close { border: 0; background: none; padding: 4px; cursor: pointer; line-height: 0; border-radius: 6px; }
+.sx-quiz__close:hover { background: #f3f4f6; }
+.sx-quiz__q { font: 700 36px/44px var(--font-family); color: var(--sx-ink); margin: 0 0 32px; }
+.sx-quiz__opts { display: flex; flex-direction: column; gap: 10px; }
+.sx-quiz__opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 20px; border: 1px solid #dcdfe4; border-radius: 12px; background: #fff;
+  font: var(--font-body-strong); color: var(--sx-ink); text-align: left; cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, opacity .15s ease;
+}
+.sx-quiz__opt:hover:not(:disabled) { border-color: var(--gyg-interactive-primary, #0071eb); background: #f5f9ff; }
+.sx-quiz__opt:disabled { cursor: default; }
+.sx-quiz__opt.is-correct { border-color: #0d8345; background: #e7f6ee; }
+.sx-quiz__opt.is-wrong { border-color: #c72a3d; background: #ffe8ed; }
+.sx-quiz__opt.is-dim { opacity: .55; }
+.sx-quiz__mark { font-weight: 700; }
+.sx-quiz__opt.is-correct .sx-quiz__mark { color: #0d8345; }
+.sx-quiz__opt.is-wrong .sx-quiz__mark { color: #c72a3d; }
+.sx-quiz__why { margin-top: 16px; padding: 14px 16px; border-radius: 8px; font: var(--font-body); color: var(--sx-ink); }
+.sx-quiz__why p { margin: 0; }
+.sx-quiz__why.is-right { background: #e7f6ee; }
+.sx-quiz__why.is-wrong { background: #fff4e5; }
+.sx-quiz__verdict { font-weight: 700; margin-bottom: 4px !important; }
+.sx-quiz__sum { font: var(--font-body); color: var(--sx-muted); margin: -8px 0 0; }
+.sx-quiz__actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+
+/* Two-month overview, 3060:110882, revised Dec 21 (3125:59975). */
+.sx-mselect { width: 216px; min-height: 44px; }
+.sx-t--months .p-datatable-tbody > tr > td { padding-top: 13px; padding-bottom: 13px; }
+/* "This month (i)": the period sits in the info tooltip. */
+.sx-mhead { display: inline-flex; align-items: center; gap: 4px; }
+.sx-mhead__info svg { width: 16px; height: 16px; }
+/* Grey "Reviews not passing" tag: surface/secondary, label/secondary. */
+.p-tag.sx-tag--grey { background: var(--gyg-surface-secondary, #ebeef1); color: var(--gyg-label-secondary, #63687a); }
+/* Hover detail on the two-month status tags. */
+.sx-mtag { display: inline-flex; cursor: default; border-radius: 6px; }
+.sx-mtag:focus-visible { outline: 2px solid var(--gyg-interactive-primary); outline-offset: 2px; }
+.sx-tip--status.p-tooltip { max-width: 240px; width: max-content; }
+.sx-tip--status p { margin: 0; }
+.sx-tip__h { font-weight: 700; margin-bottom: 4px !important; }
+.sx-tip__list { margin: 0; padding-left: 16px; }
+.sx-tip__list li + li { margin-top: 4px; }
+.sx-tip__list b, .sx-tip--status b { font-weight: 700; }
+
+/* "Not included" (3125:63617): one line under the heading, then the table.
+   The node puts the line 29px below the heading's top (a 17px heading box +
+   12 gap) and the table 24px below the line. The page's 24px flex gap plus
+   the heading's 24px line box would give 48, so the line pulls up 19px and
+   adds nothing below (Melanie, 22 Dec 2026: "too big"). */
+.sx-h2__sub { margin: -19px 0 0; font: var(--font-body); color: var(--sx-ink); }
+
+/* Standards drawer, See FAQs (3125:63925). */
+.sx-std__faq { margin-top: 8px; }
+
+/* Rating below the review gate (3125:64881): an em dash, greyed label. */
+.sx-row.is-locked .sx-row__label,
+.sx-row.is-locked .sx-row__value { color: var(--sx-muted); }
+
+/* Two-month activity header (3220:169176): Title 2 heading, and the booking
+   base for the month on screen under the toggle. */
+.sx-h2--status { font: var(--font-title-2); }
+.sx-act-bookings { margin: 0; font: 400 14px/20px var(--font-family); color: var(--sx-muted); }
+.sx-act-bookings strong { font-weight: 700; }

@@ -10,16 +10,21 @@ is **Gold Standard** (Melanie, 14 Dec 2026, 2818:126085), round 3 only — the
 frozen rounds keep their old names. Some identifiers still say `TopChoice`
 or `excellence`.
 
-## Three trees: round 1 at the root, round 2 in `v2/`, round 3 in `v3/`
+## Four trees: round 1 at the root, rounds 2–4 in `v2/`, `v3/`, `v4/`
 
 **Check which one you are editing before you change anything.**
 
-| | Round 1 | Round 2 | Round 3 |
-|---|---|---|---|
-| Files | repo root (`index.html`, `css/`, `js/`, `data/`, `assets/`) | `v2/` — a full copy of all of those | `v3/` — a copy of `v2/` |
-| URL | `https://melaniegyg.github.io/sxp/` | `https://melaniegyg.github.io/sxp/v2/` | `https://melaniegyg.github.io/sxp/v3/` |
-| Local | `http://localhost:8150/` | `http://localhost:8150/v2/` | `http://localhost:8150/v3/` |
-| Status | **Frozen.** Tagged `v1-round1`. | **Frozen** (4 Dec 2026). Tagged `v2-round2`. | **Active.** Experiments, from 4 Dec 2026. |
+| | Round 1 | Round 2 | Round 3 | Round 4 |
+|---|---|---|---|---|
+| Files | repo root (`index.html`, `css/`, `js/`, `data/`, `assets/`) | `v2/` — a full copy of all of those | `v3/` — a copy of `v2/` | `v4/` — a copy of `v3/` |
+| URL | `https://melaniegyg.github.io/sxp/` | `https://melaniegyg.github.io/sxp/v2/` | `https://melaniegyg.github.io/sxp/v3/` | `https://melaniegyg.github.io/sxp/v4/` |
+| Local | `http://localhost:8150/` | `http://localhost:8150/v2/` | `http://localhost:8150/v3/` | `http://localhost:8150/v4/` |
+| Status | **Frozen.** Tagged `v1-round1`. | **Frozen** (4 Dec 2026). Tagged `v2-round2`. | **Active.** Experiments, from 4 Dec 2026. | **Active.** Executive review, January 2027. |
+
+**Round 4 is `v4/`**, copied from `v3/` on 22 Dec 2026 for the executive
+review: four real suppliers, all on the two-month overview, data from the
+warehouse's own badge decisions. `v4/CLAUDE.md` covers what it changes. A v3
+change does not reach v4; port it by hand if the review needs it.
 
 **Round 3 is `v3/`**, copied from `v2/` on 4 Dec 2026. All new work goes
 there; neither `v2/` nor the root changes. `v3/CLAUDE.md` covers what round 3

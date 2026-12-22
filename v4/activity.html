@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gold Standard program status — Supplier Portal concept</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/round2.css">
+  <script>try{if(sessionStorage.getItem('sxp-auth')==='1')document.documentElement.className+=' authed';}catch(e){}</script>
+</head>
+<body>
+
+  <div id="auth-gate" class="auth-gate">
+    <form class="auth-gate__card" id="auth-form">
+      <img src="assets/logo-gyg.svg" alt="GetYourGuide" class="auth-gate__logo">
+      <h1 class="auth-gate__title">Protected preview</h1>
+      <p class="auth-gate__desc">Enter the password to view this prototype.</p>
+      <input type="password" id="auth-input" class="auth-gate__input" placeholder="Password" autocomplete="current-password" aria-label="Password">
+      <button type="submit" class="auth-gate__btn">Enter</button>
+      <p class="auth-gate__error hidden" id="auth-error">Incorrect password. Try again.</p>
+    </form>
+  </div>
+
+  <div id="app"></div>
+
+  <script src="vendor/vue.global.prod.js"></script>
+  <script src="vendor/primevue.min.js"></script>
+  <script src="vendor/primeuix-lara.js"></script>
+
+  <script src="js/interactions.js"></script>
+  <!-- Strings, English and Spanish. Before the model, which reads them. -->
+  <script src="js/i18n.js"></script>
+  <script src="js/criteria-model.js"></script>
+  <script type="module" src="js/app-activity.js"></script>
+  <script src="js/auth-gate.js"></script>
+</body>
+</html>
