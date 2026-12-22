@@ -221,11 +221,14 @@ a.p-button:hover { text-decoration: none; }
   color: var(--sx-ink); line-height: 0; cursor: help; border-radius: 50%;
 }
 .sx-reason__info:focus-visible { outline: 2px solid var(--gyg-interactive-primary); outline-offset: 2px; }
-.sx-tip.p-tooltip { max-width: 260px; }
+/* PrimeVue sets an inline width: fit-content and measures the tooltip where
+   it was last left, so near the page edge it shrank to one word per line.
+   max-content (capped by max-width) makes it measure at full width. */
+.sx-tip.p-tooltip { max-width: 260px; width: max-content !important; }
 .sx-tip .p-tooltip-text {
   background: var(--gyg-separator-primary);
   color: var(--sx-ink);
-  font: 500 14px/20px var(--font-family);
+  font: 400 14px/20px var(--font-family);
   padding: 12px 16px;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(26, 43, 73, 0.15);
@@ -1100,7 +1103,6 @@ a.p-button:hover { text-decoration: none; }
 .sx-mtag { display: inline-flex; cursor: default; border-radius: 6px; }
 .sx-mtag:focus-visible { outline: 2px solid var(--gyg-interactive-primary); outline-offset: 2px; }
 .sx-tip--status.p-tooltip { max-width: 320px; width: max-content; }
-.sx-tip--status .p-tooltip-text { font-weight: 400; }
 .sx-tip--status p { margin: 0; }
 .sx-tip__h { font-weight: 600; margin-bottom: 4px !important; }
 .sx-tip__list { margin: 4px 0 0; padding-left: 18px; }

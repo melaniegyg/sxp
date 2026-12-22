@@ -330,7 +330,7 @@ const App = {
             </Column>
             <Column style="width:134px" bodyClass="sx-t__act">
               <template #body="{ data }">
-                <Button :label="t('ov.viewDetails')" outlined rounded size="small" as="a" :href="href(data)" />
+                <Button :label="t('ov.viewDetails')" outlined rounded as="a" :href="href(data)" />
               </template>
             </Column>
           </DataTable>
