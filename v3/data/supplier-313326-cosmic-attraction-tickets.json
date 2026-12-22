@@ -1967,7 +1967,123 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 416679491,
+          "travel_date": "2026-07-02",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 417422856,
+          "travel_date": "2026-07-05",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 410406719,
+          "travel_date": "2026-07-07",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 417871861,
+          "travel_date": "2026-07-22",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 424113037,
+          "travel_date": "2026-07-27",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 427334518,
+          "travel_date": "2026-08-05",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 425614266,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 425070866,
+          "travel_date": "2026-08-12",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 435756145,
+          "travel_date": "2026-08-30",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 426786398,
+          "travel_date": "2026-09-10",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 426786398,
+          "travel_date": "2026-09-10",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 435883904,
+          "travel_date": "2026-09-16",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 434032154,
+          "travel_date": "2026-09-18",
+          "defect_tag": "Damage To Belongings",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 443951580,
+          "travel_date": "2026-09-27",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 404632776,
+          "travel_date": "2026-10-17",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 445948199,
+          "travel_date": "2026-10-23",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 450433647,
+          "travel_date": "2026-10-24",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 451938345,
+          "travel_date": "2026-10-31",
+          "defect_tag": "Damage To Belongings",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 8,
+        "Aggressive Abusive Behaviour": 7,
+        "Damage To Belongings": 2,
+        "Discriminating Behavior": 1
+      }
     },
     {
       "tour_id": 597339,
@@ -4410,7 +4526,172 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 421249723,
+          "travel_date": "2026-07-17",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 421249723,
+          "travel_date": "2026-07-17",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 420259111,
+          "travel_date": "2026-07-18",
+          "defect_tag": "Accident Injury",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 419082867,
+          "travel_date": "2026-07-18",
+          "defect_tag": "Accident Injury",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 417853384,
+          "travel_date": "2026-07-18",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 428097599,
+          "travel_date": "2026-08-07",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 428766601,
+          "travel_date": "2026-08-09",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 433492681,
+          "travel_date": "2026-08-22",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 385079903,
+          "travel_date": "2026-08-24",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 423641329,
+          "travel_date": "2026-08-25",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 438052135,
+          "travel_date": "2026-09-06",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 438408880,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 438408880,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "relay"
+        },
+        {
+          "booking_id": 438195623,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 439632771,
+          "travel_date": "2026-09-13",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 440409786,
+          "travel_date": "2026-10-03",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 443182450,
+          "travel_date": "2026-10-03",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 433268151,
+          "travel_date": "2026-10-05",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 442476282,
+          "travel_date": "2026-10-06",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 445403186,
+          "travel_date": "2026-10-09",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 445245100,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 448664105,
+          "travel_date": "2026-10-16",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 434459875,
+          "travel_date": "2026-10-20",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 450424133,
+          "travel_date": "2026-10-24",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 450780965,
+          "travel_date": "2026-11-09",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 457155711,
+          "travel_date": "2026-11-30",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_api"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 13,
+        "Discriminating Behavior": 5,
+        "Aggressive Abusive Behaviour": 4,
+        "Accident Injury": 2,
+        "Transport Low Quality": 1
+      }
     },
     {
       "tour_id": 1150031,
@@ -6183,7 +6464,88 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 417005167,
+          "travel_date": "2026-07-05",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 417775943,
+          "travel_date": "2026-07-06",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 419464438,
+          "travel_date": "2026-07-11",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 420182846,
+          "travel_date": "2026-07-15",
+          "defect_tag": "Accident Injury",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 380965112,
+          "travel_date": "2026-07-18",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 434237812,
+          "travel_date": "2026-10-05",
+          "defect_tag": "Accident Injury",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 434237812,
+          "travel_date": "2026-10-05",
+          "defect_tag": "Unsafe Environment",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 440979450,
+          "travel_date": "2026-10-11",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 444168318,
+          "travel_date": "2026-10-16",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 447927641,
+          "travel_date": "2026-10-18",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 448829673,
+          "travel_date": "2026-10-18",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 445521955,
+          "travel_date": "2026-10-31",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 5,
+        "Aggressive Abusive Behaviour": 3,
+        "Accident Injury": 2,
+        "Unsafe Environment": 1,
+        "Discriminating Behavior": 1
+      }
     },
     {
       "tour_id": 1374987,
@@ -7918,7 +8280,67 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 416373613,
+          "travel_date": "2026-07-01",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 422827961,
+          "travel_date": "2026-07-22",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 422665193,
+          "travel_date": "2026-07-29",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 432219307,
+          "travel_date": "2026-08-20",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 438101519,
+          "travel_date": "2026-09-08",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 438101519,
+          "travel_date": "2026-09-08",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 439862483,
+          "travel_date": "2026-09-13",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 446862889,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 439214784,
+          "travel_date": "2026-11-05",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 7,
+        "Aggressive Abusive Behaviour": 1
+      }
     },
     {
       "tour_id": 558094,
@@ -8449,7 +8871,25 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 427843898,
+          "travel_date": "2026-08-13",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 453886477,
+          "travel_date": "2026-11-10",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 1,
+        "Aggressive Abusive Behaviour": 1
+      }
     },
     {
       "tour_id": 1351865,
@@ -8723,7 +9163,18 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 425839270,
+          "travel_date": "2026-08-21",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Aggressive Abusive Behaviour": 1
+      }
     },
     {
       "tour_id": 1150064,
@@ -10288,7 +10739,95 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 417574375,
+          "travel_date": "2026-07-05",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 432213346,
+          "travel_date": "2026-08-25",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 434075502,
+          "travel_date": "2026-08-27",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 430578931,
+          "travel_date": "2026-09-02",
+          "defect_tag": "Accident Injury",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 426126895,
+          "travel_date": "2026-09-05",
+          "defect_tag": "Sexual Harassment Misconduct",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 434420531,
+          "travel_date": "2026-09-16",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 431522601,
+          "travel_date": "2026-09-21",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 441296292,
+          "travel_date": "2026-09-23",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 443434878,
+          "travel_date": "2026-09-28",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 443434878,
+          "travel_date": "2026-09-28",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 442196493,
+          "travel_date": "2026-10-03",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 446184989,
+          "travel_date": "2026-10-07",
+          "defect_tag": "Damage To Belongings",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 448787006,
+          "travel_date": "2026-10-21",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Aggressive Abusive Behaviour": 6,
+        "Scam Fraud": 3,
+        "Discriminating Behavior": 1,
+        "Sexual Harassment Misconduct": 1,
+        "Damage To Belongings": 1,
+        "Accident Injury": 1
+      }
     },
     {
       "tour_id": 948521,
@@ -10798,7 +11337,18 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 451940726,
+          "travel_date": "2026-11-07",
+          "defect_tag": "Transport Low Quality",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Transport Low Quality": 1
+      }
     },
     {
       "tour_id": 949446,
@@ -11259,7 +11809,18 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 402923921,
+          "travel_date": "2026-07-22",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Aggressive Abusive Behaviour": 1
+      }
     },
     {
       "tour_id": 1524650,
@@ -11510,7 +12071,9 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1375011,
@@ -11684,7 +12247,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1525334,
@@ -12094,7 +12659,44 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 452123935,
+          "travel_date": "2026-11-02",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 454790053,
+          "travel_date": "2026-11-15",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 455182657,
+          "travel_date": "2026-11-16",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 455182657,
+          "travel_date": "2026-11-16",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 450529839,
+          "travel_date": "2026-11-19",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 3,
+        "Aggressive Abusive Behaviour": 1,
+        "Discriminating Behavior": 1
+      }
     },
     {
       "tour_id": 1375944,
@@ -12236,7 +12838,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1377299,
@@ -12507,7 +13111,24 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 428541789,
+          "travel_date": "2026-08-08",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 458499688,
+          "travel_date": "2026-12-03",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 2
+      }
     },
     {
       "tour_id": 1513330,
@@ -12766,7 +13387,18 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 450420378,
+          "travel_date": "2026-10-24",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 1
+      }
     },
     {
       "tour_id": 523510,
@@ -13051,7 +13683,30 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 425493962,
+          "travel_date": "2026-07-30",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 446451561,
+          "travel_date": "2026-10-07",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 447286943,
+          "travel_date": "2026-10-28",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 3
+      }
     },
     {
       "tour_id": 1380614,
@@ -13362,7 +14017,9 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1101991,
@@ -13616,7 +14273,25 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 443265527,
+          "travel_date": "2026-09-25",
+          "defect_tag": "Accident Injury",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 443265527,
+          "travel_date": "2026-09-25",
+          "defect_tag": "Unsafe Environment",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Accident Injury": 1,
+        "Unsafe Environment": 1
+      }
     },
     {
       "tour_id": 976568,
@@ -13918,7 +14593,25 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 425939535,
+          "travel_date": "2026-09-30",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 425939535,
+          "travel_date": "2026-09-30",
+          "defect_tag": "Discriminating Behavior",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Discriminating Behavior": 1,
+        "Aggressive Abusive Behaviour": 1
+      }
     },
     {
       "tour_id": 1411752,
@@ -14180,7 +14873,18 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 433501155,
+          "travel_date": "2026-10-09",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 1
+      }
     },
     {
       "tour_id": 1415026,
@@ -14525,7 +15229,32 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 435069577,
+          "travel_date": "2026-09-07",
+          "defect_tag": "Accident Injury",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 443724097,
+          "travel_date": "2026-10-05",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 443724097,
+          "travel_date": "2026-10-05",
+          "defect_tag": "Unsafe Driving",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Aggressive Abusive Behaviour": 1,
+        "Unsafe Driving": 1,
+        "Accident Injury": 1
+      }
     },
     {
       "tour_id": 1525375,
@@ -14946,7 +15675,24 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 454183293,
+          "travel_date": "2026-11-19",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 454183293,
+          "travel_date": "2026-11-19",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 1
+      }
     },
     {
       "tour_id": 1351959,
@@ -15134,7 +15880,18 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 429795022,
+          "travel_date": "2026-08-29",
+          "defect_tag": "Transport Breakdown",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Transport Breakdown": 1
+      }
     },
     {
       "tour_id": 950635,
@@ -15312,7 +16069,9 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1102028,
@@ -15459,7 +16218,9 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1411943,
@@ -15612,7 +16373,18 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 442806547,
+          "travel_date": "2026-10-03",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 1
+      }
     },
     {
       "tour_id": 950475,
@@ -15733,7 +16505,18 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 438691300,
+          "travel_date": "2026-09-08",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_api"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 1
+      }
     },
     {
       "tour_id": 1484806,
@@ -15889,7 +16672,24 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 447213391,
+          "travel_date": "2026-10-10",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        },
+        {
+          "booking_id": 459814472,
+          "travel_date": "2026-12-09",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 2
+      }
     },
     {
       "tour_id": 1397838,
@@ -16014,7 +16814,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1413074,
@@ -16172,7 +16974,9 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 958298,
@@ -16412,7 +17216,9 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1385917,
@@ -16556,7 +17362,18 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 437056827,
+          "travel_date": "2026-09-30",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Aggressive Abusive Behaviour": 1
+      }
     },
     {
       "tour_id": 782775,
@@ -16655,7 +17472,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1351916,
@@ -16804,7 +17623,9 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 950601,
@@ -16988,7 +17809,18 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 440139333,
+          "travel_date": "2026-09-24",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 1
+      }
     },
     {
       "tour_id": 950437,
@@ -17087,7 +17919,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1391546,
@@ -17488,7 +18322,31 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 430020732,
+          "travel_date": "2026-08-12",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "review"
+        },
+        {
+          "booking_id": 430020732,
+          "travel_date": "2026-08-12",
+          "defect_tag": "Aggressive Abusive Behaviour",
+          "defect_source": "care_api"
+        },
+        {
+          "booking_id": 430020732,
+          "travel_date": "2026-08-12",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "review"
+        }
+      ],
+      "ts_breakdown": {
+        "Aggressive Abusive Behaviour": 1,
+        "Scam Fraud": 1
+      }
     },
     {
       "tour_id": 1403408,
@@ -17872,7 +18730,9 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1366274,
@@ -18048,7 +18908,9 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 950439,
@@ -18169,7 +19031,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1149969,
@@ -18258,7 +19122,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1394917,
@@ -18476,7 +19342,18 @@
       ],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [
+        {
+          "booking_id": 450536048,
+          "travel_date": "2026-10-25",
+          "defect_tag": "Scam Fraud",
+          "defect_source": "care_chat"
+        }
+      ],
+      "ts_breakdown": {
+        "Scam Fraud": 1
+      }
     },
     {
       "tour_id": 1456797,
@@ -18565,7 +19442,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1403503,
@@ -18664,7 +19543,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 951022,
@@ -18763,7 +19644,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1145931,
@@ -18945,7 +19828,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 597396,
@@ -19034,7 +19919,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1479791,
@@ -19123,7 +20010,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 980113,
@@ -19212,7 +20101,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1415112,
@@ -19311,7 +20202,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 950615,
@@ -19400,7 +20293,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1446352,
@@ -19489,7 +20384,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1380259,
@@ -19578,7 +20475,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 950456,
@@ -19667,7 +20566,9 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     },
     {
       "tour_id": 1526896,
@@ -19756,12 +20657,15 @@
       "reviews": [],
       "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-14, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-15.",
       "cancellations": [],
-      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public."
+      "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+      "ts_tag_records": [],
+      "ts_breakdown": {}
     }
   ],
   "period": {
     "start": "2026-07-01",
     "end": "2026-12-14",
     "rule": "July 1 to the latest data date, never more than the award period"
-  }
+  },
+  "_note_ts_tags": "T&S tag detail (18 Dec 2026): ts_tag_records / ts_breakdown from production.on_trip.dim_booking_defect for travel dates 2026-07-01..2026-12-14, tags in category 'Trust & Safety Problems' plus 'Scam Fraud' (the 13 T&S tags). ts_breakdown is distinct bookings per tag; shown under a failing T&S tag-rate row as cards, supplier copy from defect-catalogue.json."
 }

@@ -224,7 +224,18 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   scope, 6 clear the review gate, 1 earns the badge (Stockholm Royal Palace
   Guided Tour, 1351865). The biggest fixture by far (~790 KB); several
   activities fail rule C (activity-level T&S tag rate) and Belem Tower
-  (1375011) fails the cancellation policy.
+  (1375011) fails the cancellation policy. T&S tag detail added 22 Dec 2026
+  (`ts_tag_records` / `ts_breakdown`, same query as Interviajes NY, travel
+  dates Jul 1 – Dec 14), reconciling exactly with `ts_tag_bookings` on every
+  tour, so the three tag-rate failures — Topkapi (1150064), Galata Tower
+  (1415026) and the shooting range (1484806) — show the flagged T&S tags as
+  cards under See details.
+- **Crown Tours (30741)**, `#crown-tours`, period **Jul 1 – Dec 17**. Three
+  Venice activities fail the T&S tag rate: St Mark's Basilica & Campanile
+  (776596, 7 bookings), Doge's Palace (776737, 2) and the St Mark's Basilica
+  tour (617827, 3). T&S tag detail added 22 Dec 2026 to those three only
+  (`ts_tag_records` / `ts_breakdown`, same query as Cosmic), reconciling
+  exactly with `ts_tag_bookings`, so they show the tag cards with counts.
 - **Circle Line Sightseeing (219)**, `#circle-line`, added 18 Dec 2026 for
   the AM interviews, period **Jul 1 – Dec 17**: 11 New York boat activities,
   all in scope, 1 badge — 90-min Landmarks & Statue of Liberty (681). The
@@ -336,7 +347,9 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   2875:150879): the sentence becomes "…a pattern of trust and safety issues
   being flagged in reviews and customer care contacts" (`row.ts.failTagFlags`,
   English only) and See details opens the tags as the same cards the
-  complaints use — no heading, no booking counts, no "Most common" chip.
+  complaints use — no heading and no "Most common" chip (`noChip` on
+  `DisruptionList`). Each card shows its booking count ("6 bookings"), like
+  the complaint cards (Melanie, 22 Dec 2026 — the node draws none).
   Real data: `ts_tag_records` / `ts_breakdown` from `dim_booking_defect`
   (the 13 T&S tags), reconciling exactly with `ts_tag_bookings` on every
   tour. Supplier names, descriptions and advice for the 13 tags were added to

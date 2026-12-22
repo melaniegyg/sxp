@@ -487,7 +487,9 @@ const SHOW_BOOKING_CHART = false;
 
 export const DisruptionList = {
   components: { RecommendedActionCard, BookingChart },
-  props: { title: String, items: Array, catalogue: Object },
+  // noChip: T&S tag cards show booking counts but never the "Most common
+  // complaint" Tag — they are not complaints (Melanie, 22 Dec 2026).
+  props: { title: String, items: Array, catalogue: Object, noChip: Boolean },
   // Single-open, not `multiple`: opening one closes the rest (Melanie,
   // 2026-11-20). A tag card carries what you can do about it, so several open
   // at once is several competing instructions and a lot of scrolling past
@@ -533,7 +535,7 @@ export const DisruptionList = {
     },
     isMostCommon(i) {
       const it = this.items || [];
-      return i === 0 && it.length > 1 && it[0].count > it[1].count;
+      return !this.noChip && i === 0 && it.length > 1 && it[0].count > it[1].count;
     },
   },
   template: `
@@ -757,7 +759,7 @@ export const CriterionRow = {
                           :title="row.disruptionsTitle || t('row.complaints.top')"
                           :items="tags" :catalogue="catalogue" />
           <!-- 2875:150879: the flagged T&S tags, no heading, no counts. -->
-          <DisruptionList v-if="showDetails && tsTags.length" :items="tsTags" :catalogue="catalogue" />
+          <DisruptionList v-if="showDetails && tsTags.length" :items="tsTags" :catalogue="catalogue" no-chip />
           <!-- 3060:112311: Case number, Activity date. -->
           <div v-if="showDetails && tsCases.length" class="sx-cxl sx-tstable">
             <DataTable :value="tsCases" class="sx-cxl__table">

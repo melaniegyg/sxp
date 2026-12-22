@@ -379,9 +379,10 @@
     const belowReviewGate = !s.review;
 
     const qualityTags = breakdown(a.quality_breakdown, a.dbr_tags, a);
-    // T&S tags behind a tag-rate failure, 2875:150879. The cards carry no
-    // booking count and no "Most common" chip — the node draws neither.
-    const tsTags = breakdown(a.ts_breakdown, a.ts_tag_records, a).map((e) => ({ ...e, count: null }));
+    // T&S tags behind a tag-rate failure, 2875:150879. The cards carry the
+    // booking count like the complaint cards (Melanie, 22 Dec 2026, a change
+    // from the node), but no "Most common" chip — DisruptionList's noChip.
+    const tsTags = breakdown(a.ts_breakdown, a.ts_tag_records, a);
     const pickupTags = breakdown(
       a.pickup_breakdown,
       a.pickup_problem_rate && a.pickup_problem_rate.applicable_records,
