@@ -189,6 +189,17 @@
     ),
   });
 
+  // Review standards (3125:64873, Dec 21): the rating moves out of Quality
+  // and into the review card. Only the two-month scenario uses this split.
+  const sectionStatusRS = (a) => {
+    const s = sectionStatus(a);
+    return {
+      review: Boolean(a.crit_min_reviews && a.crit_rating),
+      operations: s.operations,
+      quality: Boolean(a.crit_defect_rate && (a.has_pickup ? a.crit_pickup_rate : true) && cancelRateOk(a)),
+    };
+  };
+
   // CASCADE (settled 2026-11-19): when more than one section fails, the chip
   // names the FIRST in declared order — Review, then Operations, then Quality.
   //
@@ -216,8 +227,10 @@
     if (!a.crit_in_scope) return null; // listed under Ineligible instead
     if (exclusion) return CHIPS.operations;
     const s = sectionStatus(a);
-    if (!s.review) return CHIPS.review;
+    // Operations first, matching the activity page, where a failing
+    // Operational card always leads (Melanie, 22 Dec 2026).
     if (!s.operations) return CHIPS.operations;
+    if (!s.review) return CHIPS.review;
     if (!s.quality) return CHIPS.quality;
     return chip("excellence");
   }
@@ -230,15 +243,18 @@
   // "Quality not passing" there would link to a page that declines to back it.
   // "reviews" renders as plain text rather than a tag, per the design; in the
   // Next month column so do quality and the policy (3125:44354).
+  //
+  // Revised Dec 21 (3125:59975, 3230:169816): three failure tags, all of them
+  // tags in both columns — "Operations not passing" (red: T&S, the policy or
+  // a supplier exclusion), "Reviews not passing" (grey: too few reviews OR
+  // the rating, which moved into Review standards), "Quality not passing"
+  // (amber). Replaces the Version A / B experiment.
   const monthChip = (id) => ({ id, label: t(id === "excellence" ? "chip.excellence" : "mchip." + id) });
   function monthChipFor(a, exclusion) {
     if (!a || !a.crit_in_scope) return null;
-    // Review manipulation (2241:42264) is not a cancellation-policy miss, so
-    // it keeps the generic operational label rather than the policy one.
-    if (exclusion) return { id: "excluded", label: t("chip.operations") };
-    const s = sectionStatus(a);
-    if (!(a.crit_ts_no_severe_case && a.crit_ts_case_rate && a.crit_ts_tag_rate)) return monthChip("ts");
-    if (!a.crit_flexible_cancellation) return monthChip("operations");
+    if (exclusion) return monthChip("ops");
+    const s = sectionStatusRS(a);
+    if (!s.operations) return monthChip("ops");
     if (!s.review) return monthChip("reviews");
     if (!s.quality) return monthChip("quality");
     return monthChip("excellence");
@@ -250,19 +266,29 @@
   // HTML for a PrimeVue tooltip with escape off — every string is ours, but
   // escaped anyway.
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // 3230:169816 (Dec 21): no heading on a miss. One miss is a single line —
+  // "Complaints: 2.4% (2% maximum)", or for the review standards the value
+  // alone ("39 of 50 reviews", "4.52 (4.60 minimum)"); several are a bulleted
+  // list in the order T&S, policy, reviews, quality. Below the review gate
+  // quality stays withheld, as on the activity page.
   function monthTip(a, awardIso, preview) {
     if (!a || !a.crit_in_scope) return "";
     const month = fmtMonth(awardIso);
     const misses = [];
-    const add = (label, value) => misses.push([label, value]);
-    if (!a.crit_ts_no_severe_case) add(t("row.ts.label"), t("tip.tsSevere"));
-    if (!a.crit_ts_case_rate) add(t("row.ts.label"), t("tip.tsCases"));
-    if (!a.crit_ts_tag_rate) add(t("row.ts.label"), t("tip.tsFlags"));
+    const add = (label, value, bare) => misses.push({ label, value, bare });
+    const ts = t("row.ts.label");
+    // Supplier-level severe case (confirmed cases elsewhere, none on this
+    // activity): "Trust and safety: Confirmed cases across your activities".
+    // Any activity-level T&S failure reads just "Trust and safety issue"
+    // (3230:169816 "T&S - Activity"; Melanie, 22 Dec 2026) — no rule named.
+    const supplierSevere = !a.crit_ts_no_severe_case && (a.activity_valid_sev12_cases || 0) < 1;
+    if (supplierSevere) add(ts, t("tip.tsSupplier"));
+    else if (!(a.crit_ts_no_severe_case && a.crit_ts_case_rate && a.crit_ts_tag_rate)) misses.push({ label: t("tip.tsIssue"), only: true });
     if (!a.crit_flexible_cancellation) add(t("row.cancel.label", { h: 24 }), t("tip.policy"));
     const gate = !!a.crit_min_reviews;
-    if (!gate) add(t("row.reviews.label"), t("tip.reviews", { n: I18N.num(a.reviews_in_window || 0, 0, 0), min: MIN_REVIEWS }));
+    if (!gate) add(t("row.reviews.label"), t("tip.reviews", { n: I18N.num(a.reviews_in_window || 0, 0, 0), min: MIN_REVIEWS }), true);
+    if (gate && !a.crit_rating) add(t("row.rating.label"), I18N.num(Math.floor((a.rating_in_window || 0) * 100 + 1e-9) / 100, 2, 2) + " (" + minText(a.rating_bar) + ")", true);
     if (gate) {
-      if (!a.crit_rating) add(t("row.rating.label"), I18N.num(Math.floor((a.rating_in_window || 0) * 100 + 1e-9) / 100, 2, 2) + " (" + minText(a.rating_bar) + ")");
       if (!a.crit_defect_rate) add(t("row.complaints.label"), pct(a.quality_defect_rate) + " (" + maxText(a.defect_rate_bar) + ")");
       if (a.has_pickup && !a.crit_pickup_rate) add(t("row.pickup.label"), pct(a.pickup_defect_rate) + " (" + maxText(a.defect_rate_bar) + ")");
       if (!cancelRateOk(a)) add(t("row.cxl.label"), pct(a.non_fm_cxl_rate) + " (" + maxText(CANCEL_RATE_BAR) + ")");
@@ -271,9 +297,12 @@
       return '<p class="sx-tip__h">' + esc(t(preview ? "tip.earned.next" : "tip.earned.this", { month })) + "</p>" +
         "<p>" + esc(t("tip.meetsAll")) + "</p>";
     }
-    return '<p class="sx-tip__h">' + esc(t(preview ? "tip.miss.next" : "tip.miss.this", { month })) + "</p>" +
-      '<ul class="sx-tip__list">' + misses.map(([l, v]) => "<li><b>" + esc(l) + ":</b> " + esc(v) + "</li>").join("") + "</ul>" +
-      (gate ? "" : '<p class="sx-tip__note">' + esc(t("tip.gate", { min: MIN_REVIEWS })) + "</p>");
+    const line = (m) => m.only ? "<b>" + esc(m.label) + "</b>" : "<b>" + esc(m.label) + ":</b> " + esc(m.value);
+    if (misses.length === 1) {
+      const m = misses[0];
+      return "<p>" + (m.bare ? esc(m.value) : line(m)) + "</p>";
+    }
+    return '<ul class="sx-tip__list">' + misses.map((m) => "<li>" + line(m) + "</li>").join("") + "</ul>";
   }
 
   // --- Ineligibility ------------------------------------------
@@ -375,6 +404,9 @@
   // scenario's This month tab is the December award, not January's.
   function build(a, exclusion = null, opts = {}) {
     const AWARD = opts.awardDate || AWARD_DATE;
+    // Review standards (3125:64873, Dec 21): the two-month scenario moves the
+    // rating out of Quality into the review card, renamed Review standards.
+    const RS = !!opts.reviewStandards;
     const s = sectionStatus(a);
     const belowReviewGate = !s.review;
 
@@ -596,6 +628,19 @@
     // row above says "At least 50 reviews" — the same design, two phrasings,
     // in the one state where both are on screen. Drawn form reproduced.
     const byId = (id) => baseSections.find((x) => x.id === id);
+    if (RS) {
+      const q = byId("quality");
+      const rating = q.rows.find((r) => r.id === "rating");
+      q.rows = q.rows.filter((r) => r.id !== "rating");
+      const rv = byId("review-count");
+      rv.title = t("sec.reviewStd");
+      // Below the gate the rating is withheld like the quality metrics: an
+      // em dash, label greyed, no status icon (3125:64881).
+      rv.rows.push(belowReviewGate
+        ? { ...rating, label: t("row.rating.label2"), status: "locked", locked: true,
+            metric: { value: "—", sub: rating.metric.sub }, reviewSummary: null }
+        : { ...rating, label: t("row.rating.label2") });
+    }
     if (belowReviewGate) {
       byId("quality").rows = [
         {
@@ -627,7 +672,10 @@
     // fixture that has both. One figure for every card, including below the
     // review gate.
     const bookings = a.defect_denominator != null ? a.defect_denominator : a.total_bookings;
-    const sections = (exclusion
+    // A failing Operational standards card always leads (Melanie, 22 Dec
+    // 2026), ahead of a failing review card — not only when excluded.
+    const opsFirst = failingFirst.some((x) => x.id === "operational" && sectionFailed(x));
+    const sections = (opsFirst
       ? [...failingFirst.filter((x) => x.id === "operational"), ...failingFirst.filter((x) => x.id !== "operational")]
       : failingFirst).map((sec) => ({ ...sec, bookings }));
 
@@ -688,7 +736,7 @@
     // Sort rank, not cascade order: the overview's settled sort (2026-12-14)
     // runs from the badge outward — Gold Standard, quality, operations (T&S
     // was part of operations), then too few reviews.
-    const SORT = { excellence: 0, quality: 1, operations: 2, excluded: 2, ts: 3, reviews: 4 };
+    const SORT = { excellence: 0, quality: 1, ops: 2, reviews: 3 };
     const rank = (c) => (c ? SORT[c.id] : 9);
     const rows = (file.activities || []).map((a) => ({
       tourId: a.tour_id,

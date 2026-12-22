@@ -147,14 +147,16 @@ const App = {
       const list = file.activities || [];
       const a = list.find((x) => x.tour_id === tourId) || list[0];
       if (!a) return;
-      model.activity = window.SXP.build(a, file.supplier_exclusion || null);
+      // Review standards (rating moved in, 3125:64873): two-month scenario only.
+      const rs = { reviewStandards: file.layout === "months" };
+      model.activity = window.SXP.build(a, file.supplier_exclusion || null, rs);
       // Two-month scenario (layout "months"): This month is the December
       // award, built from the file's own this_month rows, instead of the
       // pre-launch promo. Every other supplier keeps the promo.
       const tm = file.layout === "months" && file.this_month;
       const prev = tm && (tm.activities || []).find((x) => x.tour_id === a.tour_id);
       model.activityThis = prev
-        ? window.SXP.build(prev, file.supplier_exclusion || null, { awardDate: tm.award_date })
+        ? window.SXP.build(prev, file.supplier_exclusion || null, { ...rs, awardDate: tm.award_date })
         : null;
       document.title = window.SXP_I18N.t("doc.title", { name: model.activity.activityTitle });
     });

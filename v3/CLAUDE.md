@@ -260,41 +260,50 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
     `award_date` 2026-12-01).
   - **Next month** = the **January** award previewed on Jul 1 – Dec 17, and
     it drives every activity page ("View details" opens Next month).
-  - **Status cascade is most severe first** (Melanie, 18 Dec), so it differs
-    from `chipFor`: Trust & safety issue → Cancellation policy not passing
-    (was "Operations not passing" until 3125:44354) → Not enough reviews →
-    Quality not passing. A supplier-level exclusion (review manipulation)
-    keeps the generic "Operational standards not met" label instead, as id
-    `excluded`; no fixture has one. Reviews still beats
-    quality, because the activity page withholds quality below the gate.
-  - **Sorting** goes from the badge outward: Gold Standard, quality,
-    operations, T&S, reviews.
-  - **Styling (3125:44354):** This month: "Not enough reviews" is plain
-    text and T&S is the red tag with the triangle icon. **Version A has no
-    amber tags at all** (Melanie, 21 Dec): quality and "Cancellation policy
-    not passing" are plain text in both columns, so only Gold Standard and
-    T&S are tags (`MonthTag`'s `plain` prop on both columns).
-  - **Version A / Version B toggle** (prototype-only, dashed box above the
-    filters, remembered in sessionStorage `sxp-months-variant`, default A).
-    A is everything above (3125:44354). **B is 3125:52471:** Trust & safety
-    and the cancellation policy merge into one red **"Operations not
-    passing"** tag (id `ops`, no icon); quality is an amber tag in **both**
-    columns; "Not enough reviews" stays plain; Gold Standard unchanged. B
-    re-ranks the sort (Gold, quality, operations, reviews) and the filter
-    offers the merged status. Switching resets the status filter. Tooltips
-    are the same in both, so B's tooltip still says which of T&S or the
-    policy failed. The design's Portuguese/German cells are length tests;
-    copy stays English.
-  - **Badge status filter** lists only statuses the supplier has in either
-    month, badge outward, and keeps a row when **either** month matches.
-    The design doesn't say which month it filters; "either" is an assumption. The headers
-    carry each month's date range without the year ("Jun 1 – Nov 30").
-  - **Hovering or focusing a tag** opens a tooltip (`monthTip` in
-    `criteria-model.js`). It lists every standard missed that month with
-    its value against the bar, not just the one the tag names. Gold
-    Standard reads "Earned the badge for December" or "On track for the
-    January badge". Below the review gate, quality metrics stay withheld and
-    a note says so. T&S names the rule failed, never a rate or severity.
+  - **Revised Dec 21, 2026** (Melanie; Figma 3125:59975 table, 3125:63693
+    drawer, 3230:169816 tooltips, 3125:64439 components). **The rating moved
+    into Review standards.** Everything below applies to this scenario only;
+    every other supplier keeps Volume standards and the rating under Quality.
+  - **Four tags, all tags in both columns** (`MonthTag`): Gold Standard (navy,
+    orange G badge `assets/icons/g-badge.svg` from 3230:169816), "Operations
+    not passing" (red: T&S, the cancellation policy, or a supplier exclusion),
+    "Reviews not passing" (grey: too few reviews **or** the rating), "Quality
+    not passing" (amber: complaints, pickup, cancellation rate). The Version
+    A / B toggle and its sessionStorage key are gone; this replaces both.
+  - **Cascade, most severe first:** operations → reviews → quality → Gold
+    Standard (`monthChipFor`, using `sectionStatusRS`). **Sort** is badge
+    outward: Gold Standard, quality, operations, reviews.
+  - **Tooltips (3230:169816):** no heading on a miss. One miss is one line,
+    "Complaints: 2.4% (2% maximum)", except the review standards, which show
+    the value alone ("39 of 50 reviews", "4.58 (4.70 minimum)"). Several
+    misses are a bulleted list in cascade order, T&S collapsed to one line.
+    Gold Standard: "Earned the badge for December" / "On track for the badge
+    in January", then "Meets all 3 standards." T&S: a supplier-level severe case reads "Trust and safety: Confirmed
+    cases across your activities"; any activity-level T&S failure reads just
+    **"Trust and safety issue"**, without naming the rule (3230:169816,
+    Melanie, 22 Dec 2026). Below the review gate quality stays withheld,
+    and the old "Quality is checked once…" note is dropped.
+  - **Column headers** "This month (i)" / "Next month (i)": the date range
+    moved from under the header into the info tooltip ("Based on Jun 1 –
+    Nov 30"). The node doesn't say what the (i) holds; that is a guess.
+  - **Filters**, "Filter by product" then "Filter by badge status" (placeholder
+    "Select status"), listing only statuses the supplier has in either month;
+    a row stays when **either** month matches.
+  - **Program criteria banner and drawer** for this scenario: "Assessed every
+    month…", Review standards "Minimum number and average rating", Quality
+    "Low complaints and cancellations by you"; the drawer lists Review count
+    and Rating under Review standards, bars as "4.60 minimum" / "2.0%
+    maximum", the 3125:63693 intro, and an inert **See FAQs** button.
+  - **"Not included"** replaces "Not in the program" here: the reason once
+    under the heading, a Product column only. Circle Line has no out-of-scope
+    activities, so it never shows on this fixture.
+  - **Activity pages** (`build(a, ex, { reviewStandards: true })`): the first
+    card is "Review standards – n of 2 passing" with Review count and **Review
+    rating**; Quality is complaints, pickup and cancellation rate. Below the
+    gate the rating shows an em dash with a greyed label and no icon
+    (3125:64881); quality collapses to its one line as before. The node's
+    failing variants all read "1 of 2 passing"; the page counts, so a
+    below-gate card reads "0 of 2".
   - **Real data, so only one row changes month to month:** the 60-min
     Statue cruise (684) goes from 48 reviews in December to 53 in January
     and fails rating. The 4th of July cruise reads T&S in both months.
@@ -302,10 +311,11 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
     December assessment, built from the `this_month` row, in place of the
     pre-launch promo. `build()` takes `{ awardDate }` for it. Every other
     supplier keeps the promo.
-  - **Known gap:** the activity page still orders failing sections in the
-    old declared order (Volume → Operational → Quality). So the 4th of July
-    cruise, tagged "Trust & safety issue" on the overview, opens with the
-    review count on top.
+  - **A failing Operational standards card always leads** the activity page
+    (Melanie, 22 Dec 2026), for every supplier — then the other failing
+    cards in declared order, then the passing ones. The one-column overview's
+    `chipFor` cascade now checks operations before reviews to match, so an
+    activity failing both reads "Operational standards not met" there too.
 - **Interviajes NY (137112)**, `#interviajes-ny`, added 18 Dec 2026 for the
   AM interviews, period **Jul 1 – Dec 17**: 12 New York guided tours, all in
   scope, standard cancellation policy, no badges. The four that clear the

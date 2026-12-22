@@ -73,7 +73,8 @@ export const ICONS = {
 export const StatusIcon = {
   props: { status: String },
   computed: { svg() { return this.status === "met" ? ICONS.met : ICONS.notMet; } },
-  template: '<span class="sx-row__icon" v-html="svg"></span>',
+  // "locked": the rating below the review gate (3125:64881) — no icon at all.
+  template: '<span v-if="status !== \'locked\'" class="sx-row__icon" v-html="svg"></span>',
 };
 
 // ---------------------------------------------------------------
@@ -126,31 +127,25 @@ const WARN_ICON =
   '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 15.5a1 1 0 110 2 1 1 0 010-2zM13 14.5h-2V10h2v4.5z" fill="currentColor"/><path fill-rule="evenodd" d="M10.6957 3.7748c.5745-1.0139 2.0347-1.0139 2.6093 0l8.4922 14.9853c.5666 1-.1554 2.2403-1.3047 2.2403H3.5082c-1.1492 0-1.8713-1.2403-1.3047-2.2403L10.6957 3.7748zM4.3666 19h15.2675L12 5.5287 4.3666 19z" fill="currentColor"/></svg>';
 
 export const MonthTag = {
-  // `plain` (Next month column, 3125:44354): only Gold Standard and Trust &
-  // safety keep a tag; quality drops to plain text too. Reviews and the
-  // cancellation policy are plain text in both columns (Melanie, 21 Dec).
-  // Version B (3125:52471): "ops" = T&S or the policy, a red tag, no icon;
-  // quality amber in both columns. Version A has no amber tags at all —
-  // `plain` is set on both columns there (Melanie, 21 Dec).
-  props: { chip: Object, tip: String, plain: Boolean },
+  // Dec 21 (3125:59975, 3230:169816): tags in both columns. Gold Standard
+  // navy with the badge icon; "Operations not passing" red (T&S, the policy
+  // or a supplier exclusion); "Reviews not passing" grey (too few reviews or
+  // the rating); "Quality not passing" amber. Replaces Version A / B.
+  props: { chip: Object, tip: String },
   computed: {
     icons: () => ICONS,
-    warn: () => WARN_ICON,
     // Hover and keyboard focus both open it; escape off because the model
     // hands over escaped HTML (criteria-model.js monthTip).
     tipOpts() { return this.tip ? { value: this.tip, escape: false, class: "sx-tip sx-tip--status" } : null; },
+    severity() { return { ops: "danger", reviews: "secondary", quality: "warn" }[this.chip.id] || "warn"; },
   },
   template: `
     <span v-if="chip" class="sx-mtag" :tabindex="tip ? 0 : null" v-tooltip.bottom="tipOpts">
+    <!-- The orange G badge, exported from 3230:169816. -->
     <Tag v-if="chip.id === 'excellence'" :value="chip.label" severity="contrast" class="sx-tag--earned">
-      <template #icon><span class="sx-tag__icon" v-html="icons.compactBadge"></span></template>
+      <template #icon><img class="sx-tag__icon" src="assets/icons/g-badge.svg" alt="" width="16" height="16"></template>
     </Tag>
-    <Tag v-else-if="chip.id === 'ts'" :value="chip.label" severity="danger" class="sx-tag--earned">
-      <template #icon><span class="sx-tag__icon" v-html="warn"></span></template>
-    </Tag>
-    <Tag v-else-if="chip.id === 'ops'" :value="chip.label" severity="danger" />
-    <span v-else-if="chip.id === 'reviews' || chip.id === 'operations' || plain" class="sx-mtag-text">{{ chip.label }}</span>
-    <Tag v-else-if="chip" :value="chip.label" severity="warn" />
+    <Tag v-else :value="chip.label" :severity="severity" :class="{ 'sx-tag--grey': chip.id === 'reviews' }" />
     </span>
   `,
 };
@@ -713,7 +708,7 @@ export const CriterionRow = {
       <p class="sx-row__blocked">{{ row.label }}</p>
     </div>
 
-    <div v-else class="sx-row" :class="{ 'is-failing': failing }">
+    <div v-else class="sx-row" :class="{ 'is-failing': failing, 'is-locked': row.locked }">
       <!-- 120px tile (2827:129658): icon and number on one line, the bar
            ("4.60 minimum") beneath. -->
       <div class="sx-row__left">
@@ -811,7 +806,8 @@ export const SectionCard = {
     // standards, nor on the locked quality card.
     title() {
       const rows = this.section.rows;
-      if (this.section.id === "review-count" || this.blocked) return this.section.title;
+      // Review standards (two rows, Dec 21) counts like the others.
+      if ((this.section.id === "review-count" && rows.length < 2) || this.blocked) return this.section.title;
       return t("sec.passing", {
         title: this.section.title,
         n: rows.filter((r) => r.status === "met").length,

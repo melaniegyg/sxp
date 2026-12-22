@@ -1088,32 +1088,30 @@ a.p-button:hover { text-decoration: none; }
 .sx-quiz__sum { font: var(--font-body); color: var(--sx-muted); margin: -8px 0 0; }
 .sx-quiz__actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
 
-/* Two-month overview, 3060:110882. The product select is 216px wide; plain
-   "Not enough reviews" text is padded to line up with the tags' own text. */
+/* Two-month overview, 3060:110882, revised Dec 21 (3125:59975). */
 .sx-mselect { width: 216px; min-height: 44px; }
-.sx-mtag-text { display: inline-block; padding: 0 8px; font-size: 14px; line-height: 20px; color: var(--gyg-label-primary, #1a2b49); white-space: nowrap; }
 .sx-t--months .p-datatable-tbody > tr > td { padding-top: 13px; padding-bottom: 13px; }
-/* Date range under the This month / Next month headers. */
-.sx-mhead { display: flex; flex-direction: column; }
-.sx-mhead__range { font: 400 14px/20px var(--font-family); color: var(--gyg-label-secondary, #63687a); white-space: nowrap; }
-/* Sort icon sits level with the header label, not centred on label + range. */
-.sx-t--months .p-datatable-column-header-content { align-items: flex-start; }
-.sx-t--months .p-datatable-sort-icon { margin-top: 5px; }
+/* "This month (i)": the period sits in the info tooltip. */
+.sx-mhead { display: inline-flex; align-items: center; gap: 4px; }
+.sx-mhead__info svg { width: 16px; height: 16px; }
+/* Grey "Reviews not passing" tag: surface/secondary, label/secondary. */
+.p-tag.sx-tag--grey { background: var(--gyg-surface-secondary, #ebeef1); color: var(--gyg-label-secondary, #63687a); }
 /* Hover detail on the two-month status tags. */
 .sx-mtag { display: inline-flex; cursor: default; border-radius: 6px; }
 .sx-mtag:focus-visible { outline: 2px solid var(--gyg-interactive-primary); outline-offset: 2px; }
-.sx-tip--status.p-tooltip { max-width: 320px; width: max-content; }
+.sx-tip--status.p-tooltip { max-width: 240px; width: max-content; }
 .sx-tip--status p { margin: 0; }
-.sx-tip__h { font-weight: 600; margin-bottom: 4px !important; }
-.sx-tip__list { margin: 4px 0 0; padding-left: 18px; }
-.sx-tip__list li + li { margin-top: 2px; }
-.sx-tip__list b { font-weight: 600; }
-.sx-tip__note { margin-top: 8px !important; color: var(--gyg-label-secondary, #63687a); }
+.sx-tip__h { font-weight: 700; margin-bottom: 4px !important; }
+.sx-tip__list { margin: 0; padding-left: 16px; }
+.sx-tip__list li + li { margin-top: 4px; }
+.sx-tip__list b, .sx-tip--status b { font-weight: 700; }
 
-/* Prototype-only A/B toggle above the two-month table. Dashed so it never
-   reads as part of the product UI. */
-.sx-proto-toggle { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px;
-  padding: 6px 10px; border: 1px dashed var(--gyg-separator-primary, #c9ccd6); border-radius: 8px; }
-.sx-proto-toggle__label { font: 500 12px/16px var(--font-family); color: var(--gyg-label-secondary, #63687a);
-  text-transform: uppercase; letter-spacing: .04em; }
-.sx-proto-toggle .sx-months { margin: 0; }
+/* "Not included" (3125:59975): one line under the heading, Caption-sized body. */
+.sx-h2__sub { margin: -8px 0 16px; font: var(--font-body); color: var(--sx-ink); }
+
+/* Standards drawer, See FAQs (3125:63925). */
+.sx-std__faq { margin-top: 8px; }
+
+/* Rating below the review gate (3125:64881): an em dash, greyed label. */
+.sx-row.is-locked .sx-row__label,
+.sx-row.is-locked .sx-row__value { color: var(--sx-muted); }

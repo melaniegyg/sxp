@@ -47,6 +47,31 @@ const STANDARDS = () => [
   ] },
 ];
 
+// Two-month scenario, Dec 21 (3125:59975 banner, 3125:63693 drawer): the
+// rating moves into Review standards, and the bars read "4.60 minimum" /
+// "2.0% maximum". Every other supplier keeps the cards and drawer above.
+const CRITERIA_RS = [
+  ["star-blue", "sec.reviewStd", "ov.crit2.reviews.d"],
+  ["shield-check-blue", "sec.operational", "ov.crit.operational.d"],
+  ["magnifier-bar-chart-blue", "sec.quality", "ov.crit2.quality.d"],
+];
+const STANDARDS_RS = () => [
+  { icon: "star-blue", title: "sec.reviewStd", rows: [
+    { label: t("row.reviews.label"), req: t("std.reviews"), desc: t("row.reviews.desc") },
+    { label: t("row.rating.label"), req: t("std2.min", { v: window.SXP_I18N.num(4.6, 2, 2) }), desc: t("std2.rating.desc"),
+      note: t("std.note") },
+  ] },
+  { icon: "shield-check-blue", title: "sec.operational", rows: [
+    { label: t("row.cancel.label", { h: 24 }), req: t("std.cancel"), desc: t("row.cancel.desc") },
+    { label: t("row.ts.label"), req: t("std.ts"), desc: t("std2.ts.desc") },
+  ] },
+  { icon: "magnifier-bar-chart-blue", title: "sec.quality", rows: [
+    { label: t("row.complaints.label"), req: t("std2.max", { v: pctBar(0.02) }), desc: t("row.complaints.desc") },
+    { label: t("row.pickup.label"), req: t("std2.pickup", { v: pctBar(0.02) }), desc: t("row.pickup.desc") },
+    { label: t("row.cxl.label"), req: t("std2.max", { v: pctBar(0.01) }), desc: t("row.cxl.desc") },
+  ] },
+];
+
 // Badge status sorts by outcome, not by label (Melanie, 2026-12-14; both
 // headers carry sort indicators in 2818:127499): Gold Standard first, then the
 // failures from the one nearest the badge to the one furthest — quality,
@@ -71,14 +96,9 @@ const App = {
     // the assessment is what a supplier comes here for; the dashes are one
     // click away.
     month: initialMonth(),
-    criteria: CRITERIA,
     filterStatus: null,
     filterProduct: null,
     filterMonthStatus: null,
-    // Prototype-only A/B toggle for the two-month table. A = 3125:44354
-    // (T&S and the policy separate), B = 3125:52471 (both merged into a red
-    // "Operations not passing", quality amber in both columns).
-    monthVariant: (() => { try { return sessionStorage.getItem("sxp-months-variant") || "a"; } catch (e) { return "a"; } })(),
     // Onboarding (2818:126085): "intro" → "ready" → null (the overview).
     // Shown on landing until finished or skipped once this session.
     onboarding: onboardingDone() ? null : "intro",
@@ -90,27 +110,18 @@ const App = {
   computed: {
     icons: () => ICONS,
     // Resolved on render so it follows the language switch.
-    standards: () => STANDARDS(),
+    standards() { return this.twoMonths ? STANDARDS_RS() : STANDARDS(); },
+    criteria() { return this.twoMonths ? CRITERIA_RS : CRITERIA; },
+    critSub() { return this.t(this.twoMonths ? "ov.crit2.sub" : "ov.crit.sub"); },
+    stdIntro() { return this.t(this.twoMonths ? "std2.intro" : "std.intro"); },
     preLaunch() { return this.month === "this"; },
     sup() { return this.model.sup; },
     // Two-month layout (3060:110882, revised 3125:44354): This month and Next
     // month side by side replace the month toggle. The badge-status filter
     // matches a row when EITHER month has that status.
     twoMonths() { return !!(this.sup && this.sup.layout === "months"); },
-    // Version B folds Trust & safety and the policy into one "ops" status,
-    // re-ranked so the column still sorts badge outward.
-    variantRows() {
-      const rows = this.sup ? this.sup.eligible : [];
-      if (this.monthVariant !== "b") return rows.map((r) => ({ ...r }));
-      const ops = { id: "ops", label: this.t("mchip.ops") };
-      const map = (c) => (c && (c.id === "ts" || c.id === "operations") ? ops : c);
-      const RANK = { excellence: 0, quality: 1, ops: 2, excluded: 2, reviews: 3 };
-      const rank = (c) => (c ? RANK[c.id] : 9);
-      return rows.map((r) => {
-        const thisChip = map(r.thisChip), nextChip = map(r.nextChip);
-        return { ...r, thisChip, nextChip, thisRank: rank(thisChip), nextRank: rank(nextChip) };
-      });
-    },
+    // One set of tags since Dec 21 (3125:59975); the A / B toggle is gone.
+    variantRows() { return this.sup ? this.sup.eligible : []; },
     monthRows() {
       const st = this.filterMonthStatus;
       return this.variantRows.filter(
@@ -124,12 +135,9 @@ const App = {
       this.variantRows.forEach((r) => {
         [r.thisChip, r.nextChip].forEach((c) => { if (c && !seen.has(c.id)) seen.set(c.id, c.label); });
       });
-      const ORDER = ["excellence", "quality", "operations", "ops", "excluded", "ts", "reviews"];
+      const ORDER = ["excellence", "quality", "ops", "reviews"];
       return [...seen].sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]))
         .map(([value, label]) => ({ value, label }));
-    },
-    monthVariants() {
-      return [{ label: "Version A", value: "a" }, { label: "Version B", value: "b" }];
     },
     months() {
       return [
@@ -175,10 +183,6 @@ const App = {
     // The select is disabled then; clear any choice carried in from Next month
     // so the table is not silently filtered by an invisible control.
     preLaunch(v) { if (v) this.filterStatus = null; },
-    monthVariant(v) {
-      this.filterMonthStatus = null;
-      try { sessionStorage.setItem("sxp-months-variant", v); } catch (e) {}
-    },
   },
   methods: {
     startOnboarding() { this.onboarding = "intro"; window.scrollTo(0, 0); },
@@ -197,6 +201,7 @@ const App = {
       this.obExiting = true;
       setTimeout(finish, reduced ? 200 : 300);
     },
+    rangeTip(col) { return this.t("months.rangeTip", { range: (this.sup && this.sup.ranges && this.sup.ranges[col]) || "" }); },
     href(row) {
       return pageHref("activity.html", (this.state.entry ? this.state.entry.id : "") + "/" + row.tourId, this.month);
     },
@@ -221,7 +226,7 @@ const App = {
           <div class="sx-crit__head">
             <div>
               <h2 class="sx-crit__title">{{ t('ov.crit.title') }}</h2>
-              <p class="sx-crit__sub">{{ t('ov.crit.sub') }}</p>
+              <p class="sx-crit__sub">{{ critSub }}</p>
             </div>
             <!-- Label and icon go in the default slot rather than the label/
                  icon props: with a custom #icon slot PrimeVue ignores iconPos
@@ -261,14 +266,14 @@ const App = {
           <div class="sx-std__head">
             <div>
               <h2 class="sx-std__title">{{ t('ov.crit.title') }}</h2>
-              <p class="sx-std__sub">{{ t('ov.crit.sub') }}</p>
+              <p class="sx-std__sub">{{ critSub }}</p>
             </div>
             <button type="button" class="sx-rv__close" :aria-label="t('std.close')" @click="standardsOpen = false">
               <img src="assets/icons/xmark-compact.svg" alt="" width="24" height="24">
             </button>
           </div>
         </template>
-        <p class="sx-std__intro">{{ t('std.intro') }}</p>
+        <p class="sx-std__intro">{{ stdIntro }}</p>
         <section v-for="sec in standards" :key="sec.title" class="sx-std__sec">
           <h3 class="sx-std__h">
             <img :src="'assets/icons/' + sec.icon + '.svg'" alt="" width="20" height="20">
@@ -281,6 +286,11 @@ const App = {
             <p v-if="r.note" class="sx-std__note">{{ r.note }}</p>
           </div>
         </section>
+        <!-- 3125:63925. No FAQ page exists yet, so it goes nowhere. -->
+        <Button v-if="twoMonths" rounded class="sx-std__faq" @click.prevent>
+          <span class="p-button-label">{{ t('std2.faq') }}</span>
+          <span class="sx-btn-icon" v-html="icons.arrowRight"></span>
+        </Button>
       </Drawer>
 
       <p v-if="state.error" class="sx-lede">{{ state.error }}</p>
@@ -292,12 +302,6 @@ const App = {
         <ExclusionBanner v-if="sup.exclusion" :exclusion="sup.exclusion" />
         <h2 class="sx-h2">{{ t('ov.badgeStatus') }}</h2>
         <template v-if="twoMonths">
-          <!-- Prototype-only: compare the two table versions. Not a product control. -->
-          <div class="sx-proto-toggle">
-            <span class="sx-proto-toggle__label">Prototype</span>
-            <SelectButton v-model="monthVariant" :options="monthVariants" optionLabel="label"
-                          optionValue="value" :allowEmpty="false" class="sx-months" />
-          </div>
           <div class="sx-filters">
             <div class="sx-filters__controls">
               <label class="sx-select">
@@ -306,9 +310,9 @@ const App = {
                         optionValue="value" :placeholder="t('ov.filter.productPh')" showClear fluid />
               </label>
               <label class="sx-select">
-                <span class="sx-select__label">{{ t('ov.filter.badge') }}</span>
+                <span class="sx-select__label">{{ t('ov.filter.status') }}</span>
                 <Select v-model="filterMonthStatus" :options="monthStatusOptions" optionLabel="label"
-                        optionValue="value" :placeholder="t('ov.filter.badgePh')" showClear fluid />
+                        optionValue="value" :placeholder="t('ov.filter.statusPh')" showClear fluid />
               </label>
             </div>
           </div>
@@ -318,15 +322,23 @@ const App = {
             <Column field="title" :header="t('ov.col.product')" sortable />
             <Column sortField="thisRank" sortable style="width:180px">
               <template #header>
-                <span class="sx-mhead">{{ t('months.this') }}<span class="sx-mhead__range">{{ sup.ranges && sup.ranges.this }}</span></span>
+                <!-- 3125:59975: the period moves into an info tooltip. -->
+                <span class="sx-mhead">{{ t('months.this') }}
+                  <button type="button" class="sx-reason__info sx-mhead__info" :aria-label="rangeTip('this')"
+                          v-tooltip.bottom="{ value: rangeTip('this'), class: 'sx-tip' }" v-html="icons.info" @click.stop></button>
+                </span>
               </template>
-              <template #body="{ data }"><MonthTag :chip="data.thisChip" :tip="data.thisTip" :plain="monthVariant === 'a'" /></template>
+              <template #body="{ data }"><MonthTag :chip="data.thisChip" :tip="data.thisTip" /></template>
             </Column>
             <Column sortField="nextRank" sortable style="width:180px">
               <template #header>
-                <span class="sx-mhead">{{ t('months.next') }}<span class="sx-mhead__range">{{ sup.ranges && sup.ranges.next }}</span></span>
+                <!-- 3125:59975: the period moves into an info tooltip. -->
+                <span class="sx-mhead">{{ t('months.next') }}
+                  <button type="button" class="sx-reason__info sx-mhead__info" :aria-label="rangeTip('next')"
+                          v-tooltip.bottom="{ value: rangeTip('next'), class: 'sx-tip' }" v-html="icons.info" @click.stop></button>
+                </span>
               </template>
-              <template #body="{ data }"><MonthTag :chip="data.nextChip" :tip="data.nextTip" :plain="monthVariant === 'a'" /></template>
+              <template #body="{ data }"><MonthTag :chip="data.nextChip" :tip="data.nextTip" /></template>
             </Column>
             <Column style="width:134px" bodyClass="sx-t__act">
               <template #body="{ data }">
@@ -384,7 +396,16 @@ const App = {
              sentence; the warehouse category names (Ticketed / Transfers /
              Trip Enhancers) are internal and never shown. Heading, reason and
              tooltip copy: Melanie, 2026-11-20. -->
-        <template v-if="sup.ineligible.length">
+        <!-- 3125:59975: "Not included", the reason once under the heading,
+             a Product column only. -->
+        <template v-if="twoMonths && sup.ineligible.length">
+          <h2 class="sx-h2 sx-h2--section">{{ t('ov.notIncluded') }}</h2>
+          <p class="sx-h2__sub">{{ t('ov.notIncluded.d') }}</p>
+          <DataTable :value="sup.ineligible" dataKey="tourId" class="sx-t">
+            <Column field="title" :header="t('ov.col.product')" sortable />
+          </DataTable>
+        </template>
+        <template v-else-if="sup.ineligible.length">
           <h2 class="sx-h2 sx-h2--section">{{ t('ov.notInProgram') }}</h2>
           <DataTable :value="sup.ineligible" dataKey="tourId" class="sx-t">
             <Column field="title" :header="t('ov.col.product')" />

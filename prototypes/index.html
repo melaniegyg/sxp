@@ -9,7 +9,8 @@
     Internal entry point to every round of the Excellent Experience badge
     prototype. Lives outside the round folders on purpose: the root (round 1)
     and v2/ (round 2) are frozen, and this page links into them without
-    touching either. Add a section here when v3/ exists.
+    touching either. v3/ (round 3, active) has its own section; keep it in
+    step with v3/data/suppliers.json.
 
     It prints the preview password. That password is already readable in
     js/auth-gate.js on this public site, so this page gives nothing away that
@@ -110,10 +111,10 @@
     <img src="../assets/logo-gyg.svg" alt="GetYourGuide">
   </header>
 
-  <h1>Excellent Experience badge — prototypes</h1>
+  <h1>Gold Standard badge — prototypes</h1>
   <p class="lede">
     Supplier Portal prototypes for the Supplier Excellence Program (SXP), used in supplier
-    research. Each round is kept exactly as suppliers saw it. All data is a point-in-time
+    research. The badge was called Excellent Experience in rounds 1 and 2. Earlier rounds are kept exactly as suppliers saw them. All data is a point-in-time
     snapshot from <code>sxp_activity_criteria</code>; some fixtures are synthetic and say so below.
   </p>
 
@@ -122,6 +123,197 @@
     <code id="pw">gyg2026</code>
     <button class="copy" type="button" data-copy="gyg2026">Copy</button>
     <p class="pw__hint">You'll be asked once per browser tab. Internal use only — please don't forward this page to suppliers.</p>
+  </section>
+
+  <!-- ============================ ROUND 3 ============================ -->
+  <section class="round" aria-labelledby="r3">
+    <div class="round__head">
+      <div>
+        <h2 id="r3">Round 3 — Gold Standard</h2>
+        <div class="round__meta">Experiments and AM interviews, December 2026 · in progress, changes often</div>
+      </div>
+      <a class="open" href="../v3/">Open round 3 →</a>
+    </div>
+    <p class="round__intro">
+      Same two pages as round 2, with the badge <strong>renamed Gold Standard</strong>. New this
+      round: a <strong>first-visit onboarding</strong> in front of the overview, a
+      <strong>Learn more drawer</strong> listing each standard, redesigned activity-page
+      components, Trust &amp; Safety case tables and tag cards, and a
+      <strong>Gold Standard celebration</strong> when a badge is earned. Banners are currently
+      hidden to test the pages without them. Click the <strong>G logo</strong> (top left) for a
+      three-question quiz for design-team sessions. Switch suppliers from the top-right menu.
+    </p>
+
+    <div class="grid">
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Circle Line Sightseeing</h3>
+          <span class="tag tag--ok">1 of 11 earn</span>
+        </div>
+        <ul>
+          <li>New York boat tours, built for the AM interviews.</li>
+          <li>Near misses on one metric: complaints on The Beast, rating against New York's stricter 4.7 bar on several cruises.</li>
+          <li>Fall Foliage fails the Trust &amp; Safety tag rate and shows the flagged tags.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v3/#circle-line">Overview</a>
+          <a href="../v3/activity.html#circle-line/681">Earns the badge</a>
+          <a href="../v3/activity.html#circle-line/683">Complaints miss</a>
+          <a href="../v3/activity.html#circle-line/1079752">T&amp;S tags</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Circle Line — two months</h3>
+          <span class="tag tag--soft">Layout experiment</span>
+        </div>
+        <ul>
+          <li>Same data, new overview: <strong>This month</strong> (December) and <strong>Next month</strong> (January) side by side, with product and status filters.</li>
+          <li>Rating moves into <strong>Review standards</strong>, on the overview, the Learn more drawer and the activity pages.</li>
+          <li>Hover a status for the metrics behind it.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v3/#circle-line-months">Overview</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Interviajes NY</h3>
+          <span class="tag tag--miss">0 of 12 earn</span>
+        </div>
+        <ul>
+          <li>New York guided tours, built for the AM interviews. Four clear the review minimum; each fails on its own record.</li>
+          <li>Washington DC fails the T&amp;S case rate and shows the case table. <em>The case-rate rule is a best-fit mock.</em></li>
+          <li>Dyker Heights fails the T&amp;S tag rate and shows the flagged tags.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v3/#interviajes-ny">Overview</a>
+          <a href="../v3/activity.html#interviajes-ny/281597">Case table</a>
+          <a href="../v3/activity.html#interviajes-ny/304118">T&amp;S tags</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Split Local Tours</h3>
+          <span class="tag tag--ok">1 of 5 earn</span>
+        </div>
+        <ul>
+          <li>Round 2's supplier, re-pulled for December: the Diocletian's Palace tour now earns the badge.</li>
+          <li>Havar misses complaints and pickup; the rest are under the review minimum.</li>
+          <li>Plays the Gold Standard celebration on the earned activity (once per tab).</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v3/#split-local-tours">Overview</a>
+          <a href="../v3/activity.html#split-local-tours/862564">Earns the badge</a>
+          <a href="../v3/activity.html#split-local-tours/893244">Complaints &amp; pickup</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Split Local (Scenarios)</h3>
+          <span class="tag tag--soft">Synthetic scenarios</span>
+        </div>
+        <ul>
+          <li>Split Local's real activities plus two made-up cases. <em>Numbers hand-written for the prototype.</em></li>
+          <li>Game of Thrones tour: a confirmed severe T&amp;S case, not eligible until April 1, 2027.</li>
+          <li>Plitvice Lakes: misses complaints and the 24-hour cancellation policy.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v3/#split-ts-severe">Overview</a>
+          <a href="../v3/activity.html#split-ts-severe/899804">Severe T&amp;S case</a>
+          <a href="../v3/activity.html#split-ts-severe/1189628">Quality + cancellation</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>GetYourGuide France</h3>
+          <span class="tag tag--ok">6 of 11 earn</span>
+        </div>
+        <ul>
+          <li>A strong supplier: Louvre, Eiffel Tower, Versailles and Notre-Dame tours earn the badge.</li>
+          <li>One Versailles tour misses on rating; four are under the review minimum.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v3/#gyg-france">Overview</a>
+          <a href="../v3/activity.html#gyg-france/415425">Rating miss</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>GetYourGuide Tours &amp; Tickets</h3>
+          <span class="tag tag--ok">1 of 13 earn</span>
+        </div>
+        <ul>
+          <li>Dubai: only 3 of 13 are in the program; the tickets sit under “Not in the program”.</li>
+          <li>Burj Khalifa VIP earns; the Lake Ride misses Dubai's 4.7 rating bar; the Opera tour has too few reviews.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v3/#gyg-dubai">Overview</a>
+          <a href="../v3/activity.html#gyg-dubai/215139">Earns the badge</a>
+          <a href="../v3/activity.html#gyg-dubai/60095">City-bar rating miss</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Cosmic Attraction Tickets</h3>
+          <span class="tag tag--ok">1 of 55 earn</span>
+        </div>
+        <ul>
+          <li>The largest supplier: mostly Istanbul tickets, 21 in the program. Slow to load.</li>
+          <li>Stockholm Royal Palace earns; Topkapi, Galata Tower and the shooting range fail the T&amp;S tag rate.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v3/#cosmic">Overview</a>
+          <a href="../v3/activity.html#cosmic/1351865">Earns the badge</a>
+          <a href="../v3/activity.html#cosmic/1150064">T&amp;S tags</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Crown Tours</h3>
+          <span class="tag tag--ok">5 of 60 earn</span>
+        </div>
+        <ul>
+          <li>A large tour operator with a long overview table.</li>
+          <li>Three Venice activities fail the T&amp;S tag rate and show the flagged tags.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v3/#crown-tours">Overview</a>
+          <a href="../v3/activity.html#crown-tours/776596">T&amp;S tags</a>
+        </div>
+      </article>
+
+      <article class="card supplier">
+        <div class="supplier__top">
+          <h3>Atlantis The Palm</h3>
+          <span class="tag tag--miss">0 of 10 earn</span>
+        </div>
+        <ul>
+          <li>Dubai waterpark: 8 of 10 are tickets, not in the program.</li>
+          <li>The two in the program are under the review minimum.</li>
+        </ul>
+        <div class="supplier__links">
+          <a href="../v3/#atlantis">Overview</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="notes">
+      Things to know when demoing round 3:
+      <ul>
+        <li>The onboarding shows once per browser tab; open a new tab to see it again.</li>
+        <li>Each supplier's period runs from July 1 to the day its data was pulled (Dec 3–17), so dates differ between suppliers.</li>
+        <li>Round 3 changes often — a link here may look different tomorrow.</li>
+      </ul>
+    </div>
   </section>
 
   <!-- ============================ ROUND 2 ============================ -->
