@@ -229,6 +229,16 @@
       // Round 4: the ban comes from the supplier clause of rule A (two
       // confirmed severe cases across the supplier), with none on this
       // activity. Draft copy, not yet reviewed (Claude, 22 Dec 2026).
+      // 3125:57765 (round 4): supplier-wide severe cases, one date for all.
+      "row.ts.failSupplierSevere":
+        "As you have multiple confirmed severe Trust & Safety cases, all your activities are excluded from the program until {date}.",
+      "row.ts.activity": "Activity",
+      "row.ts.caseNumber": "Case Number",
+      "row.ts.banUntil": "Ban effective until",
+      // 3125:57372: the overview banner for the same state.
+      "banner.supplierSevere.h": "Due to trust and safety issues, your activities are not eligible for the badge until {date}",
+      "banner.supplierSevere.b":
+        "We track complaints and reviews related to serious trust and safety issues across all your activities. As you have multiple severe cases confirmed in the last 6 months, all your activities are excluded from receiving the badge for now.",
       "row.ts.failSevereSupplierUntil":
         "This activity is not eligible for the badge because severe trust and safety cases were confirmed across your activities in the last 6 months. From {date} it will be eligible again.",
       "row.ts.failTagRate":

@@ -75,6 +75,24 @@ Supporting activities, unchanged across the dates:
   supplier-wide ban runs to **May 20, 2027**, so all 24 activities are blocked
   on April 1 and in the May preview. The Agadir tour (703960), which has its
   own case, runs to July 14.
+- **Supplier-wide severe case follows 3125:57372 (overview) and 3125:57765
+  (activity page)** (Melanie, 23 Dec 2026):
+  - **One date for everything: the latest ban, July 14, 2027** (Melanie
+    chose this over the rule's per-activity dates).
+  - The overview shows a pink banner under Program criteria: "Due to trust
+    and safety issues, your activities are not eligible for the badge until
+    July 14, 2027", plus the node's body. It shows although `SHOW_BANNERS` is
+    false (`.sx-sevbanner`).
+  - Every activity's Trust and safety row reads "As you have multiple
+    confirmed severe Trust & Safety cases, all your activities are excluded
+    from the program until July 14, 2027."
+  - That row's "See details" opens the severe cases: Activity, Case Number,
+    Ban effective until, in three equal columns. This replaces the
+    investigated-cases table. Severity is never shown.
+  - The data is `supplier_severe` in the fixture, written by
+    `shift_fixture_dates.py` from the activities with their own case, with
+    case numbers from its `CASE_NUMBERS` table (300834/MGLHB/26 to May 20,
+    300834/ZBR27/26 to July 14).
 - **No Story date control:** it has no `storyDate`.
 - **Known quirk:** complaint travel dates from Dec 1–20 now read as Apr 1–20,
   after the labelled window. They only show inside the complaint details.

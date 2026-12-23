@@ -148,7 +148,7 @@ const App = {
       const a = list.find((x) => x.tour_id === tourId) || list[0];
       if (!a) return;
       // Review standards (rating moved in, 3125:64873): two-month scenario only.
-      const rs = { reviewStandards: file.layout === "months" };
+      const rs = { reviewStandards: file.layout === "months", supplierSevere: file.supplier_severe || null };
       // Round 4 story mode: the coming award's date comes from the file.
       model.activity = window.SXP.build(a, file.supplier_exclusion || null,
         file.award_date ? { ...rs, awardDate: file.award_date } : rs);

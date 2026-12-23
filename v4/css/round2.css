@@ -1243,3 +1243,14 @@ a.p-button:hover { text-decoration: none; }
    content; with no "Operations not passing" tag they shrank to 180. */
 .sx-t--months .p-datatable-thead > tr > th:nth-child(2),
 .sx-t--months .p-datatable-thead > tr > th:nth-child(3) { width: 191px; min-width: 191px; }
+
+/* Supplier-wide severe-case banner, 3125:57372 (round 4): critical-weak pink,
+   radius 12, padding 24, gap 16; Title 3 headline, Body text, both ink. */
+.sx-sevbanner {
+  display: flex; flex-direction: column; gap: 16px; padding: 24px;
+  background: var(--gyg-surface-critical-weak, #ffe8ed); border-radius: 12px;
+}
+.sx-sevbanner__h { margin: 0; font: var(--font-title-3); color: var(--sx-ink); }
+.sx-sevbanner__b { margin: 0; font: var(--font-body); color: var(--sx-ink); }
+/* 3125:57765: the severe-case table's three columns are equal width. */
+.sx-tstable--severe table { table-layout: fixed; width: 100%; }

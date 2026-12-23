@@ -710,9 +710,10 @@ export const CriterionRow = {
     // T&S case rate (3060:112311): the cases behind the rate. Only on a
     // failing row — a passing T&S row has no tile and no toggle.
     tsCases() { return this.failing && this.row.tsCases ? this.row.tsCases : []; },
+    tsSevereCases() { return this.failing && this.row.tsSevereCases ? this.row.tsSevereCases : []; },
     // T&S tags behind a tag-rate failure (2875:150879), failing rows only.
     tsTags() { return this.failing && this.row.tsTags ? this.row.tsTags : []; },
-    hasDetails() { return this.tags.length > 0 || this.cancellations.length > 0 || this.tsCases.length > 0 || this.tsTags.length > 0; },
+    hasDetails() { return this.tags.length > 0 || this.cancellations.length > 0 || this.tsCases.length > 0 || this.tsTags.length > 0 || this.tsSevereCases.length > 0; },
     // The failing variant REPLACES the description rather than appending to it
     // — the cancellation row's fail copy tells you what to do instead of
     // restating the rule.
@@ -797,6 +798,14 @@ export const CriterionRow = {
                           :items="tags" :catalogue="catalogue" />
           <!-- 2875:150879: the flagged T&S tags, no heading, no counts. -->
           <DisruptionList v-if="showDetails && tsTags.length" :items="tsTags" :catalogue="catalogue" no-chip />
+          <!-- 3125:57765: the supplier's confirmed severe cases. -->
+          <div v-if="showDetails && tsSevereCases.length" class="sx-cxl sx-tstable sx-tstable--severe">
+            <DataTable :value="tsSevereCases" class="sx-cxl__table">
+              <Column field="activity" :header="t('row.ts.activity')" />
+              <Column field="caseNumber" :header="t('row.ts.caseNumber')" />
+              <Column field="until" :header="t('row.ts.banUntil')" />
+            </DataTable>
+          </div>
           <!-- 3060:112311: Case number, Activity date. -->
           <div v-if="showDetails && tsCases.length" class="sx-cxl sx-tstable">
             <DataTable :value="tsCases" class="sx-cxl__table">

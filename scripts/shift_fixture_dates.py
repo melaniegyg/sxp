@@ -20,6 +20,9 @@ import sys
 
 ISO = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
 
+# Confirmed severe cases per supplier, by the tour they were on.
+CASE_NUMBERS = {300834: {482521: "300834/MGLHB/26", 703960: "300834/ZBR27/26"}}
+
 
 def shift(s, months):
     m = ISO.match(s)
@@ -53,6 +56,19 @@ def main(src, dst, months):
         for a in acts:
             a["period_start"] = a["window_start"] = a["decision_window_start"] = p["start"]
             a["period_end"] = a["window_end"] = a["decision_window_end"] = p["end"]
+    # Supplier-wide severe case (Figma 3125:57372 / 3125:57765, Melanie
+    # 23 Dec 2026): one "until" date for every activity, the latest ban in the
+    # case table, and the table itself (Activity, Case Number, Ban effective
+    # until). The cases are the activities with a confirmed severe case of
+    # their own; their case numbers are not in the fixture, so they are listed
+    # here (from testing.supply_analytics.sxp_ts_case). Severity never shown.
+    numbers = CASE_NUMBERS.get(data.get("supplier_id"), {})
+    own = [a for a in data["activities"] if a.get("ts_ban_scope") == "activity" and a["tour_id"] in numbers]
+    if own:
+        cases = sorted(({"tour_id": a["tour_id"], "activity": a["activity_title"],
+                         "case_number": numbers[a["tour_id"]], "until": a["ts_excluded_until"]} for a in own),
+                       key=lambda c: c["until"])
+        data["supplier_severe"] = {"until": cases[-1]["until"], "cases": cases}
     data["_note_dates"] = (f"REAL data with every date moved forward {months} months (scripts/shift_fixture_dates.py) "
                            "so it sits on the story's April 1: December award -> April, January award -> May. "
                            "Counts and rates are the real December/January ones.")

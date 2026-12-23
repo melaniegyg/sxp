@@ -440,6 +440,9 @@
     // Review standards (3125:64873, Dec 21): the two-month scenario moves the
     // rating out of Quality into the review card, renamed Review standards.
     const RS = !!opts.reviewStandards;
+    // The file's supplier-wide severe block (MOROCCO TRIP), for activities
+    // the severe-case rule fails. One date for all: the latest ban.
+    const supplierSevere = opts.supplierSevere && a.crit_ts_no_severe_case === false ? opts.supplierSevere : null;
     const s = sectionStatus(a);
     const belowReviewGate = !s.review;
 
@@ -544,7 +547,17 @@
             // the activities … if applicable") — e.g. Niagara Falls fails on
             // tag rate but has two investigated cases. The rate tile above
             // stays case-rate-only. The row renders the table only when failing.
-            ...(!exclusion && a.ts_case_rate && (a.ts_case_rate.cases || []).length
+            // Supplier-wide severe case (3125:57765, Melanie 23 Dec 2026): the
+            // confirmed severe cases behind the block — Activity, Case
+            // Number, Ban effective until — replace the investigated-cases
+            // table. Severity is never shown.
+            ...(supplierSevere
+              ? {
+                  tsSevereCases: supplierSevere.cases.map((c) => ({
+                    activity: c.activity, caseNumber: c.case_number, until: fmtLong(c.until),
+                  })),
+                }
+              : !exclusion && a.ts_case_rate && (a.ts_case_rate.cases || []).length
               ? {
                   tsCases: a.ts_case_rate.cases.map((c) => ({
                     caseNumber: c.case_number,
@@ -558,7 +571,9 @@
             ...(!exclusion && tsTagRateOnly(a) && !tsCaseRateFail(a) && tsTags.length
               ? { tsTags }
               : {}),
-            ...(exclusion ? {} : { failDescription: tsCaseRateFail(a)
+            ...(exclusion ? {} : { failDescription: supplierSevere
+              ? t("row.ts.failSupplierSevere", { date: fmtLong(supplierSevere.until) })
+              : tsCaseRateFail(a)
               ? t("row.ts.failTagRate")
               : tsTagRateOnly(a) && a.ts_breakdown
               ? t("row.ts.failTagFlags")
@@ -825,6 +840,11 @@
             headline: t("exclusion.headline", { date: fmtLong(file.supplier_exclusion.until) }),
             body: t("exclusion.body"),
           }
+        : null,
+      // 3125:57372: the supplier-wide severe-case banner, above Badge status.
+      supplierSevere: file.supplier_severe
+        ? { headline: t("banner.supplierSevere.h", { date: fmtLong(file.supplier_severe.until) }),
+            body: t("banner.supplierSevere.b") }
         : null,
       // The file's own exclusion record, for re-running build() per activity
       // (the onboarding readiness screen).

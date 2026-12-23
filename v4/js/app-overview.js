@@ -311,6 +311,12 @@ const App = {
              and the month toggle, so it shows on both tabs: the exclusion is
              a standing fact about the account, not an assessment result. -->
         <ExclusionBanner v-if="sup.exclusion" :exclusion="sup.exclusion" />
+        <!-- 3125:57372: supplier-wide severe case. Shown even though the other
+             banners are hidden (SHOW_BANNERS). -->
+        <div v-if="sup.supplierSevere" class="sx-sevbanner" role="status">
+          <p class="sx-sevbanner__h">{{ sup.supplierSevere.headline }}</p>
+          <p class="sx-sevbanner__b">{{ sup.supplierSevere.body }}</p>
+        </div>
         <h2 class="sx-h2">{{ t('ov.badgeStatus') }}</h2>
         <template v-if="twoMonths">
           <div class="sx-filters">
