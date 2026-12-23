@@ -1,0 +1,4109 @@
+{
+ "supplier_id": 79422,
+ "supplier_name": "Tromsø Arctic Reindeer",
+ "study": "Supplier Excellence Program - 3rd round",
+ "exported_at": "2026-12-23",
+ "source": "Recomputed for travel dates 2026-07-01..2026-12-22 from production.dwh.fact_booking_v2 (status_id 1,2), production.on_trip.dim_booking_defect and production.dwh.fact_review (status 'active', joined on booking). Bars, in-scope, cancellation policy and T&S rules A/B from production.supply_analytics.sxp_activity_criteria as of 2026-12-23.",
+ "dbr_tag_scope": {
+  "displayed_quality_tags": [
+   "Activity Not As Advertised",
+   "Guide Language Wrong or Low Proficiency",
+   "Supplier Not Responsive",
+   "Unexpected Cancellation",
+   "Unclear Meeting Point Location",
+   "Extra Charge",
+   "Attraction Closed",
+   "Activity Oversubscribed",
+   "Unsuitable For Disabled Customers"
+  ],
+  "counted_not_displayed": "Non-force-majeure supplier cancellation (dim_booking_defect.has_supplier_cancellation; no FM flag available in this table)"
+ },
+ "note": "Point-in-time snapshot; criteria recompute on a rolling window.",
+ "summary": {
+  "activities": 9,
+  "has_badge": 2,
+  "has_badge_min": 2,
+  "activity_ids": [
+   180764,
+   180836,
+   1482001,
+   437544,
+   180818,
+   180830,
+   881810,
+   1144992,
+   1571708
+  ]
+ },
+ "activities": [
+  {
+   "tour_id": 180764,
+   "activity_title": "Tromsø: Reindeer Sledding & Feeding with a Sami Guide",
+   "supplier_id": 79422,
+   "on_simulator_pages": true,
+   "l0_category": "Guided",
+   "l1_category": "Adventure Tours",
+   "l2_category": "Snow & Winter Tours & Activities",
+   "has_pickup": false,
+   "home_city_id": 32375,
+   "home_city": "Tromsø",
+   "home_country": "Norway",
+   "window_start": "2026-07-01",
+   "window_end": "2026-12-22",
+   "total_bookings": 2768,
+   "total_travel_days": 2768,
+   "defect_denominator": 2768,
+   "reviews_in_window": 487,
+   "rating_in_window": 4.737166324435318,
+   "rating_sd": 0.7061710490161416,
+   "cancellation_policy_type": "standard",
+   "custom_cancellation_offset_hours": null,
+   "quality_defect_bookings": 61,
+   "quality_defect_rate": 0.02203757225433526,
+   "pickup_defect_bookings": 4,
+   "pickup_defect_rate": 0.001445086705202312,
+   "non_fm_cancellations": 2,
+   "non_fm_cxl_rate": 0.000722543352601156,
+   "non_fm_cancellations_dbr": 2,
+   "defective_bookings_platform": null,
+   "platform_dbr": null,
+   "destination_step": 0,
+   "defect_rate_bar": 0.02,
+   "rating_bar": 4.6,
+   "ts_tag_bookings": 6,
+   "ts_tag_rate": 0.002167630057803468,
+   "supplier_valid_sev12_cases": 0,
+   "supplier_weighted_cases": 0.0,
+   "supplier_valid_cases": 0,
+   "supplier_plausible_cases": 0,
+   "supplier_bookings_ts_months": null,
+   "supplier_weighted_case_rate": 0.0,
+   "supplier_ts_tag_bookings": 12,
+   "supplier_ts_tag_rate": 0.0020797227036395147,
+   "activity_valid_sev12_cases": 0,
+   "activity_weighted_cases": 0,
+   "activity_weighted_case_rate": 0.0,
+   "crit_in_scope": true,
+   "crit_min_reviews": true,
+   "crit_flexible_cancellation": true,
+   "crit_ts_no_severe_case": true,
+   "crit_ts_case_rate": true,
+   "crit_ts_tag_rate": true,
+   "crit_defect_rate": false,
+   "crit_pickup_rate": true,
+   "crit_rating": true,
+   "crit_defect_rate_min": false,
+   "crit_pickup_rate_min": true,
+   "crit_rating_min": true,
+   "meets_entry": true,
+   "meets_ts": true,
+   "meets_excellence": false,
+   "has_badge": false,
+   "has_badge_min": false,
+   "dbr_tags": [
+    {
+     "booking_id": 451723853,
+     "travel_date": "2026-11-03",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 443223524,
+     "travel_date": "2026-11-04",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 452583780,
+     "travel_date": "2026-11-04",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 452583780,
+     "travel_date": "2026-11-04",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_api"
+    },
+    {
+     "booking_id": 450523124,
+     "travel_date": "2026-11-06",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 427276605,
+     "travel_date": "2026-11-07",
+     "defect_tag": "Supplier Not Responsive",
+     "defect_category": "Communication Problems",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 452875009,
+     "travel_date": "2026-11-09",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 452875009,
+     "travel_date": "2026-11-09",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 453381127,
+     "travel_date": "2026-11-09",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 453564713,
+     "travel_date": "2026-11-09",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 449239270,
+     "travel_date": "2026-11-10",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 453753761,
+     "travel_date": "2026-11-10",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 448349537,
+     "travel_date": "2026-11-11",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 440376254,
+     "travel_date": "2026-11-12",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 452231294,
+     "travel_date": "2026-11-12",
+     "defect_tag": "Supplier Not Responsive",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 452231294,
+     "travel_date": "2026-11-12",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 380076756,
+     "travel_date": "2026-11-13",
+     "defect_tag": "Supplier Not Responsive",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 380076756,
+     "travel_date": "2026-11-13",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 452293027,
+     "travel_date": "2026-11-14",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 453855353,
+     "travel_date": "2026-11-14",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 448225252,
+     "travel_date": "2026-11-15",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_api"
+    },
+    {
+     "booking_id": 415968681,
+     "travel_date": "2026-11-16",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 441893844,
+     "travel_date": "2026-11-16",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 453827071,
+     "travel_date": "2026-11-16",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 421882838,
+     "travel_date": "2026-11-17",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 428646968,
+     "travel_date": "2026-11-17",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 428646968,
+     "travel_date": "2026-11-17",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 452887422,
+     "travel_date": "2026-11-19",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 416505466,
+     "travel_date": "2026-11-24",
+     "defect_tag": "Unclear Meeting Point Location",
+     "defect_category": "Meeting Point Problems",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 450954063,
+     "travel_date": "2026-11-24",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 456263890,
+     "travel_date": "2026-11-24",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 444997054,
+     "travel_date": "2026-11-25",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 448180262,
+     "travel_date": "2026-11-25",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 446444878,
+     "travel_date": "2026-11-26",
+     "defect_tag": "Supplier Not Responsive",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 406160992,
+     "travel_date": "2026-11-27",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 437777815,
+     "travel_date": "2026-11-27",
+     "defect_tag": "Supplier Not Responsive",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 438297916,
+     "travel_date": "2026-11-27",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 418456288,
+     "travel_date": "2026-11-28",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 440364657,
+     "travel_date": "2026-11-28",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 457297870,
+     "travel_date": "2026-11-28",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 457072511,
+     "travel_date": "2026-11-29",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 447048036,
+     "travel_date": "2026-11-30",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 447048036,
+     "travel_date": "2026-11-30",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 436173574,
+     "travel_date": "2026-12-01",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 455371001,
+     "travel_date": "2026-12-02",
+     "defect_tag": "Supplier Not Responsive",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 458000150,
+     "travel_date": "2026-12-02",
+     "defect_tag": "Supplier Not Responsive",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 458042381,
+     "travel_date": "2026-12-02",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 431243570,
+     "travel_date": "2026-12-03",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 441582825,
+     "travel_date": "2026-12-03",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 450352923,
+     "travel_date": "2026-12-03",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 455187618,
+     "travel_date": "2026-12-03",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 456029585,
+     "travel_date": "2026-12-03",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_api"
+    },
+    {
+     "booking_id": 440704551,
+     "travel_date": "2026-12-04",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 440704551,
+     "travel_date": "2026-12-04",
+     "defect_tag": "Unclear Meeting Point Location",
+     "defect_category": "Meeting Point Problems",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 454774961,
+     "travel_date": "2026-12-04",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 380431539,
+     "travel_date": "2026-12-05",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 419964154,
+     "travel_date": "2026-12-05",
+     "defect_tag": "Extra Charge",
+     "defect_category": "Payment Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 391811131,
+     "travel_date": "2026-12-06",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 429395166,
+     "travel_date": "2026-12-06",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 412429029,
+     "travel_date": "2026-12-09",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_api"
+    },
+    {
+     "booking_id": 415092117,
+     "travel_date": "2026-12-10",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_api"
+    },
+    {
+     "booking_id": 449058463,
+     "travel_date": "2026-12-10",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_api"
+    },
+    {
+     "booking_id": 453379323,
+     "travel_date": "2026-12-10",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_api"
+    },
+    {
+     "booking_id": 458871742,
+     "travel_date": "2026-12-10",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 457685024,
+     "travel_date": "2026-12-14",
+     "defect_tag": "Unclear Meeting Point Location",
+     "defect_category": "Meeting Point Problems",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 460623147,
+     "travel_date": "2026-12-15",
+     "defect_tag": "Unclear Meeting Point Location",
+     "defect_category": "Meeting Point Problems",
+     "defect_source": "relay"
+    }
+   ],
+   "pickup_problem_rate": {
+    "rate": 0.001445086705202312,
+    "pickup_defect_bookings": 4,
+    "applicable_records": [
+     {
+      "booking_id": 427276605,
+      "travel_date": "2026-11-07",
+      "defect_tag": "Pickup/Guide Late or No Show",
+      "defect_category": "Pickup Problems",
+      "defect_source": "relay"
+     },
+     {
+      "booking_id": 453827071,
+      "travel_date": "2026-11-16",
+      "defect_tag": "Pickup/Guide Late or No Show",
+      "defect_category": "Pickup Problems",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 444055484,
+      "travel_date": "2026-11-17",
+      "defect_tag": "Unclear Pickup Information",
+      "defect_category": "Pickup Problems",
+      "defect_source": "relay"
+     },
+     {
+      "booking_id": 436938726,
+      "travel_date": "2026-11-28",
+      "defect_tag": "Unclear Pickup Information",
+      "defect_category": "Pickup Problems",
+      "defect_source": "relay"
+     }
+    ]
+   },
+   "trust_and_safety_tags": [
+    "Aggressive Abusive Behaviour",
+    "Discriminating Behavior",
+    "Reckless Behavior",
+    "Safety Equipment Not Available",
+    "Scam Fraud",
+    "Transport Low Quality",
+    "Unsafe Environment"
+   ],
+   "quality_breakdown": {
+    "Activity Not As Advertised": 28,
+    "Unexpected Cancellation": 24,
+    "Supplier Not Responsive": 7,
+    "Unclear Meeting Point Location": 4,
+    "Extra Charge": 1
+   },
+   "pickup_breakdown": {
+    "Pickup/Guide Late or No Show": 2,
+    "Unclear Pickup Information": 2
+   },
+   "dbr_reconciliation": {
+    "quality_defect_bookings": 61,
+    "tagged_quality_bookings": 59,
+    "of_which_supplier_cancellations_counted_not_displayed": 2,
+    "pickup_defect_bookings": 4
+   },
+   "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+   "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+   "period_start": "2026-07-01",
+   "period_end": "2026-12-22",
+   "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-22 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+   "reviews": [
+    {
+     "booking_id": 415092117,
+     "travel_date": "2026-12-10",
+     "review_date": "2026-12-12",
+     "rating": 5,
+     "language": "en",
+     "tags": [
+      "Activity Not As Advertised"
+     ],
+     "comment": "The experience was brilliant even with out the sledge ride very interesting and informative and enjoyable throughout …would recommend it . Only hiccup other than unable to do sledge ride ( we do get refunded for that part ) was our coach gof pulled over for traffic control by authorities which delayed us …but we still had plenty of time at the experience and didn’t feel rushed …loved it"
+    },
+    {
+     "booking_id": 458042381,
+     "travel_date": "2026-12-02",
+     "review_date": "2026-12-05",
+     "rating": 4,
+     "language": "fr",
+     "tags": [
+      "Unexpected Cancellation"
+     ],
+     "comment": "Expérience mitigée, notre sortie en traîneau a été annulée en raison de la météo. Le nourrissage de Rennes a été sympa mais sans plus"
+    },
+    {
+     "booking_id": 454774961,
+     "travel_date": "2026-12-04",
+     "review_date": "2026-12-05",
+     "rating": 5,
+     "language": "en",
+     "tags": [
+      "Activity Not As Advertised",
+      "Refund not received"
+     ],
+     "comment": "From the moment we arrived, we were welcomed by the Sami guides, who explained everything we would be doing and showed us how to safely feed the reindeer. Unfortunately, due to the icy conditions and heavy rain, we were unable to go sledding- for which we received a partial refund. We were taken outside as a group to feed the reindeer, and what an incredible experience it was! Lots of the reindeer wandered right up to us and happily ate their food straight from our buckets. It was truly magical to be so close to these beautiful animals. After spending time with the reindeer, we headed back inside to warm up by the fire, enjoying delicious hot chocolate, cookies and stew. We had the reindeer stew, and it was delicious! After lunch, one of the Sami guides shared fascinating information and performed some traditional Sami songs, which made the whole visit even more special. Despite missing out on the sledding due to the weather conditions, this experience was magical."
+    },
+    {
+     "booking_id": 440704551,
+     "travel_date": "2026-12-04",
+     "review_date": "2026-12-04",
+     "rating": 1,
+     "language": "en",
+     "tags": [
+      "Unclear Meeting Point Location",
+      "Unexpected Cancellation"
+     ],
+     "comment": "Firstly sledding was cancelled The directions to find tour bus were terrible and hard to find given the activity of the bus station I was there very early No clear signs No clear guides visible A ruined day Peter"
+    },
+    {
+     "booking_id": 447048036,
+     "travel_date": "2026-11-30",
+     "review_date": "2026-12-01",
+     "rating": 5,
+     "language": "en",
+     "tags": [
+      "Activity Not As Advertised",
+      "Refund not received",
+      "Unexpected Cancellation"
+     ],
+     "comment": "Amazing experience, lovely guides, good driver. Just disappointed we could not do the reindeer sledding but understand the reason why. The hot chocolate was amazing 🤤 what cocoa powder did you use?"
+    },
+    {
+     "booking_id": 416505466,
+     "travel_date": "2026-11-24",
+     "review_date": "2026-11-30",
+     "rating": 4,
+     "language": "pt",
+     "tags": [
+      "Unclear Meeting Point Location"
+     ],
+     "comment": "Passeio muito bom e interessante. Ponto de encontro não muito claro e organização de transporte um pouco confusa."
+    },
+    {
+     "booking_id": 406160992,
+     "travel_date": "2026-11-27",
+     "review_date": "2026-11-28",
+     "rating": 3,
+     "language": "de",
+     "tags": [
+      "Activity Not As Advertised"
+     ],
+     "comment": "Ich hatte die romantische Vorstellung, das wir in eine einsame Gegen fahren und mit dem Rentierschlitten durch einen verschneiten Wald fahren...Die Herde stand ca. 25 Minuten von Tromso direkt an der Hauptverkehrsstrasse, die Schlittenfahrt wäre (Ausfall wg. Wetter) wahrscheinlich nur einmal um die Weide rum gewesen. Das Füttern war schön, es war ausreichend Zei und man konnte in aller Ruhe die Tiere beobachten. Später gab es heißen Kakao, Kekse und eine leckere Tomatensuppe (für die Vegetarier) am Feuer und ein paar Infoszu den Sami; interessant, aber leider viel zu kurz. Im großen und ganzen zwar eine Massenveranstaltung für Touris, aber wenn man Rentiere einmal fantastisch nah erleben möchte, ist das toll."
+    },
+    {
+     "booking_id": 456263890,
+     "travel_date": "2026-11-24",
+     "review_date": "2026-11-27",
+     "rating": 5,
+     "language": "de",
+     "tags": [
+      "Activity Not As Advertised"
+     ],
+     "comment": "Tolle Erfahrung. Bucht die Tour am Vormittag, da sind die Rentiere noch hungriger. Schlittenfahrt war möglich jedoch nur 10 min im Kreis wegen mangelndem Schnee. Sehr authentische Sami Kultur Erfahrung"
+    },
+    {
+     "booking_id": 453827071,
+     "travel_date": "2026-11-16",
+     "review_date": "2026-11-21",
+     "rating": 1,
+     "language": "zh-CN",
+     "tags": [
+      "Activity Not As Advertised",
+      "Pickup/Guide Late or No Show",
+      "Unexpected Change to Activity"
+     ],
+     "comment": "这个活动没有提前通知我们不能拉雪橇，而且退费很少我很不满意"
+    },
+    {
+     "booking_id": 428646968,
+     "travel_date": "2026-11-17",
+     "review_date": "2026-11-20",
+     "rating": 4,
+     "language": "en",
+     "tags": [
+      "Unexpected Cancellation"
+     ],
+     "comment": "sledding wad cancelled. Partial refund seems low and a long time to repay"
+    },
+    {
+     "booking_id": 452293027,
+     "travel_date": "2026-11-14",
+     "review_date": "2026-11-18",
+     "rating": 5,
+     "language": "pt",
+     "tags": [
+      "Activity Not As Advertised"
+     ],
+     "comment": "Atividade foi muito divertida, só não valeu pelo custo benefício porque eu havia pago com o trenó, que foi cancelado, e o reembolso foi muito menor do que se eu tivesse fechado o passeio sem o trenó direto Dica: se cancelarem o trenó cancelem o passeio e comprem de novo"
+    },
+    {
+     "booking_id": 453564713,
+     "travel_date": "2026-11-09",
+     "review_date": "2026-11-09",
+     "rating": 3,
+     "language": "en",
+     "tags": [
+      "Activity Not As Advertised",
+      "Duration Not As Advertised"
+     ],
+     "comment": "Unfortunately, our experience was disappointing due to the extreme wind and rain. The 30-minute journey was smooth, and we were welcomed into a tent with a fire to warm up. However, the weather made it incredibly noisy inside, so we could barely hear anything. Feeding the reindeer lasted only 10–15 minutes, and our buckets were taken away before we could finish. The wind was so strong we felt like we might fly away! We then spent another hour inside the tent with only hot chocolate and cookies, with no activities available. The storytelling was almost impossible to hear because of the noise. The highlight was definitely the delicious reindeer soup! We also enjoyed two traditional Sámi songs before heading back. We understand the weather is beyond anyone’s control, but the tour should have been rescheduled or alternative indoor activities offered. Unfortunately, we spent most of our time sitting in a noisy tent rather than enjoying the experience."
+    }
+   ],
+   "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-22, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+   "cancellations": [
+    {
+     "travel_date": "2026-11-16",
+     "participants": 2,
+     "cancelled_on": "2026-11-16"
+    },
+    {
+     "travel_date": "2026-12-03",
+     "participants": 1,
+     "cancelled_on": "2026-11-13"
+    }
+   ],
+   "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+   "ts_case_rate": {
+    "weighted_cases": 0,
+    "rate": 0.0,
+    "bar": 0.0003,
+    "min_cases": 2,
+    "affected_bookings": 0,
+    "cases": []
+   },
+   "ts_tag_records": [
+    {
+     "booking_id": 425710460,
+     "travel_date": "2026-11-01",
+     "defect_tag": "Scam Fraud",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 451723853,
+     "travel_date": "2026-11-03",
+     "defect_tag": "Scam Fraud",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 440731378,
+     "travel_date": "2026-11-24",
+     "defect_tag": "Aggressive Abusive Behaviour",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 440731378,
+     "travel_date": "2026-11-24",
+     "defect_tag": "Discriminating Behavior",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 424255245,
+     "travel_date": "2026-12-17",
+     "defect_tag": "Safety Equipment Not Available",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 424255245,
+     "travel_date": "2026-12-17",
+     "defect_tag": "Transport Low Quality",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 424255245,
+     "travel_date": "2026-12-17",
+     "defect_tag": "Unsafe Environment",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 408503787,
+     "travel_date": "2026-12-20",
+     "defect_tag": "Aggressive Abusive Behaviour",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 454649144,
+     "travel_date": "2026-12-20",
+     "defect_tag": "Reckless Behavior",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 408503787,
+     "travel_date": "2026-12-20",
+     "defect_tag": "Unsafe Environment",
+     "defect_source": "review"
+    }
+   ],
+   "ts_breakdown": {
+    "Scam Fraud": 2,
+    "Aggressive Abusive Behaviour": 2,
+    "Unsafe Environment": 2,
+    "Reckless Behavior": 1,
+    "Discriminating Behavior": 1,
+    "Transport Low Quality": 1,
+    "Safety Equipment Not Available": 1
+   }
+  },
+  {
+   "tour_id": 180836,
+   "activity_title": "Tromsø: Reindeer Sled, Dinner, and Chance of Northern Lights",
+   "supplier_id": 79422,
+   "on_simulator_pages": true,
+   "l0_category": "Guided",
+   "l1_category": "Guided Experiences",
+   "l2_category": "Day Tours",
+   "has_pickup": false,
+   "home_city_id": 32375,
+   "home_city": "Tromsø",
+   "home_country": "Norway",
+   "window_start": "2026-07-01",
+   "window_end": "2026-12-22",
+   "total_bookings": 1061,
+   "total_travel_days": 1061,
+   "defect_denominator": 1061,
+   "reviews_in_window": 198,
+   "rating_in_window": 4.595959595959596,
+   "rating_sd": 0.8359825602240886,
+   "cancellation_policy_type": "standard",
+   "custom_cancellation_offset_hours": null,
+   "quality_defect_bookings": 27,
+   "quality_defect_rate": 0.02544769085768143,
+   "pickup_defect_bookings": 1,
+   "pickup_defect_rate": 0.000942507068803016,
+   "non_fm_cancellations": 1,
+   "non_fm_cxl_rate": 0.000942507068803016,
+   "non_fm_cancellations_dbr": 1,
+   "defective_bookings_platform": null,
+   "platform_dbr": null,
+   "destination_step": 0,
+   "defect_rate_bar": 0.02,
+   "rating_bar": 4.6,
+   "ts_tag_bookings": 0,
+   "ts_tag_rate": 0.0,
+   "supplier_valid_sev12_cases": 0,
+   "supplier_weighted_cases": 0.0,
+   "supplier_valid_cases": 0,
+   "supplier_plausible_cases": 0,
+   "supplier_bookings_ts_months": null,
+   "supplier_weighted_case_rate": 0.0,
+   "supplier_ts_tag_bookings": 12,
+   "supplier_ts_tag_rate": 0.0020797227036395147,
+   "activity_valid_sev12_cases": 0,
+   "activity_weighted_cases": 0,
+   "activity_weighted_case_rate": 0.0,
+   "crit_in_scope": true,
+   "crit_min_reviews": true,
+   "crit_flexible_cancellation": true,
+   "crit_ts_no_severe_case": true,
+   "crit_ts_case_rate": true,
+   "crit_ts_tag_rate": true,
+   "crit_defect_rate": false,
+   "crit_pickup_rate": true,
+   "crit_rating": false,
+   "crit_defect_rate_min": false,
+   "crit_pickup_rate_min": true,
+   "crit_rating_min": false,
+   "meets_entry": true,
+   "meets_ts": true,
+   "meets_excellence": false,
+   "has_badge": false,
+   "has_badge_min": false,
+   "dbr_tags": [
+    {
+     "booking_id": 414183097,
+     "travel_date": "2026-11-03",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 445745094,
+     "travel_date": "2026-11-05",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 446872353,
+     "travel_date": "2026-11-11",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 450407582,
+     "travel_date": "2026-11-11",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 453284959,
+     "travel_date": "2026-11-12",
+     "defect_tag": "Extra Charge",
+     "defect_category": "Payment Problems",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 453284959,
+     "travel_date": "2026-11-12",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 386802673,
+     "travel_date": "2026-11-15",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 431792878,
+     "travel_date": "2026-11-15",
+     "defect_tag": "Unsuitable For Disabled Customers",
+     "defect_category": "Unsuitable For Disabled Customers",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 453469238,
+     "travel_date": "2026-11-15",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_api"
+    },
+    {
+     "booking_id": 419301800,
+     "travel_date": "2026-11-27",
+     "defect_tag": "Supplier Not Responsive",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 457143443,
+     "travel_date": "2026-11-27",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 440860188,
+     "travel_date": "2026-11-29",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 452401128,
+     "travel_date": "2026-11-29",
+     "defect_tag": "Supplier Not Responsive",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 453468467,
+     "travel_date": "2026-11-29",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 441372158,
+     "travel_date": "2026-12-01",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 428532773,
+     "travel_date": "2026-12-02",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 434544741,
+     "travel_date": "2026-12-02",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 447362488,
+     "travel_date": "2026-12-03",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 401204388,
+     "travel_date": "2026-12-06",
+     "defect_tag": "Supplier Not Responsive",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 458953386,
+     "travel_date": "2026-12-08",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 458570052,
+     "travel_date": "2026-12-09",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 385542105,
+     "travel_date": "2026-12-10",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_api"
+    },
+    {
+     "booking_id": 449926224,
+     "travel_date": "2026-12-10",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_api"
+    },
+    {
+     "booking_id": 390153760,
+     "travel_date": "2026-12-11",
+     "defect_tag": "Unclear Meeting Point Location",
+     "defect_category": "Meeting Point Problems",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 459596803,
+     "travel_date": "2026-12-12",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_api"
+    },
+    {
+     "booking_id": 459585623,
+     "travel_date": "2026-12-15",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 459289597,
+     "travel_date": "2026-12-19",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    }
+   ],
+   "pickup_problem_rate": {
+    "rate": 0.000942507068803016,
+    "pickup_defect_bookings": 1,
+    "applicable_records": [
+     {
+      "booking_id": 442222002,
+      "travel_date": "2026-12-05",
+      "defect_tag": "Pickup/Guide Late or No Show",
+      "defect_category": "Pickup Problems",
+      "defect_source": "review"
+     }
+    ]
+   },
+   "trust_and_safety_tags": [],
+   "quality_breakdown": {
+    "Activity Not As Advertised": 15,
+    "Unexpected Cancellation": 6,
+    "Supplier Not Responsive": 3,
+    "Unclear Meeting Point Location": 1,
+    "Unsuitable For Disabled Customers": 1,
+    "Extra Charge": 1
+   },
+   "pickup_breakdown": {
+    "Pickup/Guide Late or No Show": 1
+   },
+   "dbr_reconciliation": {
+    "quality_defect_bookings": 27,
+    "tagged_quality_bookings": 26,
+    "of_which_supplier_cancellations_counted_not_displayed": 1,
+    "pickup_defect_bookings": 1
+   },
+   "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+   "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+   "period_start": "2026-07-01",
+   "period_end": "2026-12-22",
+   "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-22 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+   "reviews": [
+    {
+     "booking_id": 390153760,
+     "travel_date": "2026-12-11",
+     "review_date": "2026-12-15",
+     "rating": 5,
+     "language": "en",
+     "tags": [
+      "Unclear Meeting Point Location"
+     ],
+     "comment": "An fabulous evening containing a real mixture of activities. We arrived a little late, as the pick up point was a little confusing. However, we dived straight into feeding the reindeer. A boisterous bunch but endearing (excuse the pun) at the same time. We were lucky enough to have snow to experience the sledding. The route was a little contrived (around in a circle in the field), but it was enough to feel like we had experienced it. The food - we were blown away!! Totally unexpected. Absolutely delicious. This was followed by a fascinating Q&A talk about the Sami culture. Unfortunately, this was cut short to fit in with the timing, which was a shame. Overall a very worthwhile trip for people of all ages."
+    },
+    {
+     "booking_id": 434544741,
+     "travel_date": "2026-12-02",
+     "review_date": "2026-12-12",
+     "rating": 4,
+     "language": "pt",
+     "tags": [
+      "Activity Not As Advertised",
+      "Refund not received"
+     ],
+     "comment": "O cancelamento do passeio de trenó foi muito decepcionante, pois era um dos pontos mais fortes desta atividade, mas o conhecimento da cultura Sami e a refeição, com o bónus das Auroras boreais, tornou a noite muito agradável."
+    },
+    {
+     "booking_id": 442222002,
+     "travel_date": "2026-12-05",
+     "review_date": "2026-12-06",
+     "rating": 2,
+     "language": "it",
+     "tags": [
+      "Pickup/Guide Late or No Show"
+     ],
+     "comment": "Evento partito in ritardo (di circa 40/45 minuti) senza però recuperarlo successivamente con qualche attività. Hanno cancellato la parte con la slitta per via del tempo (piovoso e senza neve) accorciando così l'esperienza e senza trovare altro in sostituzione. Buona la cena, con la possibilità di chiedere il bis delle portate e molto buono lo stufato"
+    },
+    {
+     "booking_id": 440860188,
+     "travel_date": "2026-11-29",
+     "review_date": "2026-12-01",
+     "rating": 5,
+     "language": "fr",
+     "tags": [
+      "Refund not received",
+      "Unexpected Cancellation"
+     ],
+     "comment": "Très belle expérience !!"
+    },
+    {
+     "booking_id": 453284959,
+     "travel_date": "2026-11-12",
+     "review_date": "2026-11-17",
+     "rating": 2,
+     "language": "fr",
+     "tags": [
+      "Extra Charge",
+      "Unexpected Cancellation"
+     ],
+     "comment": "l'activitées la plus attendu c'est à dire le traîneau a été annulé pour \"manque de neige\" nous avons donc reçu un \"remboursement\" si on peut appeler ça comme ça, de à peine 13€ sur 200€(par personne). Si l'activité du traîneau ne coûte que 13€ je compte bien revenir et réserver uniquement cette activité en attendant payer près de 200€ pour nourrir des Rennes pendant 1h30 c'est plutôt cher payé"
+    },
+    {
+     "booking_id": 446872353,
+     "travel_date": "2026-11-11",
+     "review_date": "2026-11-15",
+     "rating": 3,
+     "language": "es",
+     "tags": [
+      "Activity Not As Advertised",
+      "Lower Price Destination",
+      "Unexpected Change to Activity"
+     ],
+     "comment": "Si no estaban dada las condiciones para los trineos, que es el objetivo principal del Tour, considero que quedaría mejor en cancelar el evento. Por lo contrario, te llevaron a un corral con los renos para que le des de comer y fue todo. Con un mínimo descuento porque no había nieves suficiente para el trineo. Considero que está muy mal, porque cobraron por ir a llevarte a un escenografía que no se justifica. La peor experiencia que he tenido. Si no hay nieve cancelen la actividad antes ofrecer un servicio con descuento que no es lo correcto"
+    },
+    {
+     "booking_id": 445745094,
+     "travel_date": "2026-11-05",
+     "review_date": "2026-11-11",
+     "rating": 3,
+     "language": "es",
+     "tags": [
+      "Activity Not As Advertised"
+     ],
+     "comment": "No se pudieron hacer trineos por falta de nieve, así que estuvimos más de una hora alimentando renos. La alimentación de renos fue bastante estresante, en cuanto los renos te ven con la comida se lanzan, se pelean entre ellos, te dan patadas y cornadas(no hacen daño pero es agobiante). El personal es muy agradable y la cena es muy completa. Auroras tampoco vimos porque el cielo no estaba despejado. La parte de cultura Sami fue interesante aunque para mí gusto corta, duró una media hora. Si no se pueden hacer los trineos no merece la pena."
+    },
+    {
+     "booking_id": 414183097,
+     "travel_date": "2026-11-03",
+     "review_date": "2026-11-04",
+     "rating": 2,
+     "language": "en",
+     "tags": [
+      "Activity Not As Advertised",
+      "Duration Not As Advertised"
+     ],
+     "comment": "Very average tour for the price No sled ride but we knew that was not told re the feeding of reindeers we were overwhelmed by how many and they kept us out there to make up time because of no sled ride Food was average and information came from one Sami guide which was her first time speaking Would not recommend this to anyone outside of snow season and there was no northern lights"
+    }
+   ],
+   "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-22, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+   "cancellations": [
+    {
+     "travel_date": "2026-11-01",
+     "participants": 2,
+     "cancelled_on": "2026-11-01"
+    }
+   ],
+   "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+   "ts_case_rate": {
+    "weighted_cases": 0,
+    "rate": 0.0,
+    "bar": 0.0003,
+    "min_cases": 2,
+    "affected_bookings": 0,
+    "cases": []
+   },
+   "ts_tag_records": [],
+   "ts_breakdown": {}
+  },
+  {
+   "tour_id": 1482001,
+   "activity_title": "Tromsø: Reindeer Feeding & Sami Culture Express",
+   "supplier_id": 79422,
+   "on_simulator_pages": true,
+   "l0_category": "Guided",
+   "l1_category": "Adventure Tours",
+   "l2_category": "Land Adventure Tours & Activities",
+   "has_pickup": false,
+   "home_city_id": 32375,
+   "home_city": "Tromsø",
+   "home_country": "Norway",
+   "window_start": "2026-07-01",
+   "window_end": "2026-12-22",
+   "total_bookings": 799,
+   "total_travel_days": 799,
+   "defect_denominator": 799,
+   "reviews_in_window": 174,
+   "rating_in_window": 4.626436781609195,
+   "rating_sd": 0.8558482619164575,
+   "cancellation_policy_type": "standard",
+   "custom_cancellation_offset_hours": null,
+   "quality_defect_bookings": 13,
+   "quality_defect_rate": 0.016270337922403004,
+   "pickup_defect_bookings": 1,
+   "pickup_defect_rate": 0.0012515644555694619,
+   "non_fm_cancellations": 5,
+   "non_fm_cxl_rate": 0.006257822277847309,
+   "non_fm_cancellations_dbr": 5,
+   "defective_bookings_platform": null,
+   "platform_dbr": null,
+   "destination_step": 0,
+   "defect_rate_bar": 0.02,
+   "rating_bar": 4.6,
+   "ts_tag_bookings": 2,
+   "ts_tag_rate": 0.0025031289111389237,
+   "supplier_valid_sev12_cases": 0,
+   "supplier_weighted_cases": 0.0,
+   "supplier_valid_cases": 0,
+   "supplier_plausible_cases": 0,
+   "supplier_bookings_ts_months": null,
+   "supplier_weighted_case_rate": 0.0,
+   "supplier_ts_tag_bookings": 12,
+   "supplier_ts_tag_rate": 0.0020797227036395147,
+   "activity_valid_sev12_cases": 0,
+   "activity_weighted_cases": 0,
+   "activity_weighted_case_rate": 0.0,
+   "crit_in_scope": true,
+   "crit_min_reviews": true,
+   "crit_flexible_cancellation": true,
+   "crit_ts_no_severe_case": true,
+   "crit_ts_case_rate": true,
+   "crit_ts_tag_rate": true,
+   "crit_defect_rate": true,
+   "crit_pickup_rate": true,
+   "crit_rating": true,
+   "crit_defect_rate_min": true,
+   "crit_pickup_rate_min": true,
+   "crit_rating_min": true,
+   "meets_entry": true,
+   "meets_ts": true,
+   "meets_excellence": true,
+   "has_badge": true,
+   "has_badge_min": true,
+   "dbr_tags": [
+    {
+     "booking_id": 447866992,
+     "travel_date": "2026-11-02",
+     "defect_tag": "Supplier Not Responsive",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 450118212,
+     "travel_date": "2026-11-02",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 453317017,
+     "travel_date": "2026-11-08",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 453933529,
+     "travel_date": "2026-11-10",
+     "defect_tag": "Unclear Meeting Point Location",
+     "defect_category": "Meeting Point Problems",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 451558340,
+     "travel_date": "2026-11-18",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 455691252,
+     "travel_date": "2026-11-19",
+     "defect_tag": "Unclear Meeting Point Location",
+     "defect_category": "Meeting Point Problems",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 457658346,
+     "travel_date": "2026-11-29",
+     "defect_tag": "Supplier Not Responsive",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 458280939,
+     "travel_date": "2026-12-15",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "care_chat"
+    }
+   ],
+   "pickup_problem_rate": {
+    "rate": 0.0012515644555694619,
+    "pickup_defect_bookings": 1,
+    "applicable_records": [
+     {
+      "booking_id": 459781921,
+      "travel_date": "2026-12-09",
+      "defect_tag": "Pickup/Guide Late or No Show",
+      "defect_category": "Pickup Problems",
+      "defect_source": "relay"
+     }
+    ]
+   },
+   "trust_and_safety_tags": [
+    "Aggressive Abusive Behaviour",
+    "Unsafe Environment"
+   ],
+   "quality_breakdown": {
+    "Activity Not As Advertised": 3,
+    "Unclear Meeting Point Location": 2,
+    "Supplier Not Responsive": 2,
+    "Unexpected Cancellation": 1
+   },
+   "pickup_breakdown": {
+    "Pickup/Guide Late or No Show": 1
+   },
+   "dbr_reconciliation": {
+    "quality_defect_bookings": 13,
+    "tagged_quality_bookings": 8,
+    "of_which_supplier_cancellations_counted_not_displayed": 5,
+    "pickup_defect_bookings": 1
+   },
+   "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+   "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+   "period_start": "2026-07-01",
+   "period_end": "2026-12-22",
+   "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-22 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+   "reviews": [
+    {
+     "booking_id": 459781921,
+     "travel_date": "2026-12-09",
+     "review_date": "2026-12-09",
+     "rating": 5,
+     "language": "es",
+     "tags": [
+      "Pickup/Guide Late or No Show"
+     ],
+     "comment": "Muchos renos, muy divertido y el guía que nos explico la historia de los Sami fue muy amable y divertido. Recomendado 100%!"
+    },
+    {
+     "booking_id": 451558340,
+     "travel_date": "2026-11-18",
+     "review_date": "2026-11-22",
+     "rating": 2,
+     "language": "en",
+     "tags": [
+      "Activity Not As Advertised"
+     ],
+     "comment": "A lovely idea but poorly executed. The bus ride was scenic and smooth and when we arrived we had a great talk about Sami traditions from the owner and other staff. However, we didn’t get to do the lasso activity or Sami stories (as advertised). Communication was definitely poor. We were told different timings by 3 different staff - so we didn’t know how long we had with the reindeers or what time we would have to leave, meaning we nearly missed our opportunity for the included coffee and cookies in the warm hut and felt rushed for most of the activity. The feeding was enjoyable but also stressful as the reindeers were quite greedy and would push and fight each other for your bucket. Their antlers were also huge and dangerous as they were easy to get in the face, especially when the reindeers were shoving. So I don’t recommend it for children or older people. I preferred to observe the reindeers rather than feed them in the end. But the scenery was beautiful and the reindeers were cute."
+    },
+    {
+     "booking_id": 455691252,
+     "travel_date": "2026-11-19",
+     "review_date": "2026-11-19",
+     "rating": 5,
+     "language": "es",
+     "tags": [
+      "Unclear Meeting Point Location"
+     ],
+     "comment": "Nos gustó mucho, no fue tan claro la entrada para tomar el bus! Ya que en la imagen no es tan precisa o exacta, sin embargo los guías intentaron ayudarnos por mensaje… nos hizo clima perfecto… si entiendes algo de inglés puedes venir, si no pierdes parte importante de lo que digan … nos gustó mucho cumplió nuestras expectativas, fuimos felices muy recomendado.. la guía Daniel demasiado amable y hablaba español ♥️"
+    },
+    {
+     "booking_id": 453933529,
+     "travel_date": "2026-11-10",
+     "review_date": "2026-11-18",
+     "rating": 5,
+     "language": "de",
+     "tags": [
+      "Unclear Meeting Point Location"
+     ],
+     "comment": "Der Treffpunkt war in der App nicht ganz korrekt beschrieben."
+    },
+    {
+     "booking_id": 450118212,
+     "travel_date": "2026-11-02",
+     "review_date": "2026-11-10",
+     "rating": 2,
+     "language": "de",
+     "tags": [
+      "Activity Not As Advertised",
+      "Too Crowded"
+     ],
+     "comment": "Wer sich eine entspannte und schöne Interaktion mit den Rentieren erhofft, wird hier leider enttäuscht. Es handelt sich um Massentourismus. Mit einem gesamten Reisebus voll Menschen wird man in ein eingezäuntes Gehege geführt. Dort angekommen, erhält man einen Eimer voller Futter, um die Rentiere zu füttern. Die sind allerdings derart aufdringlich, dass man mehr damit beschäftigt ist, sie sich vom Leib zu halten, bis man den Kampf irgendwann aufgibt und ihnen den Eimer überlasst. Da sie derart aufdringlich sind, zum Teil auch nach einem treten und sich auch gegenseitig wegstoßen, würde ich es für Kinder nicht empfehlen. Wir haben uns das definitiv anders vorstellt. Eine ruhigere und privatere Interaktion mit den Tieren, in kleineren Gruppen, wobei man auch etwas über die Tiere und ihre Lebensweise lernt. Das war nicht der Fall. Wir waren froh, als wir aus dem Gehege raus waren. Spannend waren hingegen die anschließenden Erzählungen der Sami über ihre Kultur und Historie."
+    }
+   ],
+   "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-22, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+   "cancellations": [
+    {
+     "travel_date": "2026-11-14",
+     "participants": 2,
+     "cancelled_on": "2026-11-14"
+    },
+    {
+     "travel_date": "2026-11-14",
+     "participants": 2,
+     "cancelled_on": "2026-11-14"
+    },
+    {
+     "travel_date": "2026-11-27",
+     "participants": 2,
+     "cancelled_on": "2026-11-27"
+    },
+    {
+     "travel_date": "2026-11-27",
+     "participants": 2,
+     "cancelled_on": "2026-11-27"
+    },
+    {
+     "travel_date": "2026-11-30",
+     "participants": 2,
+     "cancelled_on": "2026-11-26"
+    }
+   ],
+   "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+   "ts_case_rate": {
+    "weighted_cases": 0,
+    "rate": 0.0,
+    "bar": 0.0003,
+    "min_cases": 2,
+    "affected_bookings": 0,
+    "cases": []
+   },
+   "ts_tag_records": [
+    {
+     "booking_id": 452925984,
+     "travel_date": "2026-11-05",
+     "defect_tag": "Aggressive Abusive Behaviour",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 458194173,
+     "travel_date": "2026-12-02",
+     "defect_tag": "Unsafe Environment",
+     "defect_source": "review"
+    }
+   ],
+   "ts_breakdown": {
+    "Aggressive Abusive Behaviour": 1,
+    "Unsafe Environment": 1
+   }
+  },
+  {
+   "tour_id": 437544,
+   "activity_title": "Tromsø: Reindeer Camp and Sami Cultural Tour with Lunch",
+   "supplier_id": 79422,
+   "on_simulator_pages": true,
+   "l0_category": "Guided",
+   "l1_category": "Guided Experiences",
+   "l2_category": "Day Tours",
+   "has_pickup": false,
+   "home_city_id": 32375,
+   "home_city": "Tromsø",
+   "home_country": "Norway",
+   "window_start": "2026-07-01",
+   "window_end": "2026-12-22",
+   "total_bookings": 611,
+   "total_travel_days": 611,
+   "defect_denominator": 611,
+   "reviews_in_window": 128,
+   "rating_in_window": 4.75,
+   "rating_sd": 0.6398818788633085,
+   "cancellation_policy_type": "standard",
+   "custom_cancellation_offset_hours": null,
+   "quality_defect_bookings": 2,
+   "quality_defect_rate": 0.0032733224222585926,
+   "pickup_defect_bookings": 0,
+   "pickup_defect_rate": 0.0,
+   "non_fm_cancellations": 1,
+   "non_fm_cxl_rate": 0.0016366612111292963,
+   "non_fm_cancellations_dbr": 1,
+   "defective_bookings_platform": null,
+   "platform_dbr": null,
+   "destination_step": 0,
+   "defect_rate_bar": 0.02,
+   "rating_bar": 4.6,
+   "ts_tag_bookings": 1,
+   "ts_tag_rate": 0.0016366612111292963,
+   "supplier_valid_sev12_cases": 0,
+   "supplier_weighted_cases": 0.0,
+   "supplier_valid_cases": 0,
+   "supplier_plausible_cases": 0,
+   "supplier_bookings_ts_months": null,
+   "supplier_weighted_case_rate": 0.0,
+   "supplier_ts_tag_bookings": 12,
+   "supplier_ts_tag_rate": 0.0020797227036395147,
+   "activity_valid_sev12_cases": 0,
+   "activity_weighted_cases": 0,
+   "activity_weighted_case_rate": 0.0,
+   "crit_in_scope": true,
+   "crit_min_reviews": true,
+   "crit_flexible_cancellation": true,
+   "crit_ts_no_severe_case": true,
+   "crit_ts_case_rate": true,
+   "crit_ts_tag_rate": true,
+   "crit_defect_rate": true,
+   "crit_pickup_rate": true,
+   "crit_rating": true,
+   "crit_defect_rate_min": true,
+   "crit_pickup_rate_min": true,
+   "crit_rating_min": true,
+   "meets_entry": true,
+   "meets_ts": true,
+   "meets_excellence": true,
+   "has_badge": true,
+   "has_badge_min": true,
+   "dbr_tags": [
+    {
+     "booking_id": 452667194,
+     "travel_date": "2026-11-04",
+     "defect_tag": "Activity Not As Advertised",
+     "defect_category": "Activity Not As Advertised",
+     "defect_source": "review"
+    }
+   ],
+   "pickup_problem_rate": {
+    "rate": 0.0,
+    "pickup_defect_bookings": 0,
+    "applicable_records": []
+   },
+   "trust_and_safety_tags": [
+    "Unsafe Environment"
+   ],
+   "quality_breakdown": {
+    "Activity Not As Advertised": 1
+   },
+   "pickup_breakdown": {},
+   "dbr_reconciliation": {
+    "quality_defect_bookings": 2,
+    "tagged_quality_bookings": 1,
+    "of_which_supplier_cancellations_counted_not_displayed": 1,
+    "pickup_defect_bookings": 0
+   },
+   "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+   "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+   "period_start": "2026-07-01",
+   "period_end": "2026-12-22",
+   "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-22 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+   "reviews": [
+    {
+     "booking_id": 452667194,
+     "travel_date": "2026-11-04",
+     "review_date": "2026-11-06",
+     "rating": 4,
+     "language": "fr",
+     "tags": [
+      "Activity Not As Advertised"
+     ],
+     "comment": "Le voyage en bus n'est pas bien long mais l'accompagnateur du trajet ne sert strictement à rien (à l’aller comme au retour). Aucune information sur le déroulement de l'activité. L'accueil à la ferme est bien mieux avec un \"éleveur\" sami intéressant mais un peu succinct. L'assiette de ragoût de renne servit dans une assiette en carton est un peu décevant. Bref sans le voyage en traîneau cette activité est totalement dispensable étant donné son prix élevé"
+    }
+   ],
+   "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-22, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+   "cancellations": [
+    {
+     "travel_date": "2026-12-02",
+     "participants": 2,
+     "cancelled_on": "2026-12-03"
+    }
+   ],
+   "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+   "ts_case_rate": {
+    "weighted_cases": 0,
+    "rate": 0.0,
+    "bar": 0.0003,
+    "min_cases": 2,
+    "affected_bookings": 0,
+    "cases": []
+   },
+   "ts_tag_records": [
+    {
+     "booking_id": 456237884,
+     "travel_date": "2026-12-06",
+     "defect_tag": "Unsafe Environment",
+     "defect_source": "care_api"
+    }
+   ],
+   "ts_breakdown": {
+    "Unsafe Environment": 1
+   }
+  },
+  {
+   "tour_id": 180818,
+   "activity_title": "Tromsø: Reindeer Sledding, Feeding & Sámi Culture with Lunch",
+   "supplier_id": 79422,
+   "on_simulator_pages": true,
+   "l0_category": "Guided",
+   "l1_category": "Guided Experiences",
+   "l2_category": "Attraction Tours",
+   "has_pickup": false,
+   "home_city_id": 32375,
+   "home_city": "Tromsø",
+   "home_country": "Norway",
+   "window_start": "2026-07-01",
+   "window_end": "2026-12-22",
+   "total_bookings": 213,
+   "total_travel_days": 213,
+   "defect_denominator": 213,
+   "reviews_in_window": 36,
+   "rating_in_window": 4.611111111111111,
+   "rating_sd": 0.87105118031615,
+   "cancellation_policy_type": "standard",
+   "custom_cancellation_offset_hours": null,
+   "quality_defect_bookings": 5,
+   "quality_defect_rate": 0.023474178403755867,
+   "pickup_defect_bookings": 2,
+   "pickup_defect_rate": 0.009389671361502348,
+   "non_fm_cancellations": 0,
+   "non_fm_cxl_rate": 0.0,
+   "non_fm_cancellations_dbr": 0,
+   "defective_bookings_platform": null,
+   "platform_dbr": null,
+   "destination_step": 0,
+   "defect_rate_bar": 0.02,
+   "rating_bar": 4.6,
+   "ts_tag_bookings": 1,
+   "ts_tag_rate": 0.004694835680751174,
+   "supplier_valid_sev12_cases": 0,
+   "supplier_weighted_cases": 0.0,
+   "supplier_valid_cases": 0,
+   "supplier_plausible_cases": 0,
+   "supplier_bookings_ts_months": null,
+   "supplier_weighted_case_rate": 0.0,
+   "supplier_ts_tag_bookings": 12,
+   "supplier_ts_tag_rate": 0.0020797227036395147,
+   "activity_valid_sev12_cases": 0,
+   "activity_weighted_cases": 0,
+   "activity_weighted_case_rate": 0.0,
+   "crit_in_scope": true,
+   "crit_min_reviews": false,
+   "crit_flexible_cancellation": true,
+   "crit_ts_no_severe_case": true,
+   "crit_ts_case_rate": true,
+   "crit_ts_tag_rate": true,
+   "crit_defect_rate": false,
+   "crit_pickup_rate": true,
+   "crit_rating": true,
+   "crit_defect_rate_min": false,
+   "crit_pickup_rate_min": true,
+   "crit_rating_min": true,
+   "meets_entry": false,
+   "meets_ts": true,
+   "meets_excellence": false,
+   "has_badge": false,
+   "has_badge_min": false,
+   "dbr_tags": [
+    {
+     "booking_id": 459587928,
+     "travel_date": "2026-12-10",
+     "defect_tag": "Unclear Meeting Point Location",
+     "defect_category": "Meeting Point Problems",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 460118359,
+     "travel_date": "2026-12-11",
+     "defect_tag": "Unclear Meeting Point Location",
+     "defect_category": "Meeting Point Problems",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 461239380,
+     "travel_date": "2026-12-17",
+     "defect_tag": "Unclear Meeting Point Location",
+     "defect_category": "Meeting Point Problems",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 461589480,
+     "travel_date": "2026-12-19",
+     "defect_tag": "Unclear Meeting Point Location",
+     "defect_category": "Meeting Point Problems",
+     "defect_source": "care_chat"
+    },
+    {
+     "booking_id": 460190521,
+     "travel_date": "2026-12-21",
+     "defect_tag": "Unexpected Cancellation",
+     "defect_category": "Communication Problems",
+     "defect_source": "care_chat"
+    }
+   ],
+   "pickup_problem_rate": {
+    "rate": 0.009389671361502348,
+    "pickup_defect_bookings": 2,
+    "applicable_records": [
+     {
+      "booking_id": 461239380,
+      "travel_date": "2026-12-17",
+      "defect_tag": "Pickup/Guide Late or No Show",
+      "defect_category": "Pickup Problems",
+      "defect_source": "relay"
+     },
+     {
+      "booking_id": 461241343,
+      "travel_date": "2026-12-17",
+      "defect_tag": "Pickup/Guide Late or No Show",
+      "defect_category": "Pickup Problems",
+      "defect_source": "relay"
+     }
+    ]
+   },
+   "trust_and_safety_tags": [
+    "Assault Robbery"
+   ],
+   "quality_breakdown": {
+    "Unclear Meeting Point Location": 4,
+    "Unexpected Cancellation": 1
+   },
+   "pickup_breakdown": {
+    "Pickup/Guide Late or No Show": 2
+   },
+   "dbr_reconciliation": {
+    "quality_defect_bookings": 5,
+    "tagged_quality_bookings": 5,
+    "of_which_supplier_cancellations_counted_not_displayed": 0,
+    "pickup_defect_bookings": 2
+   },
+   "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+   "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+   "period_start": "2026-07-01",
+   "period_end": "2026-12-22",
+   "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-22 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+   "reviews": [
+    {
+     "booking_id": 459587928,
+     "travel_date": "2026-12-10",
+     "review_date": "2026-12-11",
+     "rating": 5,
+     "language": "nl",
+     "tags": [
+      "Unclear Meeting Point Location"
+     ],
+     "comment": "Het was een prachtige ervaring! Zeer aan te raden. We kregen thee/koffie en koekjes . Voldoende tijd en rustig tempo om de rendieren te voeren. De uitleg en het verhaal van de Sami in de tent was heel indrukwekkend. Jammer dat er weinig tijd beschikbaar was voor het souvenir winkeltje want alles komt ten goede van de Sami en dat is echt de moeite waard, daar mag meer aandacht voor gevraagd worden want ze werken er hard voor. Aandachtspunt: het ophaalpunt is niet zoals in het kaartje staat, op de hoek van het rode huis, maar in het busstation. Verder alles top!"
+    }
+   ],
+   "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-22, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+   "cancellations": [],
+   "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+   "ts_case_rate": {
+    "weighted_cases": 0,
+    "rate": 0.0,
+    "bar": 0.0003,
+    "min_cases": 2,
+    "affected_bookings": 0,
+    "cases": []
+   },
+   "ts_tag_records": [
+    {
+     "booking_id": 459301356,
+     "travel_date": "2026-12-10",
+     "defect_tag": "Assault Robbery",
+     "defect_source": "care_chat"
+    }
+   ],
+   "ts_breakdown": {
+    "Assault Robbery": 1
+   }
+  },
+  {
+   "tour_id": 180830,
+   "activity_title": "Tromsø: Reindeer Camp Dinner with Chance of Northern Lights",
+   "supplier_id": 79422,
+   "on_simulator_pages": true,
+   "l0_category": "Guided",
+   "l1_category": "Guided Experiences",
+   "l2_category": "Day Tours",
+   "has_pickup": false,
+   "home_city_id": 32375,
+   "home_city": "Tromsø",
+   "home_country": "Norway",
+   "window_start": "2026-07-01",
+   "window_end": "2026-12-22",
+   "total_bookings": 208,
+   "total_travel_days": 208,
+   "defect_denominator": 208,
+   "reviews_in_window": 40,
+   "rating_in_window": 4.55,
+   "rating_sd": 0.95943359359198,
+   "cancellation_policy_type": "standard",
+   "custom_cancellation_offset_hours": null,
+   "quality_defect_bookings": 1,
+   "quality_defect_rate": 0.004807692307692308,
+   "pickup_defect_bookings": 2,
+   "pickup_defect_rate": 0.009615384615384616,
+   "non_fm_cancellations": 0,
+   "non_fm_cxl_rate": 0.0,
+   "non_fm_cancellations_dbr": 0,
+   "defective_bookings_platform": null,
+   "platform_dbr": null,
+   "destination_step": 0,
+   "defect_rate_bar": 0.02,
+   "rating_bar": 4.6,
+   "ts_tag_bookings": 2,
+   "ts_tag_rate": 0.009615384615384616,
+   "supplier_valid_sev12_cases": 0,
+   "supplier_weighted_cases": 0.0,
+   "supplier_valid_cases": 0,
+   "supplier_plausible_cases": 0,
+   "supplier_bookings_ts_months": null,
+   "supplier_weighted_case_rate": 0.0,
+   "supplier_ts_tag_bookings": 12,
+   "supplier_ts_tag_rate": 0.0020797227036395147,
+   "activity_valid_sev12_cases": 0,
+   "activity_weighted_cases": 0,
+   "activity_weighted_case_rate": 0.0,
+   "crit_in_scope": true,
+   "crit_min_reviews": false,
+   "crit_flexible_cancellation": true,
+   "crit_ts_no_severe_case": true,
+   "crit_ts_case_rate": true,
+   "crit_ts_tag_rate": false,
+   "crit_defect_rate": true,
+   "crit_pickup_rate": true,
+   "crit_rating": false,
+   "crit_defect_rate_min": true,
+   "crit_pickup_rate_min": true,
+   "crit_rating_min": false,
+   "meets_entry": false,
+   "meets_ts": false,
+   "meets_excellence": false,
+   "has_badge": false,
+   "has_badge_min": false,
+   "dbr_tags": [
+    {
+     "booking_id": 442172914,
+     "travel_date": "2026-12-10",
+     "defect_tag": "Unclear Meeting Point Location",
+     "defect_category": "Meeting Point Problems",
+     "defect_source": "review"
+    }
+   ],
+   "pickup_problem_rate": {
+    "rate": 0.009615384615384616,
+    "pickup_defect_bookings": 2,
+    "applicable_records": [
+     {
+      "booking_id": 454776085,
+      "travel_date": "2026-11-14",
+      "defect_tag": "Pickup/Guide Late or No Show",
+      "defect_category": "Pickup Problems",
+      "defect_source": "relay"
+     },
+     {
+      "booking_id": 456794119,
+      "travel_date": "2026-11-24",
+      "defect_tag": "Pickup/Guide Late or No Show",
+      "defect_category": "Pickup Problems",
+      "defect_source": "relay"
+     }
+    ]
+   },
+   "trust_and_safety_tags": [
+    "Damage To Belongings",
+    "Transport Breakdown",
+    "Unsafe Environment"
+   ],
+   "quality_breakdown": {
+    "Unclear Meeting Point Location": 1
+   },
+   "pickup_breakdown": {
+    "Pickup/Guide Late or No Show": 2
+   },
+   "dbr_reconciliation": {
+    "quality_defect_bookings": 1,
+    "tagged_quality_bookings": 1,
+    "of_which_supplier_cancellations_counted_not_displayed": 0,
+    "pickup_defect_bookings": 2
+   },
+   "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+   "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+   "period_start": "2026-07-01",
+   "period_end": "2026-12-22",
+   "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-22 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+   "reviews": [
+    {
+     "booking_id": 442172914,
+     "travel_date": "2026-12-10",
+     "review_date": "2026-12-12",
+     "rating": 4,
+     "language": "en",
+     "tags": [
+      "Unclear Meeting Point Location"
+     ],
+     "comment": "The overall tour was really good. Feeding reindeer was not rushed and plenty of food and oppotunity. Main issue was stressful start at bus station with poor i initial guidance. We arrived early but then sudden chaos andno one with a sign just had to follow crowds and guess."
+    }
+   ],
+   "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-22, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+   "cancellations": [],
+   "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+   "ts_case_rate": {
+    "weighted_cases": 0,
+    "rate": 0.0,
+    "bar": 0.0003,
+    "min_cases": 2,
+    "affected_bookings": 0,
+    "cases": []
+   },
+   "ts_tag_records": [
+    {
+     "booking_id": 456161040,
+     "travel_date": "2026-11-21",
+     "defect_tag": "Damage To Belongings",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 456161040,
+     "travel_date": "2026-11-21",
+     "defect_tag": "Damage To Belongings",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 456161040,
+     "travel_date": "2026-11-21",
+     "defect_tag": "Unsafe Environment",
+     "defect_source": "review"
+    },
+    {
+     "booking_id": 456161040,
+     "travel_date": "2026-11-21",
+     "defect_tag": "Unsafe Environment",
+     "defect_source": "relay"
+    },
+    {
+     "booking_id": 456503386,
+     "travel_date": "2026-11-24",
+     "defect_tag": "Transport Breakdown",
+     "defect_source": "care_chat"
+    }
+   ],
+   "ts_breakdown": {
+    "Unsafe Environment": 1,
+    "Damage To Belongings": 1,
+    "Transport Breakdown": 1
+   }
+  },
+  {
+   "tour_id": 881810,
+   "activity_title": "Tromsø: Snowshoeing Tour & Reindeer Encounter with Lunch",
+   "supplier_id": 79422,
+   "on_simulator_pages": true,
+   "l0_category": "Guided",
+   "l1_category": "Adventure Tours",
+   "l2_category": "Snow & Winter Tours & Activities",
+   "has_pickup": false,
+   "home_city_id": 32375,
+   "home_city": "Tromsø",
+   "home_country": "Norway",
+   "window_start": "2026-07-01",
+   "window_end": "2026-12-22",
+   "total_bookings": 88,
+   "total_travel_days": 88,
+   "defect_denominator": 88,
+   "reviews_in_window": 11,
+   "rating_in_window": 5.0,
+   "rating_sd": 0.0,
+   "cancellation_policy_type": "standard",
+   "custom_cancellation_offset_hours": null,
+   "quality_defect_bookings": 0,
+   "quality_defect_rate": 0.0,
+   "pickup_defect_bookings": 0,
+   "pickup_defect_rate": 0.0,
+   "non_fm_cancellations": 0,
+   "non_fm_cxl_rate": 0.0,
+   "non_fm_cancellations_dbr": 0,
+   "defective_bookings_platform": null,
+   "platform_dbr": null,
+   "destination_step": 0,
+   "defect_rate_bar": 0.02,
+   "rating_bar": 4.6,
+   "ts_tag_bookings": 0,
+   "ts_tag_rate": 0.0,
+   "supplier_valid_sev12_cases": 0,
+   "supplier_weighted_cases": 0.0,
+   "supplier_valid_cases": 0,
+   "supplier_plausible_cases": 0,
+   "supplier_bookings_ts_months": null,
+   "supplier_weighted_case_rate": 0.0,
+   "supplier_ts_tag_bookings": 12,
+   "supplier_ts_tag_rate": 0.0020797227036395147,
+   "activity_valid_sev12_cases": 0,
+   "activity_weighted_cases": 0,
+   "activity_weighted_case_rate": 0.0,
+   "crit_in_scope": true,
+   "crit_min_reviews": false,
+   "crit_flexible_cancellation": true,
+   "crit_ts_no_severe_case": true,
+   "crit_ts_case_rate": true,
+   "crit_ts_tag_rate": true,
+   "crit_defect_rate": true,
+   "crit_pickup_rate": true,
+   "crit_rating": true,
+   "crit_defect_rate_min": true,
+   "crit_pickup_rate_min": true,
+   "crit_rating_min": true,
+   "meets_entry": false,
+   "meets_ts": true,
+   "meets_excellence": true,
+   "has_badge": false,
+   "has_badge_min": false,
+   "dbr_tags": [],
+   "pickup_problem_rate": {
+    "rate": 0.0,
+    "pickup_defect_bookings": 0,
+    "applicable_records": []
+   },
+   "trust_and_safety_tags": [],
+   "quality_breakdown": {},
+   "pickup_breakdown": {},
+   "dbr_reconciliation": {
+    "quality_defect_bookings": 0,
+    "tagged_quality_bookings": 0,
+    "of_which_supplier_cancellations_counted_not_displayed": 0,
+    "pickup_defect_bookings": 0
+   },
+   "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+   "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+   "period_start": "2026-07-01",
+   "period_end": "2026-12-22",
+   "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-22 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+   "reviews": [],
+   "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-22, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+   "cancellations": [],
+   "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+   "ts_case_rate": {
+    "weighted_cases": 0,
+    "rate": 0.0,
+    "bar": 0.0003,
+    "min_cases": 2,
+    "affected_bookings": 0,
+    "cases": []
+   },
+   "ts_tag_records": [],
+   "ts_breakdown": {}
+  },
+  {
+   "tour_id": 1144992,
+   "activity_title": "Tromsø: Reindeer Camp Visit & Aurora Chase",
+   "supplier_id": 79422,
+   "on_simulator_pages": true,
+   "l0_category": "Guided",
+   "l1_category": "Guided Experiences",
+   "l2_category": "Day Tours",
+   "has_pickup": false,
+   "home_city_id": 32375,
+   "home_city": "Tromsø",
+   "home_country": "Norway",
+   "window_start": "2026-07-01",
+   "window_end": "2026-12-22",
+   "total_bookings": 21,
+   "total_travel_days": 21,
+   "defect_denominator": 21,
+   "reviews_in_window": 0,
+   "rating_in_window": null,
+   "rating_sd": null,
+   "cancellation_policy_type": "standard",
+   "custom_cancellation_offset_hours": null,
+   "quality_defect_bookings": 0,
+   "quality_defect_rate": 0.0,
+   "pickup_defect_bookings": 0,
+   "pickup_defect_rate": 0.0,
+   "non_fm_cancellations": 0,
+   "non_fm_cxl_rate": 0.0,
+   "non_fm_cancellations_dbr": 0,
+   "defective_bookings_platform": null,
+   "platform_dbr": null,
+   "destination_step": 0,
+   "defect_rate_bar": 0.02,
+   "rating_bar": 4.6,
+   "ts_tag_bookings": 0,
+   "ts_tag_rate": 0.0,
+   "supplier_valid_sev12_cases": 0,
+   "supplier_weighted_cases": 0.0,
+   "supplier_valid_cases": 0,
+   "supplier_plausible_cases": 0,
+   "supplier_bookings_ts_months": null,
+   "supplier_weighted_case_rate": 0.0,
+   "supplier_ts_tag_bookings": 12,
+   "supplier_ts_tag_rate": 0.0020797227036395147,
+   "activity_valid_sev12_cases": 0,
+   "activity_weighted_cases": 0,
+   "activity_weighted_case_rate": 0.0,
+   "crit_in_scope": true,
+   "crit_min_reviews": false,
+   "crit_flexible_cancellation": true,
+   "crit_ts_no_severe_case": true,
+   "crit_ts_case_rate": true,
+   "crit_ts_tag_rate": true,
+   "crit_defect_rate": true,
+   "crit_pickup_rate": true,
+   "crit_rating": false,
+   "crit_defect_rate_min": true,
+   "crit_pickup_rate_min": true,
+   "crit_rating_min": false,
+   "meets_entry": false,
+   "meets_ts": true,
+   "meets_excellence": false,
+   "has_badge": false,
+   "has_badge_min": false,
+   "dbr_tags": [],
+   "pickup_problem_rate": {
+    "rate": 0.0,
+    "pickup_defect_bookings": 0,
+    "applicable_records": []
+   },
+   "trust_and_safety_tags": [],
+   "quality_breakdown": {},
+   "pickup_breakdown": {},
+   "dbr_reconciliation": {
+    "quality_defect_bookings": 0,
+    "tagged_quality_bookings": 0,
+    "of_which_supplier_cancellations_counted_not_displayed": 0,
+    "pickup_defect_bookings": 0
+   },
+   "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+   "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+   "period_start": "2026-07-01",
+   "period_end": "2026-12-22",
+   "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-22 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+   "reviews": [],
+   "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-22, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+   "cancellations": [],
+   "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+   "ts_case_rate": {
+    "weighted_cases": 0,
+    "rate": 0.0,
+    "bar": 0.0003,
+    "min_cases": 2,
+    "affected_bookings": 0,
+    "cases": []
+   },
+   "ts_tag_records": [],
+   "ts_breakdown": {}
+  },
+  {
+   "tour_id": 1571708,
+   "activity_title": "Tromsø: Reindeer Feeding & Arctic Seaside Tour with Lunch",
+   "supplier_id": 79422,
+   "on_simulator_pages": true,
+   "l0_category": "Guided",
+   "l1_category": "Guided Experiences",
+   "l2_category": "Day Tours",
+   "has_pickup": false,
+   "home_city_id": 32375,
+   "home_city": "Tromsø",
+   "home_country": "Norway",
+   "window_start": "2026-07-01",
+   "window_end": "2026-12-22",
+   "total_bookings": 1,
+   "total_travel_days": 1,
+   "defect_denominator": 1,
+   "reviews_in_window": 0,
+   "rating_in_window": null,
+   "rating_sd": null,
+   "cancellation_policy_type": "standard",
+   "custom_cancellation_offset_hours": null,
+   "quality_defect_bookings": 0,
+   "quality_defect_rate": 0.0,
+   "pickup_defect_bookings": 0,
+   "pickup_defect_rate": 0.0,
+   "non_fm_cancellations": 0,
+   "non_fm_cxl_rate": 0.0,
+   "non_fm_cancellations_dbr": 0,
+   "defective_bookings_platform": null,
+   "platform_dbr": null,
+   "destination_step": 0,
+   "defect_rate_bar": 0.02,
+   "rating_bar": 4.6,
+   "ts_tag_bookings": 0,
+   "ts_tag_rate": 0.0,
+   "supplier_valid_sev12_cases": 0,
+   "supplier_weighted_cases": 0.0,
+   "supplier_valid_cases": 0,
+   "supplier_plausible_cases": 0,
+   "supplier_bookings_ts_months": null,
+   "supplier_weighted_case_rate": 0.0,
+   "supplier_ts_tag_bookings": 12,
+   "supplier_ts_tag_rate": 0.0020797227036395147,
+   "activity_valid_sev12_cases": 0,
+   "activity_weighted_cases": 0,
+   "activity_weighted_case_rate": 0.0,
+   "crit_in_scope": true,
+   "crit_min_reviews": false,
+   "crit_flexible_cancellation": true,
+   "crit_ts_no_severe_case": true,
+   "crit_ts_case_rate": true,
+   "crit_ts_tag_rate": true,
+   "crit_defect_rate": true,
+   "crit_pickup_rate": true,
+   "crit_rating": false,
+   "crit_defect_rate_min": true,
+   "crit_pickup_rate_min": true,
+   "crit_rating_min": false,
+   "meets_entry": false,
+   "meets_ts": true,
+   "meets_excellence": false,
+   "has_badge": false,
+   "has_badge_min": false,
+   "dbr_tags": [],
+   "pickup_problem_rate": {
+    "rate": 0.0,
+    "pickup_defect_bookings": 0,
+    "applicable_records": []
+   },
+   "trust_and_safety_tags": [],
+   "quality_breakdown": {},
+   "pickup_breakdown": {},
+   "dbr_reconciliation": {
+    "quality_defect_bookings": 0,
+    "tagged_quality_bookings": 0,
+    "of_which_supplier_cancellations_counted_not_displayed": 0,
+    "pickup_defect_bookings": 0
+   },
+   "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+   "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+   "period_start": "2026-07-01",
+   "period_end": "2026-12-22",
+   "_note_period": "Round 3: recomputed for travel dates 2026-07-01..2026-12-22 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+   "reviews": [],
+   "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-07-01 - 2026-12-22, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+   "cancellations": [],
+   "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+   "ts_case_rate": {
+    "weighted_cases": 0,
+    "rate": 0.0,
+    "bar": 0.0003,
+    "min_cases": 2,
+    "affected_bookings": 0,
+    "cases": []
+   },
+   "ts_tag_records": [],
+   "ts_breakdown": {}
+  }
+ ],
+ "period": {
+  "start": "2026-07-01",
+  "end": "2026-12-22",
+  "rule": "July 1 to the latest data date, never more than the award period"
+ },
+ "_note_ts_case_rate": "Round 3 case-rate mock (18 Dec 2026): ts_case_rate and crit_ts_case_rate recomputed per activity for cases created 2026-07-01..2026-12-22 from testing.supply_analytics.sxp_ts_case. Weight per ticket: Valid 1, Uncertain but plausible 0.5, doubled for severity 1-2; fails when rate > 0.03% of the period's bookings AND weighted cases >= 2. This reproduces activity_weighted_cases for this supplier exactly on the table's Jun 1 - Nov 30 window, but only ~58% of non-zero rows warehouse-wide, so the rule is a best fit, not the confirmed formula. The page lists one row per case: case number and activity (travel) date.",
+ "_note_ts_tags": "T&S tag detail (18 Dec 2026): ts_tag_records / ts_breakdown from production.on_trip.dim_booking_defect for travel dates 2026-07-01..2026-12-22, tags in category 'Trust & Safety Problems' plus 'Scam Fraud' (the 13 T&S tags). ts_breakdown is distinct bookings per tag; shown under a failing T&S tag-rate row as cards, supplier copy from defect-catalogue.json.",
+ "layout": "months",
+ "_note_layout": "Two-month overview (Figma 3060:110882, revised 3125:44354), same shape as supplier-219-circle-line-months.json. 'Next month' is the January award on Jul 1 - Dec 22 data and drives every activity page. 'This month' is the December award, recomputed by the same method over Jun 1 - Nov 30 (bookings by travel date, reviews on those bookings, T&S tags and the weighted case rate re-windowed; in-scope, policy and rule A taken from sxp_activity_criteria as for January). Full rows, so the activity page's This month tab shows December.",
+ "this_month": {
+  "period": {
+   "start": "2026-06-01",
+   "end": "2026-11-30"
+  },
+  "award_date": "2026-12-01",
+  "activities": [
+   {
+    "tour_id": 180764,
+    "activity_title": "Tromsø: Reindeer Sledding & Feeding with a Sami Guide",
+    "supplier_id": 79422,
+    "on_simulator_pages": true,
+    "l0_category": "Guided",
+    "l1_category": "Adventure Tours",
+    "l2_category": "Snow & Winter Tours & Activities",
+    "has_pickup": false,
+    "home_city_id": 32375,
+    "home_city": "Tromsø",
+    "home_country": "Norway",
+    "window_start": "2026-06-01",
+    "window_end": "2026-11-30",
+    "total_bookings": 1544,
+    "total_travel_days": 1544,
+    "defect_denominator": 1544,
+    "reviews_in_window": 267,
+    "rating_in_window": 4.760299625468165,
+    "rating_sd": 0.6622449176397708,
+    "cancellation_policy_type": "standard",
+    "custom_cancellation_offset_hours": null,
+    "quality_defect_bookings": 38,
+    "quality_defect_rate": 0.02461139896373057,
+    "pickup_defect_bookings": 4,
+    "pickup_defect_rate": 0.0025906735751295338,
+    "non_fm_cancellations": 1,
+    "non_fm_cxl_rate": 0.0006476683937823834,
+    "non_fm_cancellations_dbr": 1,
+    "defective_bookings_platform": null,
+    "platform_dbr": null,
+    "destination_step": 0,
+    "defect_rate_bar": 0.02,
+    "rating_bar": 4.6,
+    "ts_tag_bookings": 3,
+    "ts_tag_rate": 0.0019430051813471502,
+    "supplier_valid_sev12_cases": 0,
+    "supplier_weighted_cases": 0.0,
+    "supplier_valid_cases": 0,
+    "supplier_plausible_cases": 0,
+    "supplier_bookings_ts_months": null,
+    "supplier_weighted_case_rate": 0.0,
+    "supplier_ts_tag_bookings": 6,
+    "supplier_ts_tag_rate": 0.0018999366687777073,
+    "activity_valid_sev12_cases": 0,
+    "activity_weighted_cases": 0,
+    "activity_weighted_case_rate": 0.0,
+    "crit_in_scope": true,
+    "crit_min_reviews": true,
+    "crit_flexible_cancellation": true,
+    "crit_ts_no_severe_case": true,
+    "crit_ts_case_rate": true,
+    "crit_ts_tag_rate": true,
+    "crit_defect_rate": false,
+    "crit_pickup_rate": true,
+    "crit_rating": true,
+    "crit_defect_rate_min": false,
+    "crit_pickup_rate_min": true,
+    "crit_rating_min": true,
+    "meets_entry": true,
+    "meets_ts": true,
+    "meets_excellence": false,
+    "has_badge": false,
+    "has_badge_min": false,
+    "dbr_tags": [
+     {
+      "booking_id": 451723853,
+      "travel_date": "2026-11-03",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 443223524,
+      "travel_date": "2026-11-04",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 452583780,
+      "travel_date": "2026-11-04",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "relay"
+     },
+     {
+      "booking_id": 452583780,
+      "travel_date": "2026-11-04",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_api"
+     },
+     {
+      "booking_id": 450523124,
+      "travel_date": "2026-11-06",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 427276605,
+      "travel_date": "2026-11-07",
+      "defect_tag": "Supplier Not Responsive",
+      "defect_category": "Communication Problems",
+      "defect_source": "relay"
+     },
+     {
+      "booking_id": 452875009,
+      "travel_date": "2026-11-09",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 452875009,
+      "travel_date": "2026-11-09",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 453381127,
+      "travel_date": "2026-11-09",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 453564713,
+      "travel_date": "2026-11-09",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 449239270,
+      "travel_date": "2026-11-10",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 453753761,
+      "travel_date": "2026-11-10",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "relay"
+     },
+     {
+      "booking_id": 448349537,
+      "travel_date": "2026-11-11",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 440376254,
+      "travel_date": "2026-11-12",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 452231294,
+      "travel_date": "2026-11-12",
+      "defect_tag": "Supplier Not Responsive",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 452231294,
+      "travel_date": "2026-11-12",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 380076756,
+      "travel_date": "2026-11-13",
+      "defect_tag": "Supplier Not Responsive",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 380076756,
+      "travel_date": "2026-11-13",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 452293027,
+      "travel_date": "2026-11-14",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 453855353,
+      "travel_date": "2026-11-14",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 448225252,
+      "travel_date": "2026-11-15",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_api"
+     },
+     {
+      "booking_id": 415968681,
+      "travel_date": "2026-11-16",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 441893844,
+      "travel_date": "2026-11-16",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 453827071,
+      "travel_date": "2026-11-16",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 421882838,
+      "travel_date": "2026-11-17",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 428646968,
+      "travel_date": "2026-11-17",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 428646968,
+      "travel_date": "2026-11-17",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 452887422,
+      "travel_date": "2026-11-19",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 416505466,
+      "travel_date": "2026-11-24",
+      "defect_tag": "Unclear Meeting Point Location",
+      "defect_category": "Meeting Point Problems",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 450954063,
+      "travel_date": "2026-11-24",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "relay"
+     },
+     {
+      "booking_id": 456263890,
+      "travel_date": "2026-11-24",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 444997054,
+      "travel_date": "2026-11-25",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 448180262,
+      "travel_date": "2026-11-25",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 446444878,
+      "travel_date": "2026-11-26",
+      "defect_tag": "Supplier Not Responsive",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 406160992,
+      "travel_date": "2026-11-27",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 437777815,
+      "travel_date": "2026-11-27",
+      "defect_tag": "Supplier Not Responsive",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 438297916,
+      "travel_date": "2026-11-27",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "relay"
+     },
+     {
+      "booking_id": 418456288,
+      "travel_date": "2026-11-28",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 440364657,
+      "travel_date": "2026-11-28",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 457297870,
+      "travel_date": "2026-11-28",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 457072511,
+      "travel_date": "2026-11-29",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 447048036,
+      "travel_date": "2026-11-30",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 447048036,
+      "travel_date": "2026-11-30",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     }
+    ],
+    "pickup_problem_rate": {
+     "rate": 0.0025906735751295338,
+     "pickup_defect_bookings": 4,
+     "applicable_records": [
+      {
+       "booking_id": 427276605,
+       "travel_date": "2026-11-07",
+       "defect_tag": "Pickup/Guide Late or No Show",
+       "defect_category": "Pickup Problems",
+       "defect_source": "relay"
+      },
+      {
+       "booking_id": 453827071,
+       "travel_date": "2026-11-16",
+       "defect_tag": "Pickup/Guide Late or No Show",
+       "defect_category": "Pickup Problems",
+       "defect_source": "review"
+      },
+      {
+       "booking_id": 444055484,
+       "travel_date": "2026-11-17",
+       "defect_tag": "Unclear Pickup Information",
+       "defect_category": "Pickup Problems",
+       "defect_source": "relay"
+      },
+      {
+       "booking_id": 436938726,
+       "travel_date": "2026-11-28",
+       "defect_tag": "Unclear Pickup Information",
+       "defect_category": "Pickup Problems",
+       "defect_source": "relay"
+      }
+     ]
+    },
+    "trust_and_safety_tags": [
+     "Aggressive Abusive Behaviour",
+     "Discriminating Behavior",
+     "Scam Fraud"
+    ],
+    "quality_breakdown": {
+     "Activity Not As Advertised": 18,
+     "Unexpected Cancellation": 17,
+     "Supplier Not Responsive": 5,
+     "Unclear Meeting Point Location": 1
+    },
+    "pickup_breakdown": {
+     "Unclear Pickup Information": 2,
+     "Pickup/Guide Late or No Show": 2
+    },
+    "dbr_reconciliation": {
+     "quality_defect_bookings": 38,
+     "tagged_quality_bookings": 37,
+     "of_which_supplier_cancellations_counted_not_displayed": 1,
+     "pickup_defect_bookings": 4
+    },
+    "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+    "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+    "period_start": "2026-06-01",
+    "period_end": "2026-11-30",
+    "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+    "reviews": [
+     {
+      "booking_id": 447048036,
+      "travel_date": "2026-11-30",
+      "review_date": "2026-12-01",
+      "rating": 5,
+      "language": "en",
+      "tags": [
+       "Activity Not As Advertised",
+       "Refund not received",
+       "Unexpected Cancellation"
+      ],
+      "comment": "Amazing experience, lovely guides, good driver. Just disappointed we could not do the reindeer sledding but understand the reason why. The hot chocolate was amazing 🤤 what cocoa powder did you use?"
+     },
+     {
+      "booking_id": 416505466,
+      "travel_date": "2026-11-24",
+      "review_date": "2026-11-30",
+      "rating": 4,
+      "language": "pt",
+      "tags": [
+       "Unclear Meeting Point Location"
+      ],
+      "comment": "Passeio muito bom e interessante. Ponto de encontro não muito claro e organização de transporte um pouco confusa."
+     },
+     {
+      "booking_id": 406160992,
+      "travel_date": "2026-11-27",
+      "review_date": "2026-11-28",
+      "rating": 3,
+      "language": "de",
+      "tags": [
+       "Activity Not As Advertised"
+      ],
+      "comment": "Ich hatte die romantische Vorstellung, das wir in eine einsame Gegen fahren und mit dem Rentierschlitten durch einen verschneiten Wald fahren...Die Herde stand ca. 25 Minuten von Tromso direkt an der Hauptverkehrsstrasse, die Schlittenfahrt wäre (Ausfall wg. Wetter) wahrscheinlich nur einmal um die Weide rum gewesen. Das Füttern war schön, es war ausreichend Zei und man konnte in aller Ruhe die Tiere beobachten. Später gab es heißen Kakao, Kekse und eine leckere Tomatensuppe (für die Vegetarier) am Feuer und ein paar Infoszu den Sami; interessant, aber leider viel zu kurz. Im großen und ganzen zwar eine Massenveranstaltung für Touris, aber wenn man Rentiere einmal fantastisch nah erleben möchte, ist das toll."
+     },
+     {
+      "booking_id": 456263890,
+      "travel_date": "2026-11-24",
+      "review_date": "2026-11-27",
+      "rating": 5,
+      "language": "de",
+      "tags": [
+       "Activity Not As Advertised"
+      ],
+      "comment": "Tolle Erfahrung. Bucht die Tour am Vormittag, da sind die Rentiere noch hungriger. Schlittenfahrt war möglich jedoch nur 10 min im Kreis wegen mangelndem Schnee. Sehr authentische Sami Kultur Erfahrung"
+     },
+     {
+      "booking_id": 453827071,
+      "travel_date": "2026-11-16",
+      "review_date": "2026-11-21",
+      "rating": 1,
+      "language": "zh-CN",
+      "tags": [
+       "Activity Not As Advertised",
+       "Pickup/Guide Late or No Show",
+       "Unexpected Change to Activity"
+      ],
+      "comment": "这个活动没有提前通知我们不能拉雪橇，而且退费很少我很不满意"
+     },
+     {
+      "booking_id": 428646968,
+      "travel_date": "2026-11-17",
+      "review_date": "2026-11-20",
+      "rating": 4,
+      "language": "en",
+      "tags": [
+       "Unexpected Cancellation"
+      ],
+      "comment": "sledding wad cancelled. Partial refund seems low and a long time to repay"
+     },
+     {
+      "booking_id": 452293027,
+      "travel_date": "2026-11-14",
+      "review_date": "2026-11-18",
+      "rating": 5,
+      "language": "pt",
+      "tags": [
+       "Activity Not As Advertised"
+      ],
+      "comment": "Atividade foi muito divertida, só não valeu pelo custo benefício porque eu havia pago com o trenó, que foi cancelado, e o reembolso foi muito menor do que se eu tivesse fechado o passeio sem o trenó direto Dica: se cancelarem o trenó cancelem o passeio e comprem de novo"
+     },
+     {
+      "booking_id": 453564713,
+      "travel_date": "2026-11-09",
+      "review_date": "2026-11-09",
+      "rating": 3,
+      "language": "en",
+      "tags": [
+       "Activity Not As Advertised",
+       "Duration Not As Advertised"
+      ],
+      "comment": "Unfortunately, our experience was disappointing due to the extreme wind and rain. The 30-minute journey was smooth, and we were welcomed into a tent with a fire to warm up. However, the weather made it incredibly noisy inside, so we could barely hear anything. Feeding the reindeer lasted only 10–15 minutes, and our buckets were taken away before we could finish. The wind was so strong we felt like we might fly away! We then spent another hour inside the tent with only hot chocolate and cookies, with no activities available. The storytelling was almost impossible to hear because of the noise. The highlight was definitely the delicious reindeer soup! We also enjoyed two traditional Sámi songs before heading back. We understand the weather is beyond anyone’s control, but the tour should have been rescheduled or alternative indoor activities offered. Unfortunately, we spent most of our time sitting in a noisy tent rather than enjoying the experience."
+     }
+    ],
+    "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+    "cancellations": [
+     {
+      "travel_date": "2026-11-16",
+      "participants": 2,
+      "cancelled_on": "2026-11-16"
+     }
+    ],
+    "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+    "ts_case_rate": {
+     "weighted_cases": 0,
+     "rate": 0.0,
+     "bar": 0.0003,
+     "min_cases": 2,
+     "affected_bookings": 0,
+     "cases": []
+    },
+    "ts_tag_records": [
+     {
+      "booking_id": 425710460,
+      "travel_date": "2026-11-01",
+      "defect_tag": "Scam Fraud",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 451723853,
+      "travel_date": "2026-11-03",
+      "defect_tag": "Scam Fraud",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 440731378,
+      "travel_date": "2026-11-24",
+      "defect_tag": "Aggressive Abusive Behaviour",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 440731378,
+      "travel_date": "2026-11-24",
+      "defect_tag": "Discriminating Behavior",
+      "defect_source": "review"
+     }
+    ],
+    "ts_breakdown": {
+     "Scam Fraud": 2,
+     "Aggressive Abusive Behaviour": 1,
+     "Discriminating Behavior": 1
+    }
+   },
+   {
+    "tour_id": 1482001,
+    "activity_title": "Tromsø: Reindeer Feeding & Sami Culture Express",
+    "supplier_id": 79422,
+    "on_simulator_pages": true,
+    "l0_category": "Guided",
+    "l1_category": "Adventure Tours",
+    "l2_category": "Land Adventure Tours & Activities",
+    "has_pickup": false,
+    "home_city_id": 32375,
+    "home_city": "Tromsø",
+    "home_country": "Norway",
+    "window_start": "2026-06-01",
+    "window_end": "2026-11-30",
+    "total_bookings": 632,
+    "total_travel_days": 632,
+    "defect_denominator": 632,
+    "reviews_in_window": 141,
+    "rating_in_window": 4.631205673758865,
+    "rating_sd": 0.814259940223816,
+    "cancellation_policy_type": "standard",
+    "custom_cancellation_offset_hours": null,
+    "quality_defect_bookings": 12,
+    "quality_defect_rate": 0.0189873417721519,
+    "pickup_defect_bookings": 0,
+    "pickup_defect_rate": 0.0,
+    "non_fm_cancellations": 5,
+    "non_fm_cxl_rate": 0.007911392405063292,
+    "non_fm_cancellations_dbr": 5,
+    "defective_bookings_platform": null,
+    "platform_dbr": null,
+    "destination_step": 0,
+    "defect_rate_bar": 0.02,
+    "rating_bar": 4.6,
+    "ts_tag_bookings": 1,
+    "ts_tag_rate": 0.0015822784810126582,
+    "supplier_valid_sev12_cases": 0,
+    "supplier_weighted_cases": 0.0,
+    "supplier_valid_cases": 0,
+    "supplier_plausible_cases": 0,
+    "supplier_bookings_ts_months": null,
+    "supplier_weighted_case_rate": 0.0,
+    "supplier_ts_tag_bookings": 6,
+    "supplier_ts_tag_rate": 0.0018999366687777073,
+    "activity_valid_sev12_cases": 0,
+    "activity_weighted_cases": 0,
+    "activity_weighted_case_rate": 0.0,
+    "crit_in_scope": true,
+    "crit_min_reviews": true,
+    "crit_flexible_cancellation": true,
+    "crit_ts_no_severe_case": true,
+    "crit_ts_case_rate": true,
+    "crit_ts_tag_rate": true,
+    "crit_defect_rate": true,
+    "crit_pickup_rate": true,
+    "crit_rating": true,
+    "crit_defect_rate_min": true,
+    "crit_pickup_rate_min": true,
+    "crit_rating_min": true,
+    "meets_entry": true,
+    "meets_ts": true,
+    "meets_excellence": true,
+    "has_badge": true,
+    "has_badge_min": true,
+    "dbr_tags": [
+     {
+      "booking_id": 447866992,
+      "travel_date": "2026-11-02",
+      "defect_tag": "Supplier Not Responsive",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 450118212,
+      "travel_date": "2026-11-02",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 453317017,
+      "travel_date": "2026-11-08",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "relay"
+     },
+     {
+      "booking_id": 453933529,
+      "travel_date": "2026-11-10",
+      "defect_tag": "Unclear Meeting Point Location",
+      "defect_category": "Meeting Point Problems",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 451558340,
+      "travel_date": "2026-11-18",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 455691252,
+      "travel_date": "2026-11-19",
+      "defect_tag": "Unclear Meeting Point Location",
+      "defect_category": "Meeting Point Problems",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 457658346,
+      "travel_date": "2026-11-29",
+      "defect_tag": "Supplier Not Responsive",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     }
+    ],
+    "pickup_problem_rate": {
+     "rate": 0.0,
+     "pickup_defect_bookings": 0,
+     "applicable_records": []
+    },
+    "trust_and_safety_tags": [
+     "Aggressive Abusive Behaviour"
+    ],
+    "quality_breakdown": {
+     "Supplier Not Responsive": 2,
+     "Unclear Meeting Point Location": 2,
+     "Activity Not As Advertised": 2,
+     "Unexpected Cancellation": 1
+    },
+    "pickup_breakdown": {},
+    "dbr_reconciliation": {
+     "quality_defect_bookings": 12,
+     "tagged_quality_bookings": 7,
+     "of_which_supplier_cancellations_counted_not_displayed": 5,
+     "pickup_defect_bookings": 0
+    },
+    "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+    "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+    "period_start": "2026-06-01",
+    "period_end": "2026-11-30",
+    "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+    "reviews": [
+     {
+      "booking_id": 451558340,
+      "travel_date": "2026-11-18",
+      "review_date": "2026-11-22",
+      "rating": 2,
+      "language": "en",
+      "tags": [
+       "Activity Not As Advertised"
+      ],
+      "comment": "A lovely idea but poorly executed. The bus ride was scenic and smooth and when we arrived we had a great talk about Sami traditions from the owner and other staff. However, we didn’t get to do the lasso activity or Sami stories (as advertised). Communication was definitely poor. We were told different timings by 3 different staff - so we didn’t know how long we had with the reindeers or what time we would have to leave, meaning we nearly missed our opportunity for the included coffee and cookies in the warm hut and felt rushed for most of the activity. The feeding was enjoyable but also stressful as the reindeers were quite greedy and would push and fight each other for your bucket. Their antlers were also huge and dangerous as they were easy to get in the face, especially when the reindeers were shoving. So I don’t recommend it for children or older people. I preferred to observe the reindeers rather than feed them in the end. But the scenery was beautiful and the reindeers were cute."
+     },
+     {
+      "booking_id": 455691252,
+      "travel_date": "2026-11-19",
+      "review_date": "2026-11-19",
+      "rating": 5,
+      "language": "es",
+      "tags": [
+       "Unclear Meeting Point Location"
+      ],
+      "comment": "Nos gustó mucho, no fue tan claro la entrada para tomar el bus! Ya que en la imagen no es tan precisa o exacta, sin embargo los guías intentaron ayudarnos por mensaje… nos hizo clima perfecto… si entiendes algo de inglés puedes venir, si no pierdes parte importante de lo que digan … nos gustó mucho cumplió nuestras expectativas, fuimos felices muy recomendado.. la guía Daniel demasiado amable y hablaba español ♥️"
+     },
+     {
+      "booking_id": 453933529,
+      "travel_date": "2026-11-10",
+      "review_date": "2026-11-18",
+      "rating": 5,
+      "language": "de",
+      "tags": [
+       "Unclear Meeting Point Location"
+      ],
+      "comment": "Der Treffpunkt war in der App nicht ganz korrekt beschrieben."
+     },
+     {
+      "booking_id": 450118212,
+      "travel_date": "2026-11-02",
+      "review_date": "2026-11-10",
+      "rating": 2,
+      "language": "de",
+      "tags": [
+       "Activity Not As Advertised",
+       "Too Crowded"
+      ],
+      "comment": "Wer sich eine entspannte und schöne Interaktion mit den Rentieren erhofft, wird hier leider enttäuscht. Es handelt sich um Massentourismus. Mit einem gesamten Reisebus voll Menschen wird man in ein eingezäuntes Gehege geführt. Dort angekommen, erhält man einen Eimer voller Futter, um die Rentiere zu füttern. Die sind allerdings derart aufdringlich, dass man mehr damit beschäftigt ist, sie sich vom Leib zu halten, bis man den Kampf irgendwann aufgibt und ihnen den Eimer überlasst. Da sie derart aufdringlich sind, zum Teil auch nach einem treten und sich auch gegenseitig wegstoßen, würde ich es für Kinder nicht empfehlen. Wir haben uns das definitiv anders vorstellt. Eine ruhigere und privatere Interaktion mit den Tieren, in kleineren Gruppen, wobei man auch etwas über die Tiere und ihre Lebensweise lernt. Das war nicht der Fall. Wir waren froh, als wir aus dem Gehege raus waren. Spannend waren hingegen die anschließenden Erzählungen der Sami über ihre Kultur und Historie."
+     }
+    ],
+    "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+    "cancellations": [
+     {
+      "travel_date": "2026-11-14",
+      "participants": 2,
+      "cancelled_on": "2026-11-14"
+     },
+     {
+      "travel_date": "2026-11-14",
+      "participants": 2,
+      "cancelled_on": "2026-11-14"
+     },
+     {
+      "travel_date": "2026-11-27",
+      "participants": 2,
+      "cancelled_on": "2026-11-27"
+     },
+     {
+      "travel_date": "2026-11-27",
+      "participants": 2,
+      "cancelled_on": "2026-11-27"
+     },
+     {
+      "travel_date": "2026-11-30",
+      "participants": 2,
+      "cancelled_on": "2026-11-26"
+     }
+    ],
+    "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+    "ts_case_rate": {
+     "weighted_cases": 0,
+     "rate": 0.0,
+     "bar": 0.0003,
+     "min_cases": 2,
+     "affected_bookings": 0,
+     "cases": []
+    },
+    "ts_tag_records": [
+     {
+      "booking_id": 452925984,
+      "travel_date": "2026-11-05",
+      "defect_tag": "Aggressive Abusive Behaviour",
+      "defect_source": "review"
+     }
+    ],
+    "ts_breakdown": {
+     "Aggressive Abusive Behaviour": 1
+    }
+   },
+   {
+    "tour_id": 180836,
+    "activity_title": "Tromsø: Reindeer Sled, Dinner, and Chance of Northern Lights",
+    "supplier_id": 79422,
+    "on_simulator_pages": true,
+    "l0_category": "Guided",
+    "l1_category": "Guided Experiences",
+    "l2_category": "Day Tours",
+    "has_pickup": false,
+    "home_city_id": 32375,
+    "home_city": "Tromsø",
+    "home_country": "Norway",
+    "window_start": "2026-06-01",
+    "window_end": "2026-11-30",
+    "total_bookings": 566,
+    "total_travel_days": 566,
+    "defect_denominator": 566,
+    "reviews_in_window": 105,
+    "rating_in_window": 4.580952380952381,
+    "rating_sd": 0.8410267577943088,
+    "cancellation_policy_type": "standard",
+    "custom_cancellation_offset_hours": null,
+    "quality_defect_bookings": 14,
+    "quality_defect_rate": 0.024734982332155476,
+    "pickup_defect_bookings": 0,
+    "pickup_defect_rate": 0.0,
+    "non_fm_cancellations": 1,
+    "non_fm_cxl_rate": 0.0017667844522968198,
+    "non_fm_cancellations_dbr": 1,
+    "defective_bookings_platform": null,
+    "platform_dbr": null,
+    "destination_step": 0,
+    "defect_rate_bar": 0.02,
+    "rating_bar": 4.6,
+    "ts_tag_bookings": 0,
+    "ts_tag_rate": 0.0,
+    "supplier_valid_sev12_cases": 0,
+    "supplier_weighted_cases": 0.0,
+    "supplier_valid_cases": 0,
+    "supplier_plausible_cases": 0,
+    "supplier_bookings_ts_months": null,
+    "supplier_weighted_case_rate": 0.0,
+    "supplier_ts_tag_bookings": 6,
+    "supplier_ts_tag_rate": 0.0018999366687777073,
+    "activity_valid_sev12_cases": 0,
+    "activity_weighted_cases": 0,
+    "activity_weighted_case_rate": 0.0,
+    "crit_in_scope": true,
+    "crit_min_reviews": true,
+    "crit_flexible_cancellation": true,
+    "crit_ts_no_severe_case": true,
+    "crit_ts_case_rate": true,
+    "crit_ts_tag_rate": true,
+    "crit_defect_rate": false,
+    "crit_pickup_rate": true,
+    "crit_rating": false,
+    "crit_defect_rate_min": false,
+    "crit_pickup_rate_min": true,
+    "crit_rating_min": false,
+    "meets_entry": true,
+    "meets_ts": true,
+    "meets_excellence": false,
+    "has_badge": false,
+    "has_badge_min": false,
+    "dbr_tags": [
+     {
+      "booking_id": 414183097,
+      "travel_date": "2026-11-03",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 445745094,
+      "travel_date": "2026-11-05",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 446872353,
+      "travel_date": "2026-11-11",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 450407582,
+      "travel_date": "2026-11-11",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 453284959,
+      "travel_date": "2026-11-12",
+      "defect_tag": "Extra Charge",
+      "defect_category": "Payment Problems",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 453284959,
+      "travel_date": "2026-11-12",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 386802673,
+      "travel_date": "2026-11-15",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 431792878,
+      "travel_date": "2026-11-15",
+      "defect_tag": "Unsuitable For Disabled Customers",
+      "defect_category": "Unsuitable For Disabled Customers",
+      "defect_source": "relay"
+     },
+     {
+      "booking_id": 453469238,
+      "travel_date": "2026-11-15",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_api"
+     },
+     {
+      "booking_id": 419301800,
+      "travel_date": "2026-11-27",
+      "defect_tag": "Supplier Not Responsive",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 457143443,
+      "travel_date": "2026-11-27",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 440860188,
+      "travel_date": "2026-11-29",
+      "defect_tag": "Unexpected Cancellation",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 452401128,
+      "travel_date": "2026-11-29",
+      "defect_tag": "Supplier Not Responsive",
+      "defect_category": "Communication Problems",
+      "defect_source": "care_chat"
+     },
+     {
+      "booking_id": 453468467,
+      "travel_date": "2026-11-29",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "care_chat"
+     }
+    ],
+    "pickup_problem_rate": {
+     "rate": 0.0,
+     "pickup_defect_bookings": 0,
+     "applicable_records": []
+    },
+    "trust_and_safety_tags": [],
+    "quality_breakdown": {
+     "Activity Not As Advertised": 6,
+     "Unexpected Cancellation": 4,
+     "Supplier Not Responsive": 2,
+     "Unsuitable For Disabled Customers": 1,
+     "Extra Charge": 1
+    },
+    "pickup_breakdown": {},
+    "dbr_reconciliation": {
+     "quality_defect_bookings": 14,
+     "tagged_quality_bookings": 13,
+     "of_which_supplier_cancellations_counted_not_displayed": 1,
+     "pickup_defect_bookings": 0
+    },
+    "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+    "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+    "period_start": "2026-06-01",
+    "period_end": "2026-11-30",
+    "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+    "reviews": [
+     {
+      "booking_id": 440860188,
+      "travel_date": "2026-11-29",
+      "review_date": "2026-12-01",
+      "rating": 5,
+      "language": "fr",
+      "tags": [
+       "Refund not received",
+       "Unexpected Cancellation"
+      ],
+      "comment": "Très belle expérience !!"
+     },
+     {
+      "booking_id": 453284959,
+      "travel_date": "2026-11-12",
+      "review_date": "2026-11-17",
+      "rating": 2,
+      "language": "fr",
+      "tags": [
+       "Extra Charge",
+       "Unexpected Cancellation"
+      ],
+      "comment": "l'activitées la plus attendu c'est à dire le traîneau a été annulé pour \"manque de neige\" nous avons donc reçu un \"remboursement\" si on peut appeler ça comme ça, de à peine 13€ sur 200€(par personne). Si l'activité du traîneau ne coûte que 13€ je compte bien revenir et réserver uniquement cette activité en attendant payer près de 200€ pour nourrir des Rennes pendant 1h30 c'est plutôt cher payé"
+     },
+     {
+      "booking_id": 446872353,
+      "travel_date": "2026-11-11",
+      "review_date": "2026-11-15",
+      "rating": 3,
+      "language": "es",
+      "tags": [
+       "Activity Not As Advertised",
+       "Lower Price Destination",
+       "Unexpected Change to Activity"
+      ],
+      "comment": "Si no estaban dada las condiciones para los trineos, que es el objetivo principal del Tour, considero que quedaría mejor en cancelar el evento. Por lo contrario, te llevaron a un corral con los renos para que le des de comer y fue todo. Con un mínimo descuento porque no había nieves suficiente para el trineo. Considero que está muy mal, porque cobraron por ir a llevarte a un escenografía que no se justifica. La peor experiencia que he tenido. Si no hay nieve cancelen la actividad antes ofrecer un servicio con descuento que no es lo correcto"
+     },
+     {
+      "booking_id": 445745094,
+      "travel_date": "2026-11-05",
+      "review_date": "2026-11-11",
+      "rating": 3,
+      "language": "es",
+      "tags": [
+       "Activity Not As Advertised"
+      ],
+      "comment": "No se pudieron hacer trineos por falta de nieve, así que estuvimos más de una hora alimentando renos. La alimentación de renos fue bastante estresante, en cuanto los renos te ven con la comida se lanzan, se pelean entre ellos, te dan patadas y cornadas(no hacen daño pero es agobiante). El personal es muy agradable y la cena es muy completa. Auroras tampoco vimos porque el cielo no estaba despejado. La parte de cultura Sami fue interesante aunque para mí gusto corta, duró una media hora. Si no se pueden hacer los trineos no merece la pena."
+     },
+     {
+      "booking_id": 414183097,
+      "travel_date": "2026-11-03",
+      "review_date": "2026-11-04",
+      "rating": 2,
+      "language": "en",
+      "tags": [
+       "Activity Not As Advertised",
+       "Duration Not As Advertised"
+      ],
+      "comment": "Very average tour for the price No sled ride but we knew that was not told re the feeding of reindeers we were overwhelmed by how many and they kept us out there to make up time because of no sled ride Food was average and information came from one Sami guide which was her first time speaking Would not recommend this to anyone outside of snow season and there was no northern lights"
+     }
+    ],
+    "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+    "cancellations": [
+     {
+      "travel_date": "2026-11-01",
+      "participants": 2,
+      "cancelled_on": "2026-11-01"
+     }
+    ],
+    "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+    "ts_case_rate": {
+     "weighted_cases": 0,
+     "rate": 0.0,
+     "bar": 0.0003,
+     "min_cases": 2,
+     "affected_bookings": 0,
+     "cases": []
+    },
+    "ts_tag_records": [],
+    "ts_breakdown": {}
+   },
+   {
+    "tour_id": 437544,
+    "activity_title": "Tromsø: Reindeer Camp and Sami Cultural Tour with Lunch",
+    "supplier_id": 79422,
+    "on_simulator_pages": true,
+    "l0_category": "Guided",
+    "l1_category": "Guided Experiences",
+    "l2_category": "Day Tours",
+    "has_pickup": false,
+    "home_city_id": 32375,
+    "home_city": "Tromsø",
+    "home_country": "Norway",
+    "window_start": "2026-06-01",
+    "window_end": "2026-11-30",
+    "total_bookings": 305,
+    "total_travel_days": 305,
+    "defect_denominator": 305,
+    "reviews_in_window": 66,
+    "rating_in_window": 4.833333333333333,
+    "rating_sd": 0.4144814492771323,
+    "cancellation_policy_type": "standard",
+    "custom_cancellation_offset_hours": null,
+    "quality_defect_bookings": 1,
+    "quality_defect_rate": 0.003278688524590164,
+    "pickup_defect_bookings": 0,
+    "pickup_defect_rate": 0.0,
+    "non_fm_cancellations": 0,
+    "non_fm_cxl_rate": 0.0,
+    "non_fm_cancellations_dbr": 0,
+    "defective_bookings_platform": null,
+    "platform_dbr": null,
+    "destination_step": 0,
+    "defect_rate_bar": 0.02,
+    "rating_bar": 4.6,
+    "ts_tag_bookings": 0,
+    "ts_tag_rate": 0.0,
+    "supplier_valid_sev12_cases": 0,
+    "supplier_weighted_cases": 0.0,
+    "supplier_valid_cases": 0,
+    "supplier_plausible_cases": 0,
+    "supplier_bookings_ts_months": null,
+    "supplier_weighted_case_rate": 0.0,
+    "supplier_ts_tag_bookings": 6,
+    "supplier_ts_tag_rate": 0.0018999366687777073,
+    "activity_valid_sev12_cases": 0,
+    "activity_weighted_cases": 0,
+    "activity_weighted_case_rate": 0.0,
+    "crit_in_scope": true,
+    "crit_min_reviews": true,
+    "crit_flexible_cancellation": true,
+    "crit_ts_no_severe_case": true,
+    "crit_ts_case_rate": true,
+    "crit_ts_tag_rate": true,
+    "crit_defect_rate": true,
+    "crit_pickup_rate": true,
+    "crit_rating": true,
+    "crit_defect_rate_min": true,
+    "crit_pickup_rate_min": true,
+    "crit_rating_min": true,
+    "meets_entry": true,
+    "meets_ts": true,
+    "meets_excellence": true,
+    "has_badge": true,
+    "has_badge_min": true,
+    "dbr_tags": [
+     {
+      "booking_id": 452667194,
+      "travel_date": "2026-11-04",
+      "defect_tag": "Activity Not As Advertised",
+      "defect_category": "Activity Not As Advertised",
+      "defect_source": "review"
+     }
+    ],
+    "pickup_problem_rate": {
+     "rate": 0.0,
+     "pickup_defect_bookings": 0,
+     "applicable_records": []
+    },
+    "trust_and_safety_tags": [],
+    "quality_breakdown": {
+     "Activity Not As Advertised": 1
+    },
+    "pickup_breakdown": {},
+    "dbr_reconciliation": {
+     "quality_defect_bookings": 1,
+     "tagged_quality_bookings": 1,
+     "of_which_supplier_cancellations_counted_not_displayed": 0,
+     "pickup_defect_bookings": 0
+    },
+    "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+    "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+    "period_start": "2026-06-01",
+    "period_end": "2026-11-30",
+    "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+    "reviews": [
+     {
+      "booking_id": 452667194,
+      "travel_date": "2026-11-04",
+      "review_date": "2026-11-06",
+      "rating": 4,
+      "language": "fr",
+      "tags": [
+       "Activity Not As Advertised"
+      ],
+      "comment": "Le voyage en bus n'est pas bien long mais l'accompagnateur du trajet ne sert strictement à rien (à l’aller comme au retour). Aucune information sur le déroulement de l'activité. L'accueil à la ferme est bien mieux avec un \"éleveur\" sami intéressant mais un peu succinct. L'assiette de ragoût de renne servit dans une assiette en carton est un peu décevant. Bref sans le voyage en traîneau cette activité est totalement dispensable étant donné son prix élevé"
+     }
+    ],
+    "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+    "cancellations": [],
+    "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+    "ts_case_rate": {
+     "weighted_cases": 0,
+     "rate": 0.0,
+     "bar": 0.0003,
+     "min_cases": 2,
+     "affected_bookings": 0,
+     "cases": []
+    },
+    "ts_tag_records": [],
+    "ts_breakdown": {}
+   },
+   {
+    "tour_id": 180830,
+    "activity_title": "Tromsø: Reindeer Camp Dinner with Chance of Northern Lights",
+    "supplier_id": 79422,
+    "on_simulator_pages": true,
+    "l0_category": "Guided",
+    "l1_category": "Guided Experiences",
+    "l2_category": "Day Tours",
+    "has_pickup": false,
+    "home_city_id": 32375,
+    "home_city": "Tromsø",
+    "home_country": "Norway",
+    "window_start": "2026-06-01",
+    "window_end": "2026-11-30",
+    "total_bookings": 106,
+    "total_travel_days": 106,
+    "defect_denominator": 106,
+    "reviews_in_window": 20,
+    "rating_in_window": 4.6,
+    "rating_sd": 0.99472291830968,
+    "cancellation_policy_type": "standard",
+    "custom_cancellation_offset_hours": null,
+    "quality_defect_bookings": 0,
+    "quality_defect_rate": 0.0,
+    "pickup_defect_bookings": 2,
+    "pickup_defect_rate": 0.018867924528301886,
+    "non_fm_cancellations": 0,
+    "non_fm_cxl_rate": 0.0,
+    "non_fm_cancellations_dbr": 0,
+    "defective_bookings_platform": null,
+    "platform_dbr": null,
+    "destination_step": 0,
+    "defect_rate_bar": 0.02,
+    "rating_bar": 4.6,
+    "ts_tag_bookings": 2,
+    "ts_tag_rate": 0.018867924528301886,
+    "supplier_valid_sev12_cases": 0,
+    "supplier_weighted_cases": 0.0,
+    "supplier_valid_cases": 0,
+    "supplier_plausible_cases": 0,
+    "supplier_bookings_ts_months": null,
+    "supplier_weighted_case_rate": 0.0,
+    "supplier_ts_tag_bookings": 6,
+    "supplier_ts_tag_rate": 0.0018999366687777073,
+    "activity_valid_sev12_cases": 0,
+    "activity_weighted_cases": 0,
+    "activity_weighted_case_rate": 0.0,
+    "crit_in_scope": true,
+    "crit_min_reviews": false,
+    "crit_flexible_cancellation": true,
+    "crit_ts_no_severe_case": true,
+    "crit_ts_case_rate": true,
+    "crit_ts_tag_rate": false,
+    "crit_defect_rate": true,
+    "crit_pickup_rate": true,
+    "crit_rating": true,
+    "crit_defect_rate_min": true,
+    "crit_pickup_rate_min": true,
+    "crit_rating_min": true,
+    "meets_entry": false,
+    "meets_ts": false,
+    "meets_excellence": true,
+    "has_badge": false,
+    "has_badge_min": false,
+    "dbr_tags": [],
+    "pickup_problem_rate": {
+     "rate": 0.018867924528301886,
+     "pickup_defect_bookings": 2,
+     "applicable_records": [
+      {
+       "booking_id": 454776085,
+       "travel_date": "2026-11-14",
+       "defect_tag": "Pickup/Guide Late or No Show",
+       "defect_category": "Pickup Problems",
+       "defect_source": "relay"
+      },
+      {
+       "booking_id": 456794119,
+       "travel_date": "2026-11-24",
+       "defect_tag": "Pickup/Guide Late or No Show",
+       "defect_category": "Pickup Problems",
+       "defect_source": "relay"
+      }
+     ]
+    },
+    "trust_and_safety_tags": [
+     "Damage To Belongings",
+     "Transport Breakdown",
+     "Unsafe Environment"
+    ],
+    "quality_breakdown": {},
+    "pickup_breakdown": {
+     "Pickup/Guide Late or No Show": 2
+    },
+    "dbr_reconciliation": {
+     "quality_defect_bookings": 0,
+     "tagged_quality_bookings": 0,
+     "of_which_supplier_cancellations_counted_not_displayed": 0,
+     "pickup_defect_bookings": 2
+    },
+    "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+    "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+    "period_start": "2026-06-01",
+    "period_end": "2026-11-30",
+    "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+    "reviews": [],
+    "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+    "cancellations": [],
+    "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+    "ts_case_rate": {
+     "weighted_cases": 0,
+     "rate": 0.0,
+     "bar": 0.0003,
+     "min_cases": 2,
+     "affected_bookings": 0,
+     "cases": []
+    },
+    "ts_tag_records": [
+     {
+      "booking_id": 456161040,
+      "travel_date": "2026-11-21",
+      "defect_tag": "Damage To Belongings",
+      "defect_source": "relay"
+     },
+     {
+      "booking_id": 456161040,
+      "travel_date": "2026-11-21",
+      "defect_tag": "Damage To Belongings",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 456161040,
+      "travel_date": "2026-11-21",
+      "defect_tag": "Unsafe Environment",
+      "defect_source": "review"
+     },
+     {
+      "booking_id": 456161040,
+      "travel_date": "2026-11-21",
+      "defect_tag": "Unsafe Environment",
+      "defect_source": "relay"
+     },
+     {
+      "booking_id": 456503386,
+      "travel_date": "2026-11-24",
+      "defect_tag": "Transport Breakdown",
+      "defect_source": "care_chat"
+     }
+    ],
+    "ts_breakdown": {
+     "Unsafe Environment": 1,
+     "Damage To Belongings": 1,
+     "Transport Breakdown": 1
+    }
+   },
+   {
+    "tour_id": 1144992,
+    "activity_title": "Tromsø: Reindeer Camp Visit & Aurora Chase",
+    "supplier_id": 79422,
+    "on_simulator_pages": true,
+    "l0_category": "Guided",
+    "l1_category": "Guided Experiences",
+    "l2_category": "Day Tours",
+    "has_pickup": false,
+    "home_city_id": 32375,
+    "home_city": "Tromsø",
+    "home_country": "Norway",
+    "window_start": "2026-06-01",
+    "window_end": "2026-11-30",
+    "total_bookings": 4,
+    "total_travel_days": 4,
+    "defect_denominator": 4,
+    "reviews_in_window": 0,
+    "rating_in_window": null,
+    "rating_sd": null,
+    "cancellation_policy_type": "standard",
+    "custom_cancellation_offset_hours": null,
+    "quality_defect_bookings": 0,
+    "quality_defect_rate": 0.0,
+    "pickup_defect_bookings": 0,
+    "pickup_defect_rate": 0.0,
+    "non_fm_cancellations": 0,
+    "non_fm_cxl_rate": 0.0,
+    "non_fm_cancellations_dbr": 0,
+    "defective_bookings_platform": null,
+    "platform_dbr": null,
+    "destination_step": 0,
+    "defect_rate_bar": 0.02,
+    "rating_bar": 4.6,
+    "ts_tag_bookings": 0,
+    "ts_tag_rate": 0.0,
+    "supplier_valid_sev12_cases": 0,
+    "supplier_weighted_cases": 0.0,
+    "supplier_valid_cases": 0,
+    "supplier_plausible_cases": 0,
+    "supplier_bookings_ts_months": null,
+    "supplier_weighted_case_rate": 0.0,
+    "supplier_ts_tag_bookings": 6,
+    "supplier_ts_tag_rate": 0.0018999366687777073,
+    "activity_valid_sev12_cases": 0,
+    "activity_weighted_cases": 0,
+    "activity_weighted_case_rate": 0.0,
+    "crit_in_scope": true,
+    "crit_min_reviews": false,
+    "crit_flexible_cancellation": true,
+    "crit_ts_no_severe_case": true,
+    "crit_ts_case_rate": true,
+    "crit_ts_tag_rate": true,
+    "crit_defect_rate": true,
+    "crit_pickup_rate": true,
+    "crit_rating": false,
+    "crit_defect_rate_min": true,
+    "crit_pickup_rate_min": true,
+    "crit_rating_min": false,
+    "meets_entry": false,
+    "meets_ts": true,
+    "meets_excellence": false,
+    "has_badge": false,
+    "has_badge_min": false,
+    "dbr_tags": [],
+    "pickup_problem_rate": {
+     "rate": 0.0,
+     "pickup_defect_bookings": 0,
+     "applicable_records": []
+    },
+    "trust_and_safety_tags": [],
+    "quality_breakdown": {},
+    "pickup_breakdown": {},
+    "dbr_reconciliation": {
+     "quality_defect_bookings": 0,
+     "tagged_quality_bookings": 0,
+     "of_which_supplier_cancellations_counted_not_displayed": 0,
+     "pickup_defect_bookings": 0
+    },
+    "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+    "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+    "period_start": "2026-06-01",
+    "period_end": "2026-11-30",
+    "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+    "reviews": [],
+    "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+    "cancellations": [],
+    "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+    "ts_case_rate": {
+     "weighted_cases": 0,
+     "rate": 0.0,
+     "bar": 0.0003,
+     "min_cases": 2,
+     "affected_bookings": 0,
+     "cases": []
+    },
+    "ts_tag_records": [],
+    "ts_breakdown": {}
+   },
+   {
+    "tour_id": 881810,
+    "activity_title": "Tromsø: Snowshoeing Tour & Reindeer Encounter with Lunch",
+    "supplier_id": 79422,
+    "on_simulator_pages": true,
+    "l0_category": "Guided",
+    "l1_category": "Adventure Tours",
+    "l2_category": "Snow & Winter Tours & Activities",
+    "has_pickup": false,
+    "home_city_id": 32375,
+    "home_city": "Tromsø",
+    "home_country": "Norway",
+    "window_start": "2026-06-01",
+    "window_end": "2026-11-30",
+    "total_bookings": 1,
+    "total_travel_days": 1,
+    "defect_denominator": 1,
+    "reviews_in_window": 0,
+    "rating_in_window": null,
+    "rating_sd": null,
+    "cancellation_policy_type": "standard",
+    "custom_cancellation_offset_hours": null,
+    "quality_defect_bookings": 0,
+    "quality_defect_rate": 0.0,
+    "pickup_defect_bookings": 0,
+    "pickup_defect_rate": 0.0,
+    "non_fm_cancellations": 0,
+    "non_fm_cxl_rate": 0.0,
+    "non_fm_cancellations_dbr": 0,
+    "defective_bookings_platform": null,
+    "platform_dbr": null,
+    "destination_step": 0,
+    "defect_rate_bar": 0.02,
+    "rating_bar": 4.6,
+    "ts_tag_bookings": 0,
+    "ts_tag_rate": 0.0,
+    "supplier_valid_sev12_cases": 0,
+    "supplier_weighted_cases": 0.0,
+    "supplier_valid_cases": 0,
+    "supplier_plausible_cases": 0,
+    "supplier_bookings_ts_months": null,
+    "supplier_weighted_case_rate": 0.0,
+    "supplier_ts_tag_bookings": 6,
+    "supplier_ts_tag_rate": 0.0018999366687777073,
+    "activity_valid_sev12_cases": 0,
+    "activity_weighted_cases": 0,
+    "activity_weighted_case_rate": 0.0,
+    "crit_in_scope": true,
+    "crit_min_reviews": false,
+    "crit_flexible_cancellation": true,
+    "crit_ts_no_severe_case": true,
+    "crit_ts_case_rate": true,
+    "crit_ts_tag_rate": true,
+    "crit_defect_rate": true,
+    "crit_pickup_rate": true,
+    "crit_rating": false,
+    "crit_defect_rate_min": true,
+    "crit_pickup_rate_min": true,
+    "crit_rating_min": false,
+    "meets_entry": false,
+    "meets_ts": true,
+    "meets_excellence": false,
+    "has_badge": false,
+    "has_badge_min": false,
+    "dbr_tags": [],
+    "pickup_problem_rate": {
+     "rate": 0.0,
+     "pickup_defect_bookings": 0,
+     "applicable_records": []
+    },
+    "trust_and_safety_tags": [],
+    "quality_breakdown": {},
+    "pickup_breakdown": {},
+    "dbr_reconciliation": {
+     "quality_defect_bookings": 0,
+     "tagged_quality_bookings": 0,
+     "of_which_supplier_cancellations_counted_not_displayed": 0,
+     "pickup_defect_bookings": 0
+    },
+    "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+    "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+    "period_start": "2026-06-01",
+    "period_end": "2026-11-30",
+    "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+    "reviews": [],
+    "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+    "cancellations": [],
+    "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+    "ts_case_rate": {
+     "weighted_cases": 0,
+     "rate": 0.0,
+     "bar": 0.0003,
+     "min_cases": 2,
+     "affected_bookings": 0,
+     "cases": []
+    },
+    "ts_tag_records": [],
+    "ts_breakdown": {}
+   },
+   {
+    "tour_id": 180818,
+    "activity_title": "Tromsø: Reindeer Sledding, Feeding & Sámi Culture with Lunch",
+    "supplier_id": 79422,
+    "on_simulator_pages": true,
+    "l0_category": "Guided",
+    "l1_category": "Guided Experiences",
+    "l2_category": "Attraction Tours",
+    "has_pickup": false,
+    "home_city_id": 32375,
+    "home_city": "Tromsø",
+    "home_country": "Norway",
+    "window_start": "2026-06-01",
+    "window_end": "2026-11-30",
+    "total_bookings": 0,
+    "total_travel_days": 0,
+    "defect_denominator": 0,
+    "reviews_in_window": 0,
+    "rating_in_window": null,
+    "rating_sd": null,
+    "cancellation_policy_type": "standard",
+    "custom_cancellation_offset_hours": null,
+    "quality_defect_bookings": 0,
+    "quality_defect_rate": 0.0,
+    "pickup_defect_bookings": 0,
+    "pickup_defect_rate": 0.0,
+    "non_fm_cancellations": 0,
+    "non_fm_cxl_rate": 0.0,
+    "non_fm_cancellations_dbr": 0,
+    "defective_bookings_platform": null,
+    "platform_dbr": null,
+    "destination_step": 0,
+    "defect_rate_bar": 0.02,
+    "rating_bar": 4.6,
+    "ts_tag_bookings": 0,
+    "ts_tag_rate": 0.0,
+    "supplier_valid_sev12_cases": 0,
+    "supplier_weighted_cases": 0.0,
+    "supplier_valid_cases": 0,
+    "supplier_plausible_cases": 0,
+    "supplier_bookings_ts_months": null,
+    "supplier_weighted_case_rate": 0.0,
+    "supplier_ts_tag_bookings": 6,
+    "supplier_ts_tag_rate": 0.0018999366687777073,
+    "activity_valid_sev12_cases": 0,
+    "activity_weighted_cases": 0,
+    "activity_weighted_case_rate": 0,
+    "crit_in_scope": true,
+    "crit_min_reviews": false,
+    "crit_flexible_cancellation": true,
+    "crit_ts_no_severe_case": true,
+    "crit_ts_case_rate": true,
+    "crit_ts_tag_rate": true,
+    "crit_defect_rate": true,
+    "crit_pickup_rate": true,
+    "crit_rating": false,
+    "crit_defect_rate_min": true,
+    "crit_pickup_rate_min": true,
+    "crit_rating_min": false,
+    "meets_entry": false,
+    "meets_ts": true,
+    "meets_excellence": false,
+    "has_badge": false,
+    "has_badge_min": false,
+    "dbr_tags": [],
+    "pickup_problem_rate": {
+     "rate": 0.0,
+     "pickup_defect_bookings": 0,
+     "applicable_records": []
+    },
+    "trust_and_safety_tags": [],
+    "quality_breakdown": {},
+    "pickup_breakdown": {},
+    "dbr_reconciliation": {
+     "quality_defect_bookings": 0,
+     "tagged_quality_bookings": 0,
+     "of_which_supplier_cancellations_counted_not_displayed": 0,
+     "pickup_defect_bookings": 0
+    },
+    "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+    "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+    "period_start": "2026-06-01",
+    "period_end": "2026-11-30",
+    "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+    "reviews": [],
+    "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+    "cancellations": [],
+    "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+    "ts_case_rate": {
+     "weighted_cases": 0,
+     "rate": 0,
+     "bar": 0.0003,
+     "min_cases": 2,
+     "affected_bookings": 0,
+     "cases": []
+    },
+    "ts_tag_records": [],
+    "ts_breakdown": {}
+   },
+   {
+    "tour_id": 1571708,
+    "activity_title": "Tromsø: Reindeer Feeding & Arctic Seaside Tour with Lunch",
+    "supplier_id": 79422,
+    "on_simulator_pages": true,
+    "l0_category": "Guided",
+    "l1_category": "Guided Experiences",
+    "l2_category": "Day Tours",
+    "has_pickup": false,
+    "home_city_id": 32375,
+    "home_city": "Tromsø",
+    "home_country": "Norway",
+    "window_start": "2026-06-01",
+    "window_end": "2026-11-30",
+    "total_bookings": 0,
+    "total_travel_days": 0,
+    "defect_denominator": 0,
+    "reviews_in_window": 0,
+    "rating_in_window": null,
+    "rating_sd": null,
+    "cancellation_policy_type": "standard",
+    "custom_cancellation_offset_hours": null,
+    "quality_defect_bookings": 0,
+    "quality_defect_rate": 0.0,
+    "pickup_defect_bookings": 0,
+    "pickup_defect_rate": 0.0,
+    "non_fm_cancellations": 0,
+    "non_fm_cxl_rate": 0.0,
+    "non_fm_cancellations_dbr": 0,
+    "defective_bookings_platform": null,
+    "platform_dbr": null,
+    "destination_step": 0,
+    "defect_rate_bar": 0.02,
+    "rating_bar": 4.6,
+    "ts_tag_bookings": 0,
+    "ts_tag_rate": 0.0,
+    "supplier_valid_sev12_cases": 0,
+    "supplier_weighted_cases": 0.0,
+    "supplier_valid_cases": 0,
+    "supplier_plausible_cases": 0,
+    "supplier_bookings_ts_months": null,
+    "supplier_weighted_case_rate": 0.0,
+    "supplier_ts_tag_bookings": 6,
+    "supplier_ts_tag_rate": 0.0018999366687777073,
+    "activity_valid_sev12_cases": 0,
+    "activity_weighted_cases": 0,
+    "activity_weighted_case_rate": 0,
+    "crit_in_scope": true,
+    "crit_min_reviews": false,
+    "crit_flexible_cancellation": true,
+    "crit_ts_no_severe_case": true,
+    "crit_ts_case_rate": true,
+    "crit_ts_tag_rate": true,
+    "crit_defect_rate": true,
+    "crit_pickup_rate": true,
+    "crit_rating": false,
+    "crit_defect_rate_min": true,
+    "crit_pickup_rate_min": true,
+    "crit_rating_min": false,
+    "meets_entry": false,
+    "meets_ts": true,
+    "meets_excellence": false,
+    "has_badge": false,
+    "has_badge_min": false,
+    "dbr_tags": [],
+    "pickup_problem_rate": {
+     "rate": 0.0,
+     "pickup_defect_bookings": 0,
+     "applicable_records": []
+    },
+    "trust_and_safety_tags": [],
+    "quality_breakdown": {},
+    "pickup_breakdown": {},
+    "dbr_reconciliation": {
+     "quality_defect_bookings": 0,
+     "tagged_quality_bookings": 0,
+     "of_which_supplier_cancellations_counted_not_displayed": 0,
+     "pickup_defect_bookings": 0
+    },
+    "_note_pickup_breakdown": "Filtered by TAG NAME to the two tags the pickup rate counts. Distinct booking_id.",
+    "_note_raw_tags": "dbr_tags and pickup_problem_rate.applicable_records are raw rows, not display data. Render quality_breakdown / pickup_breakdown.",
+    "period_start": "2026-06-01",
+    "period_end": "2026-11-30",
+    "_note_period": "Round 3: recomputed for travel dates 2026-06-01..2026-11-30 (July 1 to the latest data), same method as the Split fixture; see v3/CLAUDE.md. Bars, in-scope, cancellation policy and T&S rules A/B from sxp_activity_criteria as is. platform_dbr and supplier_bookings_ts_months not recomputed.",
+    "reviews": [],
+    "_note_reviews": "Reviews left on this activity's quality- or pickup-tagged bookings, 2026-06-01 - 2026-11-30, from dwh.fact_review joined on booking_id. Only status='active' reviews with a written comment. `tags` are every defect tag on that booking. Pulled 2026-12-23.",
+    "cancellations": [],
+    "_note_cancellations": "Non-force-majeure supplier cancellations on this activity's bookings, travel dates in the period: dim_booking_defect.has_supplier_cancellation joined to fact_booking_v2 (tickets, date_of_cancelation). Booking references deliberately left out - this file is public.",
+    "ts_case_rate": {
+     "weighted_cases": 0,
+     "rate": 0,
+     "bar": 0.0003,
+     "min_cases": 2,
+     "affected_bookings": 0,
+     "cases": []
+    },
+    "ts_tag_records": [],
+    "ts_breakdown": {}
+   }
+  ],
+  "_note_ts_case_rate": "Round 3 case-rate mock (18 Dec 2026): ts_case_rate and crit_ts_case_rate recomputed per activity for cases created 2026-06-01..2026-11-30 from testing.supply_analytics.sxp_ts_case. Weight per ticket: Valid 1, Uncertain but plausible 0.5, doubled for severity 1-2; fails when rate > 0.03% of the period's bookings AND weighted cases >= 2. This reproduces activity_weighted_cases for this supplier exactly on the table's Jun 1 - Nov 30 window, but only ~58% of non-zero rows warehouse-wide, so the rule is a best fit, not the confirmed formula. The page lists one row per case: case number and activity (travel) date.",
+  "_note_ts_tags": "T&S tag detail (18 Dec 2026): ts_tag_records / ts_breakdown from production.on_trip.dim_booking_defect for travel dates 2026-06-01..2026-11-30, tags in category 'Trust & Safety Problems' plus 'Scam Fraud' (the 13 T&S tags). ts_breakdown is distinct bookings per tag; shown under a failing T&S tag-rate row as cards, supplier copy from defect-catalogue.json."
+ }
+}

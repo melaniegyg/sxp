@@ -30,7 +30,10 @@ const DONE_KEY = "sxp-onboarding-done";
 // "Skip". Still built; set true to bring it back.
 const SHOW_READINESS = false;
 
+// ?onboarding on the overview URL forces the takeover, however often it has
+// been seen (Melanie, 23 Dec 2026), so a demo can always open on it.
 export function onboardingDone() {
+  if (new URLSearchParams(location.search).has("onboarding")) return false;
   try { return sessionStorage.getItem(DONE_KEY) === "1"; } catch (e) { return false; }
 }
 export function markOnboardingDone() {
@@ -65,6 +68,8 @@ export const Onboarding = {
   computed: {
     icons: () => ICONS,
     ctaEvent: () => (SHOW_READINESS ? "next" : "done"),
+    // Two-month suppliers get round 4's takeover (3281:174169).
+    r4() { return !!(this.sup && this.sup.layout === "months"); },
     // One built activity per in-scope row, with each standard's pass/fail.
     built() {
       if (!this.sup) return [];
@@ -114,8 +119,50 @@ export const Onboarding = {
   // the old one leaves left before the new one enters.
   template: `
     <Transition name="sx-ob-slide" mode="out-in" appear>
+    <!-- 3281:174169 (round 4, two-month suppliers): a hero card — headline,
+         body, brand-gradient CTA and the rosette over two photos — above three
+         fact cards, on the grey page. No Skip: the node draws none. -->
+    <section v-if="step === 'intro' && r4" key="intro4" class="sx-ob sx-ob--intro sx-ob--r4" aria-labelledby="sx-ob-title">
+      <div class="sx-ob__hero">
+        <div class="sx-ob__copy">
+          <h1 id="sx-ob-title" class="sx-ob__title">{{ t('ob4.title') }}</h1>
+          <p class="sx-ob__intro">{{ t('ob4.intro') }}</p>
+          <div class="sx-ob__actions">
+            <button type="button" class="sx-ob__cta" @click="$emit(ctaEvent)">
+              {{ t('ob.cta') }}
+              <img src="assets/icons/ob-arrow-right-white.svg" alt="" width="22" height="22">
+            </button>
+          </div>
+        </div>
+        <div class="sx-ob__art" aria-hidden="true">
+          <div class="sx-ob__photo sx-ob__photo--back"><img src="assets/img/onboarding/photo-back.png" alt=""></div>
+          <div class="sx-ob__photo sx-ob__photo--front"><img src="assets/img/onboarding/photo-front.png" alt=""></div>
+          <div class="sx-ob__rosette"><img src="assets/img/onboarding/gold-standard-rosette.png" alt=""></div>
+        </div>
+      </div>
+      <div class="sx-ob__facts">
+        <div class="sx-ob__fact">
+          <span class="sx-ob__fact-icon"><img src="assets/icons/ob-calendar.svg" alt="" width="22" height="22"></span>
+          <p class="sx-ob__fact-t">{{ t('ob4.how1.t') }}</p>
+          <p class="sx-ob__fact-d">{{ t('ob4.how1.d') }}</p>
+        </div>
+        <div class="sx-ob__fact">
+          <span class="sx-ob__fact-icon"><img src="assets/icons/ob-clock-rotate.svg" alt="" width="22" height="22"></span>
+          <p class="sx-ob__fact-t">{{ t('ob4.how2.t') }}</p>
+          <p class="sx-ob__fact-d">{{ t('ob.how2.d') }}</p>
+        </div>
+        <div class="sx-ob__fact">
+          <span class="sx-ob__fact-icon"><img src="assets/icons/ob-eye.svg" alt="" width="22" height="22"></span>
+          <p class="sx-ob__fact-t">{{ t('ob.how3.t') }}</p>
+          <p class="sx-ob__fact-d">{{ t('ob.how3.d') }}</p>
+        </div>
+      </div>
+    </section>
+
     <!-- 2818:126088 Body: hero, three "how the month works" cards, actions. -->
-    <section v-if="step === 'intro'" key="intro" class="sx-ob sx-ob--intro" aria-labelledby="sx-ob-title">
+    <!-- Waits for the supplier: rendering this before sup loads, then
+         swapping to intro4, left the slide transition stuck on this one. -->
+    <section v-else-if="step === 'intro' && sup" key="intro" class="sx-ob sx-ob--intro" aria-labelledby="sx-ob-title">
       <div class="sx-ob__hero">
         <!-- Badge 2835:132334: the guiding-red brand chip with "badge 5"
              (three exported pieces, the third mirrored, as in the node). -->

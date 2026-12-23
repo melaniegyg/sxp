@@ -708,13 +708,18 @@ export const CriterionRow = {
       <p class="sx-row__blocked">{{ row.label }}</p>
     </div>
 
-    <div v-else class="sx-row" :class="{ 'is-failing': failing, 'is-locked': row.locked }">
+    <div v-else class="sx-row" :class="{ 'is-failing': failing, 'is-locked': row.locked, ['is-locked--' + row.lockTone]: row.locked && row.lockTone }">
       <!-- 120px tile (2827:129658): icon and number on one line, the bar
            ("4.60 minimum") beneath. -->
       <div class="sx-row__left">
         <div class="sx-row__status">
-          <StatusIcon :status="row.status" />
-          <span v-if="row.metric" class="sx-row__value">{{ row.metric.value }}</span>
+          <!-- Locked with a tone (two-month layout, from round 4, 3125:60561):
+               the grey minus, no value. -->
+          <img v-if="row.locked && row.lockTone" class="sx-row__minus" :src="'assets/icons/minus-' + row.lockTone + '.svg'" alt="" width="24" height="24">
+          <template v-else>
+            <StatusIcon :status="row.status" />
+            <span v-if="row.metric" class="sx-row__value">{{ row.metric.value }}</span>
+          </template>
         </div>
         <span v-if="row.metric && row.metric.sub" class="sx-row__criteria">{{ row.metric.sub }}</span>
       </div>
@@ -808,6 +813,8 @@ export const SectionCard = {
       const rows = this.section.rows;
       // Review standards (two rows, Dec 21) counts like the others.
       if ((this.section.id === "review-count" && rows.length < 2) || this.blocked) return this.section.title;
+      // Below the review gate the review card has no count either (3125:60561).
+      if (rows.some((r) => r.locked && r.lockTone)) return this.section.title;
       return t("sec.passing", {
         title: this.section.title,
         n: rows.filter((r) => r.status === "met").length,
@@ -871,10 +878,49 @@ export const ExclusionBanner = {
 // The outcome banner
 // ---------------------------------------------------------------
 export const BadgeBanner = {
-  props: { badge: Object, tsExclusion: Boolean },
+  // `gold`: the two-month layout's navy banner (3306:177435, from round 4),
+  // shown even while the other banners are hidden. `current`: the page shows
+  // an award already decided (This month), not a preview of the next one.
+  props: { badge: Object, tsExclusion: Boolean, gold: Boolean, current: Boolean },
   data: () => ({ show: SHOW_BANNERS }),
+  computed: {
+    // "December 31" (last day of the award month), "January 1" (the award
+    // day, no year) and "January" (the month of the next check).
+    until() {
+      const d = new Date(this.badge.awardIso + "T00:00:00Z");
+      const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0));
+      return last.toLocaleDateString(window.SXP_I18N.locale(), { month: "long", day: "numeric", timeZone: "UTC" });
+    },
+    awardDay() {
+      return new Date(this.badge.awardIso + "T00:00:00Z")
+        .toLocaleDateString(window.SXP_I18N.locale(), { month: "long", day: "numeric", timeZone: "UTC" });
+    },
+    nextMonth() {
+      const d = new Date(this.badge.awardIso + "T00:00:00Z");
+      return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))
+        .toLocaleDateString(window.SXP_I18N.locale(), { month: "long", timeZone: "UTC" });
+    },
+  },
   template: `
-    <template v-if="show">
+    <!-- 3306:177435 "Badged banner · 1a" (round 4): navy, the rosette tilted
+         6deg spilling over the edges, a white Title 2 headline and a Body
+         line. This month 3306:177435, Next month 3306:177454. -->
+    <div v-if="gold && badge.earned" class="sx-gold" role="status">
+      <div class="sx-gold__rosette" aria-hidden="true">
+        <span class="sx-gold__crop"><img src="assets/img/onboarding/gold-standard-rosette.png" alt=""></span>
+      </div>
+      <div class="sx-gold__copy">
+        <template v-if="current">
+          <p class="sx-gold__h">{{ t('banner.has.headline') }}</p>
+          <p class="sx-gold__b">{{ t('banner.has.body', { until, next: nextMonth }) }}</p>
+        </template>
+        <template v-else>
+          <p class="sx-gold__h">{{ t('banner.next.headline') }}</p>
+          <p class="sx-gold__b">{{ t('banner.next.body', { date: awardDay }) }}</p>
+        </template>
+      </div>
+    </div>
+    <template v-else-if="show">
     <!-- 2848:133669 "card-october" (Melanie, 2026-12-15): maroon, a white
          Title 3 headline only, and the Gold Standard seal (image 8829)
          overlapping the top-right corner. The body line is gone. -->

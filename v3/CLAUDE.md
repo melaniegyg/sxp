@@ -65,7 +65,10 @@ overview:
   (Vue `Transition`, `sx-ob-slide-*` in `round2.css`; fade only under
   reduced motion).
 - Finished or skipped, it stays closed for the browser session
-  (`sessionStorage` `sxp-onboarding-done`). The overview's **Learn more**
+  (`sessionStorage` `sxp-onboarding-done`). `?onboarding` on the overview
+  URL (e.g. `v3/?onboarding#tromso-reindeer`) forces it every load, for
+  demos (23 Dec). The old intro waits for `sup` to load, so a two-month
+  supplier never flashes it before round 4's. The overview's **Learn more**
   (2818:128084, previously inert) reopens it at the takeover.
 - Icons from the node in `assets/icons/`: `gold-badge-a/b/c.svg` (the chip's
   "badge 5", third piece mirrored), `calendar-24`, `clock-rotate`;
@@ -171,7 +174,8 @@ row designs.
   at least one pickup issue flagged in a review or customer contact must be
   {bar} or lower", severe T&S "…confirmed in this period". Spanish drafted.
 - **New row: Cancellation rate** (2827:129801), last in Quality standards.
-  `non_fm_cxl_rate` (under 1% shown without the leading zero, ".05%")
+  `non_fm_cxl_rate` (under 1% shown without the leading zero, ".05%";
+  two-month suppliers keep it, "0.63%", as round 4 does)
   against a **1.0% maximum** the node draws — no field or
   flag in `sxp_activity_criteria` carries it, so `CANCEL_RATE_BAR` in
   `criteria-model.js` is hardcoded and will rot like the other deck numbers.
@@ -248,6 +252,21 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   the cancellation policy and has one case. The New Year's Eve cruise
   (1084069) has no bookings in the period. Built with `add_case_rate.py` and
   `add_ts_tags.py` on top of the build script, like Interviajes NY.
+- **Tromsø Arctic Reindeer (79422)**, `#tromso-reindeer`, added 23 Dec
+  2026, on the **two-month layout** (`layout: "months"`, like
+  `#circle-line-months`): This month is December over Jun 1 – Nov 30, Next
+  month is January over **Jul 1 – Dec 22**. 9 activities, all in scope, 2 badges —
+  Reindeer Camp and Sami Cultural Tour (437544) and Reindeer Feeding & Sami
+  Culture Express (1482001). The biggest, Reindeer Sledding & Feeding
+  (180764, 2,768 bookings), misses complaints (2.2% vs 2.0%); Sled, Dinner
+  and Northern Lights (180836) misses complaints (2.54%) and rating (4.596
+  vs 4.6). Sledding, Feeding & Sámi Culture (180818) and Camp Dinner
+  (180830) are under the review gate; 180830 also fails the T&S tag rate (2
+  bookings). Three more are under the gate. No T&S cases. Built with the
+  build script + `add_case_rate.py` + `add_ts_tags.py`; the scripts were
+  recovered from the 18 Dec session log, since scratchpads don't persist.
+  December: the same two earn it; 180764 misses complaints (2.46%), 180836
+  misses rating (4.581), 180830 fails the T&S tag rate.
 - **Circle Line, two months**, `#circle-line-months`, added 18 Dec 2026 —
   the **two-month overview** experiment, Figma 3060:110882. Its file
   (`supplier-219-circle-line-months.json`) is the `#circle-line` data with
@@ -378,6 +397,35 @@ from `v3/data/` and from `suppliers.json`; they remain in `../v2/data/`.
   also fail on tag rate, so they get the cards too, with their case table
   below. Washington DC fails the case rate, which takes precedence: it keeps
   the investigations sentence and the case table only.
+
+### Two-month layout: round 4's onboarding, banner and locked quality card
+
+Ported from `v4/` on 23 Dec 2026 (Melanie, for Tromsø). They apply to
+**every two-month supplier** (`layout: "months"`, so `#circle-line-months`
+too); every other v3 supplier keeps round 3's versions. See `../v4/CLAUDE.md`
+for the design detail.
+
+- **Onboarding takeover**, 3281:174169: grey page, hero card with the
+  brand-gradient CTA and the rosette over two photos, three fact cards, no
+  Skip. `Onboarding` picks it when `sup.layout === "months"` (`.sx-ob--r4`);
+  copy in `ob4.*` plus the shared `ob.how2.d`, `ob.how3.*`, `ob.cta`.
+  Assets in `assets/img/onboarding/` and `assets/icons/ob-*.svg`.
+- **Earned-badge banner**, 3306:177435 / 3306:177454: navy with the tilted
+  rosette, "has the badge" on This month and "on track" on Next month
+  (`banner.has.*` / `banner.next.*`, dates from `badge.awardIso`). Shown even
+  though `SHOW_BANNERS` is false. `BadgeBanner` takes `gold` and `current`.
+- **Celebration**: as round 4, the rosette stamps in and the cards no longer
+  lift and glow (`.sx-celebrate--gold`). It plays on This month as well as
+  Next month (Melanie, 23 Dec), once each per visit: This month's
+  sessionStorage key ends `-this`. The Replay button shows on both.
+- **Below the review gate**, 3125:60561 / 3125:64977: the quality card lists
+  each row as a placeholder (grey minus, its bar, tertiary label) under the
+  unlock line, and the locked rating shows the minus too; neither card shows
+  "n of total passing". Rows carry `lockTone`.
+- **Cancellation rate keeps its leading zero** ("0.63%", not ".63%"), as
+  v4's cd4820c (23 Dec): `cxlRateText(n, RS)`.
+- Not ported: v4's story mode, the 0.75% cancellation bar, the
+  supplier-wide severe banner, and the review drawer changes.
 
 ### The period: July 1 to the latest data
 

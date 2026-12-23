@@ -82,6 +82,15 @@
       "activities": 11,
       "badges": 1,
       "_note": "New overview layout, 3060:110882: This month (Dec, Jun 1 - Nov 30) and Next month (Jan, Jul 1 - Dec 17) side by side."
+    },
+    {
+      "id": "tromso-reindeer",
+      "file": "supplier-79422-tromso-arctic-reindeer.json",
+      "supplierId": 79422,
+      "supplierName": "Tromsø Arctic Reindeer",
+      "activities": 9,
+      "badges": 2,
+      "_note": "Two-month layout (like circle-line-months): This month (Dec, Jun 1 - Nov 30) and Next month (Jan, Jul 1 - Dec 22)."
     }
   ]
 }

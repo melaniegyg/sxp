@@ -94,9 +94,12 @@
   // nothing in sxp_activity_criteria carries this bar or a flag for it.
   const CANCEL_RATE_BAR = 0.01;
   const cancelRateOk = (a) => (a.non_fm_cxl_rate || 0) <= CANCEL_RATE_BAR;
-  const cxlRateText = (n) => {
+  // keepZero: the two-month layout follows round 4 and keeps the leading
+  // zero, "0.15%" (Melanie, 2026-12-23); the rest of round 3 drops it.
+  const cxlRateText = (n, keepZero) => {
     const s = pct(n);
-    return /^0([.,]0+)?\D*$/.test(s) ? pct(0) : s.replace(/^0(?=[.,]\d)/, "");
+    if (/^0([.,]0+)?\D*$/.test(s)) return pct(0);
+    return keepZero ? s : s.replace(/^0(?=[.,]\d)/, "");
   };
 
   const fmtDate = (iso, opts) =>
@@ -612,10 +615,11 @@
             description: t("row.cxl.desc"),
             status: status(cancelRateOk(a)),
             // Under 1% it drops the leading zero: ".05%", not "0.05%"
-            // (Melanie, 2026-12-14). This row only.
+            // (Melanie, 2026-12-14). This row only. The two-month layout
+            // keeps it, as round 4 does (Melanie, 2026-12-23).
             // A rate that rounds to zero reads "0%", never ".00%" (Melanie,
             // 2026-12-18) — e.g. 1 cancellation on several thousand bookings.
-            metric: { value: cxlRateText(a.non_fm_cxl_rate), sub: maxText(CANCEL_RATE_BAR) },
+            metric: { value: cxlRateText(a.non_fm_cxl_rate, RS), sub: maxText(CANCEL_RATE_BAR) },
             bannerReason: t("row.cxl.reason"),
             cancellations: (a.cancellations || []).map((c) => ({
               ...c,
@@ -648,17 +652,29 @@
       // Below the gate the rating is withheld like the quality metrics: an
       // em dash, label greyed, no status icon (3125:64881).
       rv.rows.push(belowReviewGate
-        ? { ...rating, label: t("row.rating.label2"), status: "locked", locked: true,
-            metric: { value: "—", sub: rating.metric.sub }, reviewSummary: null }
+        ? { ...rating, label: t("row.rating.label2"), status: "locked", locked: true, lockTone: "secondary",
+            metric: { value: "", sub: rating.metric.sub }, reviewSummary: null }
         : { ...rating, label: t("row.rating.label2") });
     }
     if (belowReviewGate) {
-      byId("quality").rows = [
+      // Two-month layout, ported from round 4 (Melanie, 23 Dec 2026): "Not
+      // enough reviews - v2" (3125:64977, drawn in 3125:60561). The unlock
+      // line, then each quality row as a placeholder: a grey minus, its bar,
+      // the label in tertiary grey, no value, no See details. Other layouts
+      // keep the collapsed one-line card.
+      const q = byId("quality");
+      const placeholders = RS ? q.rows.map((r) => ({
+        id: r.id, label: r.label, description: r.description,
+        status: "locked", locked: true, lockTone: "tertiary",
+        metric: { value: "", sub: r.metric && r.metric.sub },
+      })) : [];
+      q.rows = [
         {
           id: "quality-blocked",
           label: t("row.blocked", { n: MIN_REVIEWS }),
           status: "not-met",
         },
+        ...placeholders,
       ];
     }
 
@@ -732,6 +748,9 @@
         cityStep: a.destination_step,
         awardDate: fmtLong(AWARD),
         awardMonth: fmtMonth(AWARD),
+        // ISO award date, for the two-month layout's earned banner: "until
+        // {last day}" / "We check again on {next month} 1st" (3306:177435).
+        awardIso: AWARD,
         failBanners,
       },
       period: { text: periodText(a), awardRange: awardRange(a), ...periodOf(a) },

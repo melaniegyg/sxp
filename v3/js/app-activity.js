@@ -15,7 +15,8 @@ import { confettiRain } from "./confetti.js";
 // and draw, and confetti falls. CSS lives under .sx-celebrate in round2.css.
 //
 // Only for activities that EARN the badge, and once per visit per activity:
-// the first time its Next month view shows in this browser session. Skipped
+// the first time its Next month view shows in this browser session (and,
+// in the two-month layout, its This month view too). Skipped
 // entirely under prefers-reduced-motion. sessionStorage can throw (private
 // windows, blocked site data); then it simply plays each time.
 const CELEBRATE_MS = 5000; // longest card + tick animation, with margin
@@ -125,7 +126,7 @@ const PromoPanel = {
 const App = {
   components: { AppShell, SectionCard, BadgeBanner, PromoPanel },
   setup() {
-    const model = reactive({ activity: null, activityThis: null, catalogue: {}, catalogueEs: {} });
+    const model = reactive({ activity: null, activityThis: null, layout: null, catalogue: {}, catalogueEs: {} });
 
     // Awaited at render time, not assigned on arrival — the supplier fetch can
     // win the race and render an empty breakdown otherwise.
@@ -149,6 +150,7 @@ const App = {
       if (!a) return;
       // Review standards (rating moved in, 3125:64873): two-month scenario only.
       const rs = { reviewStandards: file.layout === "months" };
+      model.layout = file.layout || null;
       model.activity = window.SXP.build(a, file.supplier_exclusion || null, rs);
       // Two-month scenario (layout "months"): This month is the December
       // award, built from the file's own this_month rows, instead of the
@@ -172,6 +174,8 @@ const App = {
     // two-month scenario, otherwise the assessment.
     act() { return this.month === "this" && this.model.activityThis ? this.model.activityThis : this.model.activity; },
     hasThisMonth() { return !!this.model.activityThis; },
+    // Two-month layout: round 4's gold banner and celebration.
+    twoMonths() { return this.model.layout === "months"; },
     // Two-month scenario header (3220:169176): "245 bookings from June 1,
     // 2026 – Nov 30, 2026" under the toggle, for the month on screen. The
     // string brackets the bold part, as on the cards.
@@ -183,12 +187,14 @@ const App = {
         { n: window.SXP_I18N.num(n, 0, 0), range: this.act.period.awardRange }).match(/^(.*?)\[(.*?)\](.*)$/);
       return m ? { before: m[1], n: m[2], after: m[3] } : null;
     },
-    // Non-null only when this view should celebrate: earned badge, Next month.
+    // Non-null only when this view should celebrate: earned badge, on Next
+    // month — or on This month too in the two-month layout (Melanie,
+    // 2026-12-23), where This month is a real award. Each month plays once.
     celebrationKey() {
-      return this.act && this.act.badge.earned && this.month === "next"
-        ? "sxp-celebrated-" + this.act.tourId
-        : null;
+      if (!this.act || !this.act.badge.earned || !this.canCelebrate) return null;
+      return "sxp-celebrated-" + this.act.tourId + (this.month === "this" ? "-this" : "");
     },
+    canCelebrate() { return this.month === "next" || (this.month === "this" && this.hasThisMonth); },
     months() {
       return [
         { label: this.t("months.this"), value: "this" },
@@ -295,8 +301,8 @@ const App = {
       <template v-else-if="act">
         <!-- display: contents, so the page column's 24px gap still spaces
              the banner and cards; the class only scopes the animations. -->
-        <div class="sx-celebrate-scope" :class="{ 'sx-celebrate': celebrating, 'is-forced': forced }">
-          <BadgeBanner :badge="act.badge" :ts-exclusion="tsExclusion" />
+        <div class="sx-celebrate-scope" :class="{ 'sx-celebrate': celebrating, 'is-forced': forced, 'sx-celebrate--gold': twoMonths }">
+          <BadgeBanner :badge="act.badge" :ts-exclusion="tsExclusion" :gold="twoMonths" :current="month === 'this' && hasThisMonth" />
           <SectionCard v-for="(s, i) in act.sections" :key="s.id" :section="s"
                        :period="act.period.text" :award-range="act.period.awardRange" :catalogue="catalogue"
                        :style="{ '--card-i': i }" />
@@ -304,7 +310,7 @@ const App = {
       </template>
       <!-- Internal preview control (Melanie, 2026-12-15): replays the
            earned-badge celebration. Hidden on ?supplier links. -->
-      <button v-if="!locked && act && act.badge.earned && month === 'next'" type="button"
+      <button v-if="!locked && act && act.badge.earned && canCelebrate" type="button"
               class="sx-preview-btn" @click="celebrate(true)">✨ Replay celebration</button>
     </AppShell>
   `,

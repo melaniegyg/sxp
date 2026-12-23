@@ -93,6 +93,12 @@
       // the takeover and readiness frames; the "Missing:" reasons and the
       // count line are generalised from the node's two examples.
       "ob.eyebrow": "Launching January 2027",
+      // Two-month layout's takeover, 3281:174169 (round 4 copy).
+      "ob4.title": "Announcing the Gold Standard program",
+      "ob4.intro": "On the 1st of each month, activities that meet our standards get the Gold Standard badge for that month. The following month, we check again.",
+      "ob4.how1.t": "Assessed each month",
+      "ob4.how1.d": "We check each activity against 3 different standards.",
+      "ob4.how2.t": "Based on the last 6 months",
       "ob.title": "Announcing the new Gold Standard badge",
       "ob.intro": "On the 1st of each month, activities that meet our standards get the Gold Standard badge for that month. Next month, we check again.",
       "ob.how1.t": "On the 1st of every month",
@@ -293,6 +299,12 @@
 
       // --- Banners -----------------------------------------------
       "banner.earned.headline": "Nice work! This activity will receive a Gold Standard badge in {month}",
+      // Two-month layout, from round 4. 3306:177435: the award already
+      // decided, on This month. 3306:177454: Next month, a preview.
+      "banner.has.headline": "Nice work! This activity has the Gold Standard badge",
+      "banner.has.body": "Travelers see it on your activity until {until}. We check again on {next} 1st.",
+      "banner.next.headline": "Nice work! This activity is on track to receive the Gold Standard badge next month",
+      "banner.next.body": "As long as you continue to meet the 3 standards below, your activity will be awarded the badge on {date}",
       "banner.earned.body": "As long as you continue to meet all the criteria below, the badge will be awarded on",
       "banner.excluded.headline": "This activity does not meet the operational standards to be eligible for the program",
       "banner.excluded.body":
