@@ -97,6 +97,13 @@
   // on every row) and a flag (`crit_cxl_rate`). Read the row's own bar; 1.0%
   // is only the fallback for a fixture without it.
   const CANCEL_RATE_BAR = 0.01;
+  // Round 4 story mode (brief, 23 Dec 2026): never print a threshold — bars
+  // change and differ by destination. They still decide pass/fail. Where a
+  // tile or tooltip showed the bar it now shows the counts behind the rate
+  // ("3 of 441 bookings"), or for reviews how many more are needed.
+  const SHOW_BARS = true;   // Figma draws them (Melanie, 23 Dec 2026), overriding the brief
+  const ofBookings = (n, total) => t("row.ofBookings", { n: I18N.num(n || 0, 0, 0), total: I18N.num(total || 0, 0, 0) });
+  const moreReviews = (a) => Math.max(0, MIN_REVIEWS - (a.reviews_in_window || 0));
   const cxlBar = (a) => (a && a.cxl_rate_bar != null ? Number(a.cxl_rate_bar) : CANCEL_RATE_BAR);
   const cancelRateOk = (a) => (a.non_fm_cxl_rate || 0) <= cxlBar(a);
   // Two decimals when needed: "0.75% maximum", never "0.8%".
@@ -264,6 +271,9 @@
     if (exclusion) return monthChip("ops");
     const s = sectionStatusRS(a);
     if (!s.operations) return monthChip("ops");
+    // Round 4 follows v3's end state (Melanie, 23 Dec 2026): too few reviews
+    // and a low rating are both the grey "Reviews not passing" tag. The
+    // brief's plain "Not enough reviews" text (status `few`) is retired.
     if (!s.review) return monthChip("reviews");
     if (!s.quality) return monthChip("quality");
     return monthChip("excellence");
@@ -298,13 +308,16 @@
     if (!a.crit_flexible_cancellation) add(t("row.cancel.label", { h: 24 }), t("tip.policy"));
     const gate = !!a.crit_min_reviews;
     group = "reviews";
-    if (!gate) add(t("row.reviews.label"), t("tip.reviews", { n: I18N.num(a.reviews_in_window || 0, 0, 0), min: MIN_REVIEWS }));
-    if (gate && !a.crit_rating) add(t("tip.rating"), I18N.num(Math.floor((a.rating_in_window || 0) * 100 + 1e-9) / 100, 2, 2) + " (" + minText(a.rating_bar) + ")");
+    if (!gate) add(t("row.reviews.label"), SHOW_BARS
+      ? t("tip.reviews", { n: I18N.num(a.reviews_in_window || 0, 0, 0), min: MIN_REVIEWS })
+      : t("tip.reviewsMore", { n: I18N.num(a.reviews_in_window || 0, 0, 0), more: moreReviews(a) }));
+    if (gate && !a.crit_rating) add(t("tip.rating"), I18N.num(Math.floor((a.rating_in_window || 0) * 100 + 1e-9) / 100, 2, 2) + (SHOW_BARS ? " (" + minText(a.rating_bar) + ")" : ""));
     group = "quality";
     if (gate) {
-      if (!a.crit_defect_rate) add(t("row.complaints.label"), pct(a.quality_defect_rate) + " (" + maxText(a.defect_rate_bar) + ")");
-      if (a.has_pickup && !a.crit_pickup_rate) add(t("row.pickup.label"), pct(a.pickup_defect_rate) + " (" + maxText(a.defect_rate_bar) + ")");
-      if (!cancelRateOk(a)) add(t("row.cxl.label"), pct(a.non_fm_cxl_rate) + " (" + cxlMaxText(a) + ")");
+      const n = a.defect_denominator || a.total_bookings;
+      if (!a.crit_defect_rate) add(t("row.complaints.label"), pct(a.quality_defect_rate) + " (" + (SHOW_BARS ? maxText(a.defect_rate_bar) : ofBookings(a.quality_defect_bookings, n)) + ")");
+      if (a.has_pickup && !a.crit_pickup_rate) add(t("row.pickup.label"), pct(a.pickup_defect_rate) + " (" + (SHOW_BARS ? maxText(a.defect_rate_bar) : ofBookings(a.pickup_defect_bookings, n)) + ")");
+      if (!cancelRateOk(a)) add(t("row.cxl.label"), pct(a.non_fm_cxl_rate) + " (" + (SHOW_BARS ? cxlMaxText(a) : ofBookings(a.non_fm_cancellations, n)) + ")");
     }
     if (!misses.length) {
       return '<p class="sx-tip__h">' + esc(t(preview ? "tip.earned.next" : "tip.earned.this", { month })) + "</p>" +
@@ -458,7 +471,8 @@
             status: status(a.crit_min_reviews),
             // Passing shows the count too ("130 / 50 minimum", Melanie,
             // 2026-12-15, 2827:130098); the CTA is for the failing state only.
-            metric: { value: I18N.num(a.reviews_in_window || 0, 0, 0), sub: t("row.min", { v: MIN_REVIEWS }) },
+            metric: { value: I18N.num(a.reviews_in_window || 0, 0, 0),
+              sub: SHOW_BARS ? t("row.min", { v: MIN_REVIEWS }) : moreReviews(a) ? t("row.reviews.more", { n: moreReviews(a) }) : null },
             ...(belowReviewGate ? { cta: { label: t("row.reviews.cta") } } : {}),
           },
         ],
@@ -567,7 +581,7 @@
             label: t("row.rating.label"),
             description: ratingSentence(a),
             status: status(a.crit_rating),
-            metric: { value: ratingText(a.rating_in_window), sub: minText(a.rating_bar) },
+            metric: { value: ratingText(a.rating_in_window), sub: SHOW_BARS ? minText(a.rating_bar) : null },
             bannerReason: t("row.rating.reason"),
             // TODO(data): "Areas for improvement", the AI review summary
             // (2588:100101). Nothing in the export backs it, so it renders
@@ -587,7 +601,7 @@
             label: t("row.complaints.label"),
             description: rateSentence("row.complaints.desc", a.defect_rate_bar),
             status: status(a.crit_defect_rate),
-            metric: { value: pct(a.quality_defect_rate), sub: maxText(a.defect_rate_bar) },
+            metric: { value: pct(a.quality_defect_rate), sub: SHOW_BARS ? maxText(a.defect_rate_bar) : ofBookings(a.quality_defect_bookings, a.defect_denominator || a.total_bookings) },
             bannerReason: t("row.complaints.reason"),
             // `0%` is its own component variant, and `Passing` (drawn at 1.2%,
             // under the bar) still expands. So expandability tracks "are there
@@ -607,7 +621,7 @@
                   label: t("row.pickup.label"),   // was "Pickup problem rate"; 2519:10642
                   description: rateSentence("row.pickup.desc", pickupBar(a)),
                   status: status(a.crit_pickup_rate),
-                  metric: { value: pct(a.pickup_defect_rate), sub: maxText(pickupBar(a)) },
+                  metric: { value: pct(a.pickup_defect_rate), sub: SHOW_BARS ? maxText(pickupBar(a)) : ofBookings(a.pickup_defect_bookings, a.defect_denominator || a.total_bookings) },
                   bannerReason: t("row.pickup.reason"),
                   disruptions: pickupTags,
                   disruptionsTitle: t("row.pickup.top"),
@@ -626,7 +640,7 @@
             // shows it again ("0.05%", Melanie, 2026-12-22).
             // A rate that rounds to zero reads "0%", never ".00%" (Melanie,
             // 2026-12-18) — e.g. 1 cancellation on several thousand bookings.
-            metric: { value: cxlRateText(a.non_fm_cxl_rate), sub: cxlMaxText(a) },
+            metric: { value: cxlRateText(a.non_fm_cxl_rate), sub: SHOW_BARS ? cxlMaxText(a) : ofBookings(a.non_fm_cancellations, a.defect_denominator || a.total_bookings) },
             bannerReason: t("row.cxl.reason"),
             cancellations: (a.cancellations || []).map((c) => ({
               ...c,
@@ -659,17 +673,28 @@
       // Below the gate the rating is withheld like the quality metrics: an
       // em dash, label greyed, no status icon (3125:64881).
       rv.rows.push(belowReviewGate
-        ? { ...rating, label: t("row.rating.label2"), status: "locked", locked: true,
-            metric: { value: "—", sub: rating.metric.sub }, reviewSummary: null }
+        ? { ...rating, label: t("row.rating.label2"), status: "locked", locked: true, lockTone: "secondary",
+            metric: { value: "", sub: rating.metric.sub }, reviewSummary: null }
         : { ...rating, label: t("row.rating.label2") });
     }
     if (belowReviewGate) {
-      byId("quality").rows = [
+      // Round 4 (Melanie, 23 Dec 2026): "Not enough reviews - v2" (3125:64977,
+      // drawn in 3125:60561). The unlock line, then each quality row as a
+      // placeholder: a grey minus, its bar, the label in tertiary grey, no
+      // value, no See details. Replaces the collapsed one-line card.
+      const q = byId("quality");
+      const placeholders = q.rows.map((r) => ({
+        id: r.id, label: r.label, description: r.description,
+        status: "locked", locked: true, lockTone: "tertiary",
+        metric: { value: "", sub: r.metric && r.metric.sub },
+      }));
+      q.rows = [
         {
           id: "quality-blocked",
           label: t("row.blocked", { n: MIN_REVIEWS }),
           status: "not-met",
         },
+        ...placeholders,
       ];
     }
 
@@ -756,6 +781,9 @@
   // --- Supplier view (the overview page) ----------------------
   function buildSupplier(file) {
     const ex = file.supplier_exclusion || null;
+    // Round 4 story mode: the coming award's date comes from the file, so the
+    // three story logins can preview May and June. Falls back to January.
+    const NEXT_AWARD = file.award_date || AWARD_DATE;
     // `this_month` holds the previous award's criteria flags, keyed by tour.
     const prev = new Map(((file.this_month && file.this_month.activities) || []).map((p) => [p.tour_id, p]));
     // Sort rank, not cascade order: the overview's settled sort (2026-12-14)
@@ -771,7 +799,7 @@
       thisChip: monthChipFor(prev.get(a.tour_id), ex),
       nextChip: monthChipFor(a, ex),
       thisTip: file.this_month ? monthTip(prev.get(a.tour_id), file.this_month.award_date || AWARD_DATE, false) : "",
-      nextTip: monthTip(a, AWARD_DATE, true),
+      nextTip: monthTip(a, NEXT_AWARD, true),
       get thisRank() { return rank(this.thisChip); },
       get nextRank() { return rank(this.nextChip); },
       reason: t("ineligible.reason"),
@@ -788,8 +816,8 @@
         next: shortRange(periodOf(file)),
       } : null,
       period: { text: periodText(file), ...periodOf(file) },
-      awardDate: fmtLong(AWARD_DATE),
-      awardMonth: fmtMonth(AWARD_DATE),
+      awardDate: fmtLong(NEXT_AWARD),
+      awardMonth: fmtMonth(NEXT_AWARD),
       // 2241:42264: "Due to review manipulation, your activities are not
       // eligible for the program until February 1, 2027".
       exclusion: file.supplier_exclusion
@@ -811,5 +839,6 @@
     buildSupplier,
     chipFor,
     MIN_REVIEWS,
+    SHOW_BARS,
   };
 })(window);

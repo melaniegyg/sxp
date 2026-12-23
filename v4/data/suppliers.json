@@ -1,21 +1,32 @@
 {
-  "_note": "Round-4 index (executive review, Jan 2027). Four real suppliers, two-month layout for all.",
+  "_note": "Round 4, exec review story mode (23 Dec 2026): one fictional Porto supplier, one entry per login date (the presenter control switches between them), plus MOROCCO TRIP on April 1 for the supplier-wide severe case.",
   "suppliers": [
     {
-      "id": "circle-line",
-      "file": "supplier-219-circle-line.json",
-      "supplierId": 219,
-      "supplierName": "Circle Line Sightseeing",
-      "activities": 11,
+      "id": "porto-apr1",
+      "file": "story-porto-apr1.json",
+      "supplierId": 999001,
+      "supplierName": "Porto River Experiences",
+      "storyDate": "April 1",
+      "activities": 6,
       "badges": 1
     },
     {
-      "id": "city-wonders",
-      "file": "supplier-363-city-wonders.json",
-      "supplierId": 363,
-      "supplierName": "City Wonders",
-      "activities": 88,
-      "badges": 6
+      "id": "porto-apr19",
+      "file": "story-porto-apr19.json",
+      "supplierId": 999001,
+      "supplierName": "Porto River Experiences",
+      "storyDate": "April 19",
+      "activities": 6,
+      "badges": 2
+    },
+    {
+      "id": "porto-may1",
+      "file": "story-porto-may1.json",
+      "supplierId": 999001,
+      "supplierName": "Porto River Experiences",
+      "storyDate": "May 1",
+      "activities": 6,
+      "badges": 3
     },
     {
       "id": "morocco-trip",
@@ -23,14 +34,6 @@
       "supplierId": 300834,
       "supplierName": "MOROCCO TRIP",
       "activities": 24,
-      "badges": 0
-    },
-    {
-      "id": "oporto-road-trips",
-      "file": "supplier-10669-oporto-road-trips.json",
-      "supplierId": 10669,
-      "supplierName": "Oporto Road Trips",
-      "activities": 3,
       "badges": 0
     }
   ]

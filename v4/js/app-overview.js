@@ -59,10 +59,13 @@ const CRITERIA_RS = [
   ["shield-check-blue", "sec.operational", "ov.crit.operational.d"],
   ["magnifier-bar-chart-blue", "sec.quality", "ov.crit2.quality.d"],
 ];
+// Round 4 story mode: thresholds are never printed (they change and differ
+// by destination), so the drawer drops every number-based requirement.
+const bar = (text) => (window.SXP.SHOW_BARS ? text : null);
 const STANDARDS_RS = () => [
   { icon: "star-blue", title: "sec.reviewStd", rows: [
-    { label: t("row.reviews.label"), req: t("std.reviews"), desc: t("row.reviews.desc") },
-    { label: t("row.rating.label"), req: t("std2.min", { v: window.SXP_I18N.num(4.6, 2, 2) }), desc: t("std2.rating.desc"),
+    { label: t("row.reviews.label"), req: bar(t("std.reviews")), desc: t("row.reviews.desc") },
+    { label: t("row.rating.label"), req: bar(t("std2.min", { v: window.SXP_I18N.num(4.6, 2, 2) })), desc: t("std2.rating.desc"),
       note: t("std.note") },
   ] },
   { icon: "shield-check-blue", title: "sec.operational", rows: [
@@ -70,9 +73,9 @@ const STANDARDS_RS = () => [
     { label: t("row.ts.label"), req: t("std.ts"), desc: t("std2.ts.desc") },
   ] },
   { icon: "magnifier-bar-chart-blue", title: "sec.quality", rows: [
-    { label: t("row.complaints.label"), req: t("std2.max", { v: pctBar(0.02) }), desc: t("row.complaints.desc") },
-    { label: t("row.pickup.label"), req: t("std2.pickup", { v: pctBar(0.02) }), desc: t("row.pickup.desc") },
-    { label: t("row.cxl.label"), req: t("std2.max", { v: pctBar(CXL_BAR) }), desc: t("row.cxl.desc") },
+    { label: t("row.complaints.label"), req: bar(t("std2.max", { v: pctBar(0.02) })), desc: t("row.complaints.desc") },
+    { label: t("row.pickup.label"), req: bar(t("std2.pickup", { v: pctBar(0.02) })), desc: t("row.pickup.desc") },
+    { label: t("row.cxl.label"), req: bar(t("std2.max", { v: pctBar(CXL_BAR) })), desc: t("row.cxl.desc") },
   ] },
 ];
 
@@ -289,7 +292,7 @@ const App = {
           </h3>
           <div v-for="r in sec.rows" :key="r.label" class="sx-std__row">
             <p class="sx-std__label">{{ r.label }}</p>
-            <p class="sx-std__req">{{ r.req }}</p>
+            <p v-if="r.req" class="sx-std__req">{{ r.req }}</p>
             <p class="sx-std__desc">{{ r.desc }}</p>
             <p v-if="r.note" class="sx-std__note">{{ r.note }}</p>
           </div>

@@ -1,4 +1,7 @@
-# Plan: round 4 (`v4/`) for the executive review
+# Plan: round 4 (`v4/`) for the executive review — SUPERSEDED
+
+**Superseded on 23 Dec 2026** by story mode (one fictional Porto supplier across
+three dates); see `v4/CLAUDE.md`. Kept for the supplier-selection reasoning.
 
 For the January 2027 executive review with Tao and Johannes. Agreed with Melanie on
 22 Dec 2026 and **built the same day in `v4/`**; `v4/CLAUDE.md` is now the source

@@ -158,17 +158,25 @@ export const SupplierSwitcher = {
   emits: ["select"],
   data: () => ({ locked: LOCKED }),
   computed: {
+    // Round 4 story mode: every entry is the same supplier on a different
+    // date, so there is nothing to switch to — the presenter control moves
+    // between dates instead. Shown as a plain label with its activity count.
+    single() { return new Set((this.suppliers || []).map((s) => s.supplierId)).size <= 1; },
+    noMenu() { return this.locked || this.single; },
     sub() {
       return this.entry ? activityCount(this.entry.activities) : "";
     },
     // Labels name the supplier and how many activities it has — nothing
     // evaluative. These are real companies and the view is supplier-facing.
+    // Story mode lists each supplier once: a story supplier's later dates are
+    // reached with the Story date control, so the menu offers its first date.
     items() {
-      return this.suppliers.map((s) => ({
+      const seen = new Set();
+      return this.suppliers.filter((s) => !seen.has(s.supplierId) && seen.add(s.supplierId)).map((s) => ({
         label: s.supplierName,
         meta: activityCount(s.activities),
         id: s.id,
-        selected: this.entry && s.id === this.entry.id,
+        selected: this.entry && s.supplierId === this.entry.supplierId,
         command: () => this.$emit("select", s),
       }));
     },
@@ -177,20 +185,20 @@ export const SupplierSwitcher = {
     toggle(e) { this.$refs.menu.toggle(e); },
   },
   template: `
-    <div class="topnav__user" :class="{ 'is-locked': locked }"
-         :role="locked ? null : 'button'" :tabindex="locked ? null : 0"
-         :aria-haspopup="locked ? null : 'true'"
-         :aria-label="locked ? null : t('switcher.aria')"
-         @click="locked || toggle($event)" @keydown.enter="locked || toggle($event)">
+    <div class="topnav__user" :class="{ 'is-locked': noMenu }"
+         :role="noMenu ? null : 'button'" :tabindex="noMenu ? null : 0"
+         :aria-haspopup="noMenu ? null : 'true'"
+         :aria-label="noMenu ? null : t('switcher.aria')"
+         @click="noMenu || toggle($event)" @keydown.enter="noMenu || toggle($event)">
       <div class="topnav__avatar"></div>
       <div class="topnav__user-info">
         <span class="topnav__name">{{ supplierName || '\\u00a0' }}</span>
         <span class="topnav__company">{{ locked ? '' : sub }}</span>
       </div>
-      <svg v-if="!locked" class="topnav__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <svg v-if="!noMenu" class="topnav__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
         <path d="M4 6l4 4 4-4" stroke="#858995" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <Menu v-if="!locked" ref="menu" :model="items" :popup="true" class="sx-switcher-menu">
+      <Menu v-if="!noMenu" ref="menu" :model="items" :popup="true" class="sx-switcher-menu">
         <template #item="{ item, props }">
           <a v-bind="props.action" :class="{ 'is-selected': item.selected }">
             <span>{{ item.label }}</span>
@@ -198,6 +206,40 @@ export const SupplierSwitcher = {
           </a>
         </template>
       </Menu>
+    </div>
+  `,
+};
+
+// ---------------------------------------------------------------
+// Presenter control — round 4 story mode (brief, 23 Dec 2026)
+// ---------------------------------------------------------------
+// Jumps between the story's login dates (April 1, April 19, May 1): each is
+// its own entry in data/suppliers.json with a `storyDate`. Swapping the hash
+// key reloads the data in place and keeps the activity open, so every
+// status, count and tooltip updates. An internal control, styled like the
+// "Replay celebration" button; never on ?supplier links.
+export const StoryDates = {
+  props: { suppliers: Array, entry: Object },
+  data: () => ({ locked: LOCKED }),
+  computed: {
+    dates() {
+      if (!this.entry || !this.entry.storyDate) return [];
+      return (this.suppliers || []).filter((s) => s.storyDate && s.supplierId === this.entry.supplierId)
+        .map((s) => ({ label: s.storyDate, value: s.id }));
+    },
+  },
+  methods: {
+    go(id) {
+      if (!id || id === this.entry.id) return;
+      const tour = decodeURIComponent(location.hash.replace(/^#/, "")).split("/")[1];
+      location.hash = id + (tour ? "/" + tour : "");
+    },
+  },
+  template: `
+    <div v-if="!locked && dates.length > 1" class="sx-story" role="group" :aria-label="t('story.label')">
+      <span class="sx-story__label">{{ t('story.label') }}</span>
+      <SelectButton :modelValue="entry.id" @update:modelValue="go" :options="dates"
+                    optionLabel="label" optionValue="value" :allowEmpty="false" class="sx-story__dates" />
     </div>
   `,
 };
@@ -216,7 +258,7 @@ export const SupplierSwitcher = {
 // grey for Overview, blue for Excellence program, which is the active page.
 // `trailing` marks the four parents that carry a chevron.
 export const AppShell = {
-  components: { SupplierSwitcher, QuizDialog },
+  components: { SupplierSwitcher, QuizDialog, StoryDates },
   props: { suppliers: Array, entry: Object, supplierName: String },
   emits: ["select", "lang"],
   data: () => ({
@@ -355,6 +397,8 @@ export const AppShell = {
         <div style="height:60px;"></div>
       </div>
     </main>
+
+    <StoryDates :suppliers="suppliers" :entry="entry" />
 
     <QuizDialog v-if="quizEnabled" v-model:visible="quizOpen" />
 
@@ -626,7 +670,7 @@ export const DisruptionList = {
                 </Rating>
                   <span aria-hidden="true">{{ r.rating }}</span>
                 </span>
-                <span class="sx-rv__who"><span class="sx-rv__avatar">G</span>{{ t('dc.reviews.traveler') }}</span>
+                <span class="sx-rv__who"><span class="sx-rv__avatar">G</span>{{ r.country ? t('dc.reviews.travelerFrom', { country: r.country }) : t('dc.reviews.traveler') }}</span>
                 <span class="sx-rv__date">{{ r.date }}</span>
               </div>
               <div>
@@ -640,15 +684,8 @@ export const DisruptionList = {
                   <button type="button" class="sx-rv__more">{{ t('dc.reviews.showDetails') }}<img src="assets/icons/chevron-down-blue.svg" alt="" width="24" height="24"></button>
                 </div>
               </div>
-              <div class="sx-rv__match">
-                <span>{{ t('dc.reviews.match') }}</span>
-                <button type="button" class="sx-rv__thumb" :aria-pressed="String(vote[r.booking_id] === 'up')"
-                        :aria-label="t('dc.reviews.yes')" @click="setVote(r, 'up')">
-                  <img src="assets/icons/thumbs-up.svg" alt="" width="24" height="24"></button>
-                <button type="button" class="sx-rv__thumb" :aria-pressed="String(vote[r.booking_id] === 'down')"
-                        :aria-label="t('dc.reviews.no')" @click="setVote(r, 'down')">
-                  <img src="assets/icons/thumbs-down.svg" alt="" width="24" height="24"></button>
-              </div>
+              <!-- 3327:178042 (round 4) drops the "Does this review match the
+                   above category?" thumbs. -->
             </li>
           </ul>
         </template>
@@ -708,13 +745,18 @@ export const CriterionRow = {
       <p class="sx-row__blocked">{{ row.label }}</p>
     </div>
 
-    <div v-else class="sx-row" :class="{ 'is-failing': failing, 'is-locked': row.locked }">
+    <div v-else class="sx-row" :class="{ 'is-failing': failing, 'is-locked': row.locked, ['is-locked--' + row.lockTone]: row.locked }">
       <!-- 120px tile (2827:129658): icon and number on one line, the bar
            ("4.60 minimum") beneath. -->
       <div class="sx-row__left">
         <div class="sx-row__status">
-          <StatusIcon :status="row.status" />
-          <span v-if="row.metric" class="sx-row__value">{{ row.metric.value }}</span>
+          <!-- Locked (below the review gate): the grey minus from 3125:60561,
+               no value. -->
+          <img v-if="row.locked" class="sx-row__minus" :src="'assets/icons/minus-' + (row.lockTone || 'secondary') + '.svg'" alt="" width="24" height="24">
+          <template v-else>
+            <StatusIcon :status="row.status" />
+            <span v-if="row.metric" class="sx-row__value">{{ row.metric.value }}</span>
+          </template>
         </div>
         <span v-if="row.metric && row.metric.sub" class="sx-row__criteria">{{ row.metric.sub }}</span>
       </div>
@@ -742,7 +784,7 @@ export const CriterionRow = {
 
         <template v-if="hasDetails">
           <Button class="sx-see" variant="text" :label="t('row.seeDetails')"
-                  :icon="'pi'" :aria-expanded="String(showDetails)"
+                  :icon="'pi'" iconPos="right" :aria-expanded="String(showDetails)"
                   @click="showDetails = !showDetails">
             <template #icon>
               <svg class="sx-see__chev" :class="{ 'is-open': showDetails }" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -808,6 +850,9 @@ export const SectionCard = {
       const rows = this.section.rows;
       // Review standards (two rows, Dec 21) counts like the others.
       if ((this.section.id === "review-count" && rows.length < 2) || this.blocked) return this.section.title;
+      // Round 4 (3125:60561): below the review gate the review card has no
+      // count either, "Review standards", like the locked quality card.
+      if (rows.some((r) => r.locked)) return this.section.title;
       return t("sec.passing", {
         title: this.section.title,
         n: rows.filter((r) => r.status === "met").length,

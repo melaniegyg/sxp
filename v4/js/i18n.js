@@ -143,6 +143,8 @@
       "tip.miss.this": "Why it didn’t get the badge for {month}",
       "tip.miss.next": "What’s keeping it from the {month} badge",
       "tip.reviews": "{n} received ({min} minimum)",
+      // Round 4 story mode: no threshold numbers on screen.
+      "tip.reviewsMore": "{n} received, {more} more needed",
       "tip.rating": "Average rating",
       "tip.policy": "Not offered",
       "tip.tsSevere": "Confirmed severe case",
@@ -171,7 +173,8 @@
       "act.tab.overview": "Performance overview",
       "act.tab.excellence": "Gold Standard program",
       "act.tab.competitor": "Competitor report",
-      "act.status": "Gold Standard program status",
+      // 3125:60561 / 3125:60123 (round 4): "Badge status".
+      "act.status": "Badge status",
 
       // --- Promo (This month) ------------------------------------
       "promo.title": "Get rewarded for your excellence!",
@@ -252,6 +255,10 @@
       // Components -- Dec 14, 2827:129658.
       "row.min": "{v} minimum",
       "row.max": "{v} maximum",
+      // Round 4 story mode: counts in place of the bar.
+      "row.ofBookings": "{n} of {total} bookings",
+      "row.reviews.more": "{n} more needed",
+      "story.label": "Story date",
       "sec.passing": "{title} – {n} of {total} passing",
       "row.cxl.label": "Cancellation rate",
       "row.cxl.desc": "Your supplier cancellation rate (non-force majeure) is the percentage of bookings that were canceled by you due to logistical or operational reasons.",
@@ -272,8 +279,11 @@
       // 2700:77893, verbatim (except Yes/No/Close, which are aria labels).
       "dc.reviews.sub": "These are the reviews that were tagged as related to this topic and contributed to your criteria score.",
       "dc.reviews.anon": "Anonymous GetYourGuide traveler",
-      "dc.reviews.careNote": "Complaints for this metric also come from customer care contacts which can not be surfaced to you to protect traveler safety.",
+      // 3327:178042 (round 4): "may also come".
+      "dc.reviews.careNote": "Complaints for this metric may also come from customer care contacts which can not be surfaced to you to protect traveler safety.",
       "dc.reviews.traveler": "GetYourGuide traveler",
+      // 3327:178042: the reviewer's country after the name.
+      "dc.reviews.travelerFrom": "GetYourGuide traveler - {country}",
       "dc.reviews.stars": "{n} out of 5 stars",
       "dc.reviews.reply": "Reply",
       "dc.reviews.translate": "Translate",

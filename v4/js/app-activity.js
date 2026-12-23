@@ -149,7 +149,9 @@ const App = {
       if (!a) return;
       // Review standards (rating moved in, 3125:64873): two-month scenario only.
       const rs = { reviewStandards: file.layout === "months" };
-      model.activity = window.SXP.build(a, file.supplier_exclusion || null, rs);
+      // Round 4 story mode: the coming award's date comes from the file.
+      model.activity = window.SXP.build(a, file.supplier_exclusion || null,
+        file.award_date ? { ...rs, awardDate: file.award_date } : rs);
       // Two-month scenario (layout "months"): This month is the December
       // award, built from the file's own this_month rows, instead of the
       // pre-launch promo. Every other supplier keeps the promo.

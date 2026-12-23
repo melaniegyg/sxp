@@ -22,8 +22,9 @@ or `excellence`.
 | Status | **Frozen.** Tagged `v1-round1`. | **Frozen** (4 Dec 2026). Tagged `v2-round2`. | **Active.** Experiments, from 4 Dec 2026. | **Active.** Executive review, January 2027. |
 
 **Round 4 is `v4/`**, copied from `v3/` on 22 Dec 2026 for the executive
-review: four real suppliers, all on the two-month overview, data from the
-warehouse's own badge decisions. `v4/CLAUDE.md` covers what it changes. A v3
+review. Since 23 Dec it is **story mode**: one fictional Porto supplier
+across three login dates, switched with a presenter control, on the
+two-month overview. `v4/CLAUDE.md` covers what it changes. A v3
 change does not reach v4; port it by hand if the review needs it.
 
 **Round 3 is `v3/`**, copied from `v2/` on 4 Dec 2026. All new work goes
