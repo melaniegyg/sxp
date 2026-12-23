@@ -103,7 +103,9 @@
   const cxlMaxText = (a) => t("row.max", { v: I18N.num(cxlBar(a) * 100, 1, 2) + I18N.pctSuffix() });
   const cxlRateText = (n) => {
     const s = pct(n);
-    return /^0([.,]0+)?\D*$/.test(s) ? pct(0) : s.replace(/^0(?=[.,]\d)/, "");
+    // Round 4 (Melanie, 2026-12-22): keep the leading zero, "0.15%", like
+    // the other rates. A rate that rounds to zero still reads "0%".
+    return /^0([.,]0+)?\D*$/.test(s) ? pct(0) : s;
   };
 
   const fmtDate = (iso, opts) =>
@@ -620,8 +622,8 @@
             label: t("row.cxl.label"),
             description: t("row.cxl.desc"),
             status: status(cancelRateOk(a)),
-            // Under 1% it drops the leading zero: ".05%", not "0.05%"
-            // (Melanie, 2026-12-14). This row only.
+            // Round 3 dropped the leading zero under 1% (".05%"); round 4
+            // shows it again ("0.05%", Melanie, 2026-12-22).
             // A rate that rounds to zero reads "0%", never ".00%" (Melanie,
             // 2026-12-18) — e.g. 1 cancellation on several thousand bookings.
             metric: { value: cxlRateText(a.non_fm_cxl_rate), sub: cxlMaxText(a) },

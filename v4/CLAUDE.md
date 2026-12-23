@@ -139,6 +139,9 @@ truncated result.
   - Styles are `.sx-gold*` in `round2.css`; `BadgeBanner` in
     `components.js` takes a `current` prop. The old `.sx-earned` styles
     are left in place, unused.
+- **The cancellation-rate tile keeps its leading zero** ("0.15%"; Melanie,
+  22 Dec 2026), reversing round 3's ".15%". A rate that rounds to zero still
+  reads "0%". `cxlRateText()` in `criteria-model.js`.
 - Everything else is round 3 as of `b562324`: the two-month layout, review
   standards, hidden banners, onboarding, the G-logo quiz and the replay button.
   Every fixture sets `layout: "months"`, so all four get the review-standards
